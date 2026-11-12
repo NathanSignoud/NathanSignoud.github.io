@@ -1,0 +1,19 @@
+track: tech
+start: 2025-05
+end: 2025-08
+org: Laboratoire ETIS × Fondation Léonie Chaptal
+place: Cergy
+
+fr:
+  role: Stagiaire ingénieur IA & full-stack
+  points:
+    - "Un portail de consentement médical : React, Node.js/Express, MongoDB, JWT."
+    - LLaMA 3, branché via une API Flask, pour résumer et traduire les documents médicaux selon le profil du patient.
+    - Anonymisation des données conforme au RGPD et normalisation des soins selon l'ICNP.
+
+en:
+  role: AI & full-stack engineering intern
+  points:
+    - "A medical consent portal: React, Node.js/Express, MongoDB, JWT."
+    - LLaMA 3, served through a Flask API, to summarise and translate medical documents for each patient's profile.
+    - GDPR-compliant data anonymisation and care normalisation following the ICNP.

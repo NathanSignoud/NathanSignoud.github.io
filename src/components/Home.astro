@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from './Opening.astro';
+import HorsChamp from './HorsChamp.astro';
+import Projects from './Projects.astro';
+import Timeline from './Timeline.astro';
+import Skills from './Skills.astro';
+import Credits from './Credits.astro';
+import { dicts, other, root, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.description} alt={root(other(lang))} home>
+  <main id="main">
+    <Opening t={t.opening} />
+    <HorsChamp t={t.horsChamp} />
+    <Projects lang={lang} t={t.projects} />
+    <Timeline lang={lang} t={t.timeline} />
+    <Skills lang={lang} t={t.skills} />
+    <Credits t={t.credits} cv={t.nav.cv} />
+  </main>
+</Base>

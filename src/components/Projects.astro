@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Poster from './Poster.astro';
+import { projectPath, type Lang, type Dict } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict['projects'];
+}
+const { lang, t } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="pj" id="projets" aria-labelledby="pj-title">
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="pj-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+  <ul class="wall" role="list" data-wall>
+    {projects.map((p) => (
+      <li>
+        <Poster project={p} lang={lang} wipLabel={t.wip} href={projectPath(lang, p.id)} cursorLabel={t.open} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .pj { background: var(--blanc); color: var(--noir); padding: clamp(5rem, 12vh, 9rem) var(--pad) clamp(6rem, 16vh, 11rem); overflow: hidden; }
+  .head { max-width: 50rem; }
+  .lede { margin-top: 1.2rem; max-width: 42ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+
+  .wall { list-style: none; padding: 0; margin-top: clamp(3rem, 8vh, 5rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .wall li { position: relative; perspective: 900px; }
+  /* un morceau de scotch par affiche */
+  .wall li::before {
+    content: ""; position: absolute; z-index: 3; top: -14px; left: 50%; width: 34%; height: 28px; translate: -50% 0; rotate: -4deg;
+    background: rgb(255 255 255 / 0.62); box-shadow: 0 1px 2px rgb(0 0 0 / 0.18); backdrop-filter: blur(1px);
+  }
+  .wall li:nth-child(3n + 1) { rotate: -2deg; }
+  .wall li:nth-child(3n + 2) { rotate: 1.5deg; margin-top: 5rem; }
+  .wall li:nth-child(3n + 3) { rotate: -1deg; margin-top: 2rem; }
+  .wall li:nth-child(3n + 3)::before { left: 66%; rotate: 5deg; }
+
+  @media (max-width: 860px) {
+    /* sur téléphone : un carrousel qu'on fait glisser au pouce */
+    .wall {
+      display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--pad) * -1); padding: 1.5rem var(--pad) 2.5rem; scrollbar-width: none;
+    }
+    .wall li { flex: 0 0 76%; scroll-snap-align: center; margin-top: 0 !important; }
+  }
+</style>

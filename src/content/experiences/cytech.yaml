@@ -1,0 +1,13 @@
+track: school        # school, tech ou business : la piste de la timeline
+start: 2021          # 2021 ou 2021-09
+end: 2027            # vide = en cours
+org: CY Tech
+place:
+
+fr:
+  role: Ingénieur en mathématiques appliquées et informatique, spécialité intelligence artificielle
+  points: []
+
+en:
+  role: Engineering degree in applied mathematics and computer science, artificial intelligence major
+  points: []

@@ -1,0 +1,21 @@
+track: tech
+start: 2024-06
+end: 2024-08
+org: Velotech.AI
+place: Amsterdam
+
+fr:
+  role: Stagiaire Data & Computer Vision, dans une start-up de 7 personnes, en anglais
+  points:
+    - Entraînement d'un modèle YOLOv8 qui détecte les lampadaires, pour la maintenance urbaine (Roboflow, PyTorch).
+    - "Premiers résultats décevants, faute de données : j'ai piloté l'annotation par des freelances, avec un guide d'annotation et un contrôle qualité."
+    - Un algorithme qui choisit la meilleure image grâce à la profondeur d'une caméra stéréo.
+    - Rédaction du cahier des charges et recrutement d'un freelance.
+
+en:
+  role: Data & Computer Vision intern in a 7-person start-up, working in English
+  points:
+    - Trained a YOLOv8 model that detects street lamps, for urban maintenance (Roboflow, PyTorch).
+    - "Disappointing first results due to a lack of data: I ran the annotation work with freelancers, with an annotation guide and quality control."
+    - An algorithm that picks the best image using depth from a stereo camera.
+    - Wrote the specifications and recruited a freelancer.

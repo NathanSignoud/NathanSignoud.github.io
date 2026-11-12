@@ -29,6 +29,65 @@ a { color: inherit; }
   white-space: nowrap;
 }
 
+.skip {
+  position: fixed; z-index: 200; left: 1rem; top: 1rem; padding: 0.7rem 1rem;
+  background: var(--jaune); color: var(--noir); font: 700 1rem var(--jost);
+  translate: 0 -200%;
+}
+.skip:focus { translate: 0 0; }
+
+/* étiquette de papier découpé : boutons du menu, langue, retour */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.72rem 1rem;
+  border: 0; background: var(--blanc); color: var(--noir); cursor: pointer;
+  font: 600 0.95rem/1 var(--jost); text-decoration: none;
+  clip-path: polygon(0 6%, 22% 0, 58% 4%, 100% 0, 99% 48%, 100% 96%, 64% 100%, 28% 95%, 0 100%, 1% 52%);
+  transition: background 0.2s;
+}
+.chip:hover { background: var(--jaune); }
+/* le contour serait coupé par la découpe : le focus se voit à l'intérieur */
+.chip:focus-visible { outline: none; background: var(--jaune); box-shadow: inset 0 0 0 3px var(--noir); }
+
+/* titres de séquence, partagés par toutes les sections */
+.seq { font: 700 1rem/1.2 var(--jost); }
+.h-sec {
+  margin-top: 0.3em; font: 800 clamp(3rem, 9vw, 8.5rem)/0.86 var(--jost);
+  text-transform: uppercase; letter-spacing: -0.035em; text-wrap: balance;
+}
+
+/* curseur : un petit disque de papier jaune qui grossit sur ce qui se clique */
+.cursor {
+  position: fixed; z-index: 150; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+  background: var(--jaune); box-shadow: 0 0 0 1.5px var(--noir), 0 3px 6px rgb(0 0 0 / 0.3);
+  opacity: 0; transition: width 0.25s, height 0.25s, margin 0.25s, opacity 0.2s, background 0.25s;
+}
+.cursor.live { opacity: 1; }
+.cursor.hot { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgb(255 210 31 / 0.4); }
+.cursor.labeled { width: 104px; height: 104px; margin: -52px 0 0 -52px; background: var(--jaune); }
+.cursor span { font: 700 0.8rem/1.1 var(--jost); color: var(--noir); text-align: center; padding: 0 0.6rem; }
+
+/* scène cachée : un carton de film muet */
+.egg {
+  max-width: min(34rem, 90vw); padding: clamp(2rem, 5vw, 3rem); border: 0; text-align: center;
+  background: var(--noir); color: var(--blanc);
+  outline: 2px solid var(--blanc); outline-offset: -14px;
+}
+.egg::backdrop { background: rgb(0 0 0 / 0.6); }
+.egg-title { font: italic 600 2rem var(--besley); }
+.egg-text { margin: 1rem 0 1.6rem; font-size: 1.2rem; }
+html.silent body { filter: grayscale(1) sepia(0.25) contrast(1.15); }
+@media (prefers-reduced-motion: no-preference) {
+  html.silent body { animation: flicker 0.18s steps(2) infinite; }
+}
+@keyframes flicker { 50% { filter: grayscale(1) sepia(0.25) contrast(1.15) brightness(1.08); } }
+
+/* transitions entre pages : l'affiche devient la bande-annonce (navigateurs compatibles) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 /* grain d'impression sur toute la page */
 body::after {
   content: "";

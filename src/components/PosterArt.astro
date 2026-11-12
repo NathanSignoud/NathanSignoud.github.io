@@ -1,0 +1,88 @@
+---
+import { cutCircleAt, cutPath } from '../lib/paper';
+
+interface Props {
+  motif?: 'suspects' | 'voix' | 'panneaux' | null;
+  color: string;
+  /** graine de la composition automatique (projets sans motif) */
+  seed: number;
+}
+const { motif, color, seed } = Astro.props;
+
+const hex: Record<string, string> = { bleu: '#1b3fcf', rouge: '#e3262b', jaune: '#ffd21f', blanc: '#fafaf5', noir: '#0d0d0d' };
+const inks = Object.keys(hex).filter((c) => c !== color);
+const pick = (n: number) => hex[inks[(seed + n) % inks.length]];
+const r = (n: number) => ((Math.sin(seed * 97 + n * 13) + 1) / 2);
+
+// une silhouette de suspect : tête + épaules
+const body = (cx: number) => `M${cx - 32} 180L${cx - 29} 126Q${cx} 102 ${cx + 29} 126L${cx + 32} 180Z`;
+const wave = [10, 22, 38, 30, 54, 70, 46, 82, 52, 66, 40, 28, 44, 20, 12];
+---
+{/* trois couches à des profondeurs différentes : elles se décollent quand l'affiche s'incline */}
+{motif === 'suspects' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {[34, 54, 74, 94, 114, 134, 154].map((y) => <rect x="0" y={y} width="200" height="1.4" fill="#0d0d0d" opacity="0.5" />)}
+    </svg>
+    <svg class="lay" style="--z:0.5" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutCircleAt(seed + 1, 46, 86, 17)} fill="#0d0d0d" /><path d={body(46)} fill="#0d0d0d" />
+      <path d={cutCircleAt(seed + 2, 100, 80, 17)} fill="#fafaf5" /><path d={body(100)} fill="#fafaf5" />
+      <path d={cutCircleAt(seed + 3, 154, 88, 17)} fill="#1b3fcf" /><path d={body(154)} fill="#1b3fcf" />
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <circle cx="108" cy="76" r="31" fill="#ffd21f" opacity="0.28" />
+      <circle cx="108" cy="76" r="31" fill="none" stroke="#ffd21f" stroke-width="8" />
+      <path d="M131 99L166 136" stroke="#ffd21f" stroke-width="13" stroke-linecap="round" />
+    </svg>
+  </>
+)}
+
+{motif === 'voix' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {[0, 1, 2, 3].map((i) => <path d={cutPath(seed + i, [[0, 140 + i * 11], [200, 132 + i * 11], [200, 138 + i * 11], [0, 147 + i * 11]], 4, 0.6)} fill="#1b3fcf" />)}
+    </svg>
+    <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {wave.map((h, i) => <rect x={20 + i * 11} y={96 - h / 2} width="7" height={h} rx="1.5" fill="#0d0d0d" />)}
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutCircleAt(seed + 9, 152, 40, 25)} fill="#e3262b" />
+    </svg>
+  </>
+)}
+
+{motif === 'panneaux' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutPath(seed + 5, [[84, 140], [116, 140], [150, 180], [50, 180]], 4, 0.8)} fill="#2a2622" />
+    </svg>
+    <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutPath(seed, [[100, 26], [164, 136], [36, 136]], 5, 1.2)} fill="#e3262b" />
+      <path d={cutPath(seed + 1, [[100, 50], [143, 124], [57, 124]], 4, 0.8)} fill="#fafaf5" />
+      <rect x="96" y="70" width="8" height="32" fill="#0d0d0d" /><circle cx="100" cy="112" r="4.6" fill="#0d0d0d" />
+      <path d={cutCircleAt(seed + 2, 174, 108, 18)} fill="#1b3fcf" />
+      <path d="M174 97l8 10h-4.5v11h-7v-11h-4.5z" fill="#fafaf5" />
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#ffd21f" stroke-width="3">
+        <path d="M28 30V16h14M158 16h14v14M172 136v14h-14M42 150H28v-14" />
+      </g>
+      <rect x="28" y="4" width="50" height="11" fill="#ffd21f" />
+      <text x="32" y="12.5" font-family="Jost Variable, sans-serif" font-size="8" font-weight="700" fill="#0d0d0d">panneau ?</text>
+    </svg>
+  </>
+)}
+
+{!motif && (
+  <>
+    <svg class="lay" style="--z:0.3" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {[0, 1, 2].map((i) => <rect x={20 + r(i) * 120} y={20 + i * 50} width={60 + r(i + 4) * 60} height="14" fill={pick(2)} />)}
+    </svg>
+    <svg class="lay" style="--z:0.6" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutPath(seed, [[40 + r(7) * 40, 30], [170, 160], [20, 160]], 5, 1)} fill={pick(1)} />
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutCircleAt(seed, 60 + r(9) * 80, 50 + r(3) * 40, 34)} fill={pick(0)} />
+    </svg>
+  </>
+)}

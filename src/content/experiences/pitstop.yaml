@@ -1,0 +1,19 @@
+track: business
+start: 2026-05
+end: 2026-07
+org: PitStop Event
+place: Paris
+
+fr:
+  role: Développement commercial
+  points:
+    - Prospection B2B et échanges directs avec les prospects.
+    - Campagnes e-mail et LinkedIn avec Emelia.
+    - Suivi dans le CRM HubSpot.
+
+en:
+  role: Business development
+  points:
+    - B2B prospecting and direct conversations with prospects.
+    - Email and LinkedIn campaigns with Emelia.
+    - Pipeline tracking in the HubSpot CRM.

@@ -1,7 +1,26 @@
 {
   "meta": {
     "title": "Nathan Signoud, AI engineer and manager",
-    "description": "AI engineer on a double degree at CY Tech and GEM. Looking for a six-month end-of-studies internship in AI from May 2027."
+    "description": "AI engineer on a double degree at CY Tech and GEM. Looking for a six-month end-of-studies internship in AI from May 2027.",
+    "locale": "en_GB"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "menu": "Chapters",
+    "close": "Close",
+    "label": "Chapters",
+    "home": "Back to the film",
+    "switch": "Version française",
+    "switchShort": "FR",
+    "switchLang": "fr",
+    "cv": "Download the CV (PDF)",
+    "chapters": [
+      { "id": "a-propos", "n": "1", "label": "About" },
+      { "id": "projets", "n": "2", "label": "Projects" },
+      { "id": "parcours", "n": "3", "label": "Experience" },
+      { "id": "competences", "n": "4", "label": "Skills" },
+      { "id": "contact", "n": "End", "label": "Contact" }
+    ]
   },
   "opening": {
     "kicker": "A film by",
@@ -13,5 +32,84 @@
     "say": "I train models, and I explain what they're for.",
     "more": "Double degree: artificial intelligence engineering at CY Tech, Grande École Programme at GEM. Academic exchange at the Telfer School of Management, Ottawa, in 2026. I'm looking for a six-month end-of-studies internship in AI, tech consulting or digital transformation, starting May 2027.",
     "portraitAlt": "Portrait of Nathan Signoud"
+  },
+  "horsChamp": {
+    "title": "Off screen",
+    "lede": "What happens when the camera isn't rolling. Cinema, so sitting down. Then bouldering and hiking, to make up for it.",
+    "cinema": { "title": "Film and video", "text": "Hence a website shaped like a film. In case that wasn't clear.", "photo": "Photo to come: cinema", "alt": "Nathan on a film shoot" },
+    "climb": { "title": "Bouldering", "text": "One problem, several attempts, and eventually it goes. A bit like training a model.", "photo": "Photo to come: climbing", "alt": "Nathan bouldering" },
+    "hike": { "title": "Hiking", "text": "To switch off the Wi-Fi, willingly.", "photo": "Photo to come: hiking", "alt": "Nathan hiking" },
+    "vo": {
+      "title": "Original version",
+      "lede": "Available audio tracks",
+      "tracks": [
+        { "code": "FR", "name": "French", "level": "Native" },
+        { "code": "EN", "name": "English", "level": "Fluent, TOEFL iBT 90" },
+        { "code": "IT", "name": "Italian", "level": "B1 level" }
+      ]
+    }
+  },
+  "projects": {
+    "seq": "Sequence 2. Projects",
+    "title": "Now showing",
+    "lede": "Three projects, three posters. Each one opens its trailer.",
+    "wip": "Now filming",
+    "open": "Trailer"
+  },
+  "project": {
+    "label": "Trailer",
+    "synopsis": "Synopsis",
+    "credits": "Credits",
+    "status": "Now filming: this project is in progress.",
+    "github": "Code on GitHub",
+    "demo": "See the demo",
+    "media": "Behind the scenes",
+    "all": "All posters",
+    "next": "Next project"
+  },
+  "timeline": {
+    "seq": "Sequence 3. Experience",
+    "title": "The edit",
+    "lede": "Three parallel tracks: school, tech and business. And one last shot, still empty.",
+    "tracks": { "school": "School", "tech": "Tech", "business": "Business" },
+    "next": {
+      "when": "May 2027",
+      "title": "Next shot",
+      "role": "Six-month end-of-studies internship",
+      "text": "In AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
+      "cta": "Pitch the shoot"
+    },
+    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "now": "now"
+  },
+  "skills": {
+    "seq": "Sequence 4. Skills",
+    "title": "Cast",
+    "lede": "The full cast, role by role.",
+    "groups": { "ai": "Starring as AI and data", "web": "Starring as the web", "business": "Starring as business" }
+  },
+  "credits": {
+    "title": "End credits",
+    "rows": [
+      ["A film by", "Nathan Signoud"],
+      ["Written, trained and edited by", "Nathan Signoud"],
+      ["Shot in", "Cergy, Amsterdam, Paris, Ottawa"],
+      ["Schools", "CY Tech, GEM, Telfer School of Management"],
+      ["Original version", "French, English, Italian"],
+      ["Typefaces", "Jost, Besley"]
+    ],
+    "pitch": "The next shot starts in May 2027.",
+    "pitchMore": "A six-month end-of-studies internship in AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "end": "The End",
+    "gag": "No GPUs were harmed in the making of this film.",
+    "hint": "There's one hidden scene left. Old-school gamers know the code."
+  },
+  "egg": {
+    "title": "Hidden scene",
+    "text": "You found the code. Write to me: let's talk over a coffee.",
+    "close": "Back to the film"
   }
 }

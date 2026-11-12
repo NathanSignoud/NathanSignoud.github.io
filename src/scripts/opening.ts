@@ -59,6 +59,7 @@ export function initOpening() {
       gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
+          id: 'a-propos', // le menu « À propos » rejoint la fin de cette scène
           trigger: root,
           start: 'top top',
           end: () => '+=' + H() * 1.8,

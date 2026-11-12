@@ -1,7 +1,26 @@
 {
   "meta": {
     "title": "Nathan Signoud, ingénieur IA et manager",
-    "description": "Ingénieur IA en double diplôme à CY Tech et à GEM. Je cherche un stage de fin d'études de six mois en IA à partir de mai 2027."
+    "description": "Ingénieur IA en double diplôme à CY Tech et à GEM. Je cherche un stage de fin d'études de six mois en IA à partir de mai 2027.",
+    "locale": "fr_FR"
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "menu": "Chapitres",
+    "close": "Fermer",
+    "label": "Chapitres",
+    "home": "Retour au film",
+    "switch": "English version",
+    "switchShort": "EN",
+    "switchLang": "en",
+    "cv": "Télécharger le CV (PDF)",
+    "chapters": [
+      { "id": "a-propos", "n": "1", "label": "À propos" },
+      { "id": "projets", "n": "2", "label": "Projets" },
+      { "id": "parcours", "n": "3", "label": "Parcours" },
+      { "id": "competences", "n": "4", "label": "Compétences" },
+      { "id": "contact", "n": "Fin", "label": "Contact" }
+    ]
   },
   "opening": {
     "kicker": "Un film de",
@@ -13,5 +32,84 @@
     "say": "J'entraîne des modèles, et j'explique à quoi ils servent.",
     "more": "Double diplôme : ingénieur en intelligence artificielle à CY Tech, Programme Grande École à GEM. En 2026, échange à la Telfer School of Management, à Ottawa. Je cherche un stage de fin d'études de six mois en IA, en conseil tech ou en transformation digitale, à partir de mai 2027.",
     "portraitAlt": "Portrait de Nathan Signoud"
+  },
+  "horsChamp": {
+    "title": "Hors champ",
+    "lede": "Ce qui se passe quand la caméra ne tourne pas. Du cinéma, donc assis. Puis de l'escalade et de la randonnée, pour compenser.",
+    "cinema": { "title": "Cinéma et audiovisuel", "text": "D'où ce site en forme de film. Au cas où ce n'était pas clair.", "photo": "Photo à venir : cinéma", "alt": "Nathan sur un tournage" },
+    "climb": { "title": "Escalade, en bloc", "text": "Un problème, plusieurs essais, et ça finit par passer. Un peu comme l'entraînement d'un modèle.", "photo": "Photo à venir : escalade", "alt": "Nathan en escalade" },
+    "hike": { "title": "Randonnée", "text": "Pour couper le Wi-Fi de plein gré.", "photo": "Photo à venir : randonnée", "alt": "Nathan en randonnée" },
+    "vo": {
+      "title": "Version originale",
+      "lede": "Pistes audio disponibles",
+      "tracks": [
+        { "code": "FR", "name": "Français", "level": "Langue maternelle" },
+        { "code": "EN", "name": "Anglais", "level": "Courant, TOEFL iBT 90" },
+        { "code": "IT", "name": "Italien", "level": "Niveau B1" }
+      ]
+    }
+  },
+  "projects": {
+    "seq": "Séquence 2. Projets",
+    "title": "À l'affiche",
+    "lede": "Trois projets, trois affiches. Chacune ouvre sa bande-annonce.",
+    "wip": "En tournage",
+    "open": "Bande-annonce"
+  },
+  "project": {
+    "label": "Bande-annonce",
+    "synopsis": "Synopsis",
+    "credits": "Au générique",
+    "status": "En tournage : ce projet est en cours.",
+    "github": "Le code sur GitHub",
+    "demo": "Voir la démo",
+    "media": "Images du tournage",
+    "all": "Toutes les affiches",
+    "next": "Projet suivant"
+  },
+  "timeline": {
+    "seq": "Séquence 3. Parcours",
+    "title": "Le montage",
+    "lede": "Trois pistes en parallèle : l'école, la tech et le business. Et un dernier plan, encore vide.",
+    "tracks": { "school": "École", "tech": "Tech", "business": "Business" },
+    "next": {
+      "when": "Mai 2027",
+      "title": "Plan suivant",
+      "role": "Stage de fin d'études, six mois",
+      "text": "En IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
+      "cta": "Proposer le tournage"
+    },
+    "months": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "now": "aujourd'hui"
+  },
+  "skills": {
+    "seq": "Séquence 4. Compétences",
+    "title": "Distribution",
+    "lede": "Le casting complet, rôle par rôle.",
+    "groups": { "ai": "Dans le rôle de l'IA et de la data", "web": "Dans le rôle du web", "business": "Dans le rôle du business" }
+  },
+  "credits": {
+    "title": "Générique de fin",
+    "rows": [
+      ["Un film de", "Nathan Signoud"],
+      ["Scénario, entraînement et montage", "Nathan Signoud"],
+      ["Tourné à", "Cergy, Amsterdam, Paris, Ottawa"],
+      ["Écoles", "CY Tech, GEM, Telfer School of Management"],
+      ["En version originale", "Français, anglais, italien"],
+      ["Typographies", "Jost, Besley"]
+    ],
+    "pitch": "Le prochain plan se tourne en mai 2027.",
+    "pitchMore": "Stage de fin d'études de six mois, en IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "end": "Fin",
+    "gag": "Aucun GPU n'a été maltraité pendant le tournage.",
+    "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code."
+  },
+  "egg": {
+    "title": "Scène cachée",
+    "text": "Vous avez trouvé le code. Écrivez-moi : on en parle autour d'un café.",
+    "close": "Reprendre le film"
   }
 }

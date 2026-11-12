@@ -1,0 +1,14 @@
+{
+  "name": "Nathan Signoud",
+  "email": "signoudn@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/nathan-signoud-a114b2251/",
+  "github": "https://github.com/NathanSignoud",
+  "skills": {
+    "ai": ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "YOLOv8", "Roboflow", "LLaMA 3", "Fine-tuning QLoRA", "Whisper", "Sentence-BERT", "FAISS", "Gradio", "Spark", "Scala", "Java"],
+    "web": ["React", "Node.js", "Express", "MongoDB", "Flask", "JWT"],
+    "business": {
+      "fr": ["Gestion de projet", "Méthodes Agile", "Transformation digitale", "Modélisation Excel", "HubSpot", "Prospection B2B"],
+      "en": ["Project management", "Agile methods", "Digital transformation", "Excel modelling", "HubSpot", "B2B prospecting"]
+    }
+  }
+}

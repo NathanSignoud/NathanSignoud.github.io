@@ -4,13 +4,34 @@ import '@fontsource-variable/besley';
 import '@fontsource-variable/besley/wght-italic.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import Header from '../components/Header.astro';
+import { dicts, type Lang } from '../lib/i18n';
+import profile from '../data/profile.json';
 
 interface Props {
-  lang: 'fr' | 'en';
+  lang: Lang;
   title: string;
   description: string;
+  /** même page dans l'autre langue */
+  alt: string;
+  home?: boolean;
 }
-const { lang, title, description } = Astro.props;
+const { lang, title, description, alt, home = false } = Astro.props;
+const t = dicts[lang];
+
+const site = Astro.site!;
+const here = new URL(Astro.url.pathname, site).href;
+const there = new URL(alt, site).href;
+const fr = lang === 'fr' ? here : there;
+const en = lang === 'en' ? here : there;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: site.href,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin, profile.github],
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,20 +40,60 @@ const { lang, title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={here} />
+    <link rel="alternate" hreflang="fr" href={fr} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="x-default" href={fr} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1b3fcf" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={here} />
+    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.meta.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <!-- avant le premier rendu, pour éviter un flash du contenu animé -->
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
   </head>
   <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} t={t.nav} alt={alt} home={home} />
     <slot />
+
+    <dialog id="egg" class="egg" aria-labelledby="egg-title">
+      <p id="egg-title" class="egg-title">{t.egg.title}</p>
+      <p class="egg-text">{t.egg.text}</p>
+      <form method="dialog"><button class="chip">{t.egg.close}</button></form>
+    </dialog>
+
     <script>
       import { startSmoothScroll, ScrollTrigger } from '../scripts/motion';
       import { initOpening } from '../scripts/opening';
+      import { initCollage } from '../scripts/collage';
+      import { initTimeline } from '../scripts/timeline';
+      import { initCredits } from '../scripts/credits';
+      import { initMenu, jumpToHash } from '../scripts/menu';
+      import { initCursor } from '../scripts/cursor';
+      import { initEgg } from '../scripts/egg';
 
       startSmoothScroll();
       initOpening();
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+      initCollage();
+      initTimeline();
+      initCredits();
+      initMenu();
+      initCursor();
+      initEgg();
+      document.fonts.ready.then(() => {
+        ScrollTrigger.refresh();
+        jumpToHash();
+      });
     </script>
   </body>
 </html>

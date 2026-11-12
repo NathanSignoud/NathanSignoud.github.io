@@ -1,0 +1,27 @@
+order: 2
+status: done
+motif: voix
+color: jaune
+stack: [Whisper, Vosk, Wav2Vec2, Sentence-BERT, FAISS]
+
+# Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
+github:
+demo:
+image:
+video:
+
+fr:
+  title: Assistant vocal hors ligne pour agriculteurs sénégalais
+  tagline: Une question à voix haute, la bonne vidéo en retour. Sans réseau.
+  context: Projet d'équipe de cinq, à CY Tech.
+  points:
+    - "Benchmark de trois modèles de reconnaissance vocale : Whisper, Vosk et Wav2Vec2. Whisper retenu."
+    - Recherche sémantique avec Sentence-BERT et FAISS sur plus de 350 vidéos.
+
+en:
+  title: Offline voice assistant for Senegalese farmers
+  tagline: Ask out loud, get the right video back. No network needed.
+  context: Team project of five, at CY Tech.
+  points:
+    - "Benchmark of three speech recognition models: Whisper, Vosk and Wav2Vec2. Whisper won."
+    - Semantic search with Sentence-BERT and FAISS across more than 350 videos.

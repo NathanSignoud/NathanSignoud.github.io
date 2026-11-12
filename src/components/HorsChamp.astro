@@ -1,0 +1,152 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { cutCircle, cutPolygon, cutRect, cutStrip } from '../lib/paper';
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['horsChamp'];
+}
+const { t } = Astro.props;
+
+// bobine : cinq trous autour du moyeu
+const holes = Array.from({ length: 5 }, (_, k) => {
+  const a = ((k * 72 - 90) * Math.PI) / 180;
+  return { x: 50 + 27 * Math.cos(a), y: 50 + 27 * Math.sin(a) };
+});
+// prises d'escalade : une voie qui monte en diagonale autour de la photo
+const holds = [
+  { x: 6, y: 88, s: 10, c: 'jaune' }, { x: 22, y: 76, s: 6, c: 'blanc' }, { x: 9, y: 64, s: 7, c: 'noir' },
+  { x: 33, y: 89, s: 5, c: 'bleu' }, { x: 45, y: 79, s: 9, c: 'jaune' }, { x: 60, y: 89, s: 6, c: 'noir' },
+  { x: 72, y: 74, s: 10, c: 'blanc' }, { x: 87, y: 63, s: 6, c: 'jaune' }, { x: 84, y: 88, s: 5, c: 'bleu' },
+  { x: 90, y: 38, s: 7, c: 'noir' }, { x: 3, y: 28, s: 6, c: 'blanc' }, { x: 86, y: 6, s: 8, c: 'jaune' },
+];
+---
+<section class="hc" id="hors-champ" aria-labelledby="hc-title">
+  <header class="head">
+    <h2 id="hc-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+
+  <figure class="panel cinema" data-assemble>
+    <div class="art">
+      <i class="cut reel" data-piece style={`clip-path:${cutCircle(31)}`} aria-hidden="true">
+        {holes.map((h) => <i class="hole" style={`left:${h.x}%;top:${h.y}%`}></i>)}
+        <i class="hole hub"></i>
+      </i>
+      <i class="cut reel small" data-piece style={`clip-path:${cutCircle(32)}`} aria-hidden="true">
+        {holes.map((h) => <i class="hole" style={`left:${h.x}%;top:${h.y}%`}></i>)}
+      </i>
+      <div class="film" data-piece style={`clip-path:${cutStrip(33, 40, 2)}`}>
+        <i class="frame" aria-hidden="true"></i>
+        <PhotoSlot name="cinema" alt={t.cinema.alt} label={t.cinema.photo} class="frame photo" />
+        <i class="frame" aria-hidden="true"></i>
+      </div>
+    </div>
+    <figcaption><h3>{t.cinema.title}</h3><p>{t.cinema.text}</p></figcaption>
+  </figure>
+
+  <figure class="panel climb" data-assemble>
+    <div class="art">
+      <PhotoSlot name="escalade" alt={t.climb.alt} label={t.climb.photo} class="volume" style={`clip-path:${cutRect(41, 1.5, 1)};--tone:var(--jaune)`} />
+      {holds.map((h, i) => (
+        <i class="cut hold" data-piece aria-hidden="true"
+          style={`left:${h.x}%;top:${h.y}%;width:${h.s}%;background:var(--${h.c});clip-path:${cutCircle(50 + i, 24, 7)}`}></i>
+      ))}
+    </div>
+    <figcaption><h3>{t.climb.title}</h3><p>{t.climb.text}</p></figcaption>
+  </figure>
+
+  <figure class="panel hike" data-assemble>
+    <div class="art">
+      <i class="cut sun" data-piece style={`clip-path:${cutCircle(61)}`} aria-hidden="true"></i>
+      <i class="cut peak back" data-piece style={`clip-path:${cutPolygon(62, [[50, 2], [98, 98], [2, 98]], 7, 0.9)}`} aria-hidden="true"></i>
+      <PhotoSlot name="randonnee" alt={t.hike.alt} label={t.hike.photo} class="peak front"
+        style={`clip-path:${cutPolygon(63, [[50, 2], [98, 98], [2, 98]], 7, 0.7)}`} />
+    </div>
+    <figcaption><h3>{t.hike.title}</h3><p>{t.hike.text}</p></figcaption>
+  </figure>
+
+  <div class="vo">
+    <h3 class="vo-title">{t.vo.title}</h3>
+    <p class="vo-lede">{t.vo.lede}</p>
+    <ul class="tracks" role="list">
+      {t.vo.tracks.map((l, i) => (
+        <li>
+          <i class:list={['dot', { on: i === 0 }]} style={`clip-path:${cutCircle(70 + i)}`} aria-hidden="true"></i>
+          <span class="code" aria-hidden="true">{l.code}</span>
+          <span class="name">{l.name}</span>
+          <span class="lvl">{l.level}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hc {
+    position: relative; background: var(--jaune); color: var(--noir);
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(3rem, 7vw, 6rem);
+    padding: clamp(5rem, 12vh, 9rem) var(--pad);
+  }
+  .head { grid-column: 1 / 7; grid-row: 1; }
+  .lede { margin-top: 1.4rem; max-width: 44ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; }
+
+  .panel { position: relative; margin: 0; }
+  .art { position: relative; overflow: hidden; box-shadow: 0 1px 0 rgb(0 0 0 / 0.12), 0 26px 40px -22px rgb(0 0 0 / 0.5); }
+  .art > :global(*) { position: absolute; }
+  .cut { display: block; }
+  figcaption { margin-top: 1.2rem; max-width: 38ch; }
+  figcaption h3 { font: 700 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--jost); }
+  figcaption p { margin-top: 0.4rem; }
+
+  /* cinéma : deux bobines et une pellicule dont une image attend une photo */
+  .cinema { grid-column: 7 / 13; grid-row: 1; align-self: end; rotate: -1.2deg; }
+  .cinema .art { aspect-ratio: 16 / 9; background: var(--noir); }
+  .reel { left: 6%; top: 7%; width: 27%; aspect-ratio: 1; background: var(--jaune); }
+  .reel.small { left: 31%; top: 3%; width: 17%; background: var(--blanc); }
+  .hole { position: absolute; width: 17%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--noir); }
+  .hole.hub { left: 50%; top: 50%; width: 11%; }
+  .film {
+    left: -2%; right: -2%; top: 53%; height: 40%;
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 3%; padding: 3.2% 3%;
+    background:
+      repeating-linear-gradient(90deg, var(--noir) 0 2.2%, transparent 2.2% 4.4%) 0 0.9% / 100% 9% no-repeat,
+      repeating-linear-gradient(90deg, var(--noir) 0 2.2%, transparent 2.2% 4.4%) 0 99% / 100% 9% no-repeat,
+      var(--blanc);
+  }
+  .frame { position: relative; display: block; background: #26221f; margin-block: 4%; }
+  .film :global(.photo) { position: relative; }
+
+  /* escalade : le panneau est le mur, la photo un volume */
+  .climb { grid-column: 1 / 6; grid-row: 2; rotate: 1.4deg; align-self: start; }
+  .climb .art { aspect-ratio: 4 / 5; background: var(--rouge); }
+  .climb :global(.volume) { left: 14%; top: 9%; width: 72%; height: 48%; rotate: 4deg; }
+  .hold { aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35)); }
+
+  /* randonnée : la photo est la montagne */
+  .hike { grid-column: 7 / 12; grid-row: 2; margin-top: clamp(4rem, 12vw, 10rem); rotate: -1.8deg; }
+  .hike .art { aspect-ratio: 1; background: var(--bleu); }
+  .sun { right: 9%; top: 9%; width: 22%; aspect-ratio: 1; background: var(--jaune); }
+  .peak.back { left: -6%; top: 34%; width: 62%; height: 66%; background: var(--noir); }
+  .hike :global(.peak.front) { left: 20%; top: 17%; width: 80%; height: 83%; }
+
+  /* langues : le menu « pistes audio » d'un DVD */
+  .vo { grid-column: 1 / 7; grid-row: 3; }
+  .vo-title { font: 800 clamp(1.8rem, 3.6vw, 3rem)/1 var(--jost); text-transform: uppercase; letter-spacing: -0.02em; }
+  .vo-lede { font: italic 500 1.15rem var(--besley); margin-top: 0.4rem; }
+  .tracks { list-style: none; padding: 0; margin-top: 1.4rem; display: grid; gap: 0.9rem; }
+  .tracks li { display: grid; grid-template-columns: 1.3rem 3.2rem 1fr; align-items: baseline; column-gap: 0.9rem; }
+  .dot { width: 1rem; aspect-ratio: 1; align-self: center; background: transparent; box-shadow: inset 0 0 0 2px var(--noir); }
+  .dot.on { background: var(--noir); }
+  .code { font: 800 1.5rem/1 var(--jost); }
+  .name { font: 700 1.25rem var(--jost); }
+  .lvl { grid-column: 3; font-style: italic; }
+
+  @media (max-width: 860px) {
+    .hc { grid-template-columns: 1fr; }
+    .head, .cinema, .climb, .hike, .vo { grid-column: 1; grid-row: auto; }
+    .cinema { rotate: -0.8deg; }
+    .climb { rotate: 1deg; width: 88%; }
+    .hike { rotate: -1.2deg; width: 88%; justify-self: end; }
+  }
+</style>
