@@ -1,0 +1,16 @@
+:root {
+  /* palette : encres d'impression sur papier */
+  --bleu: #1b3fcf;
+  --rouge: #e3262b;
+  --jaune: #ffd21f;
+  --blanc: #fafaf5;
+  --noir: #0d0d0d;
+
+  --jost: "Jost Variable", "Jost", system-ui, sans-serif;
+  --besley: "Besley Variable", "Besley", Georgia, serif;
+
+  --pad: clamp(1.25rem, 5vw, 4rem);
+
+  /* une feuille de papier posée à quelques millimètres du fond */
+  --paper-lift: drop-shadow(0 1px 0 rgb(0 0 0 / 0.14)) drop-shadow(0 10px 14px rgb(0 0 0 / 0.28));
+}

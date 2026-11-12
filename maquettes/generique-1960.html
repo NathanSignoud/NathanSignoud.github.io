@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette 3. Générique 1960</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&family=Besley:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#1B3FCF;--rouge:#E3262B;--jaune:#FFD21F;--blanc:#FAFAF5;--noir:#0D0D0D;
+  --jost:"Jost",sans-serif;--besley:"Besley",serif;--pad:clamp(1.25rem,5vw,4rem)}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.05rem/1.6 var(--besley);color:var(--noir);background:var(--blanc);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--noir);outline-offset:3px;box-shadow:0 0 0 7px var(--blanc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.back{position:fixed;left:.8rem;bottom:.8rem;z-index:20;background:var(--noir);color:var(--blanc);padding:.35rem .7rem;font:500 .8rem var(--jost);text-decoration:none}
+
+/* carton 1 : le titre */
+.hero{position:relative;min-height:100svh;background:var(--bleu);color:var(--blanc);padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero > *{position:relative;z-index:1}
+.top{font:italic 500 clamp(1.1rem,2.4vw,1.7rem) var(--besley)}
+h1{font:800 clamp(3.1rem,15vw,15rem)/.84 var(--jost);text-transform:uppercase;letter-spacing:-.035em}
+h1 span{display:block}
+h1 i{font-style:normal;display:inline-block}
+.sub{font:500 clamp(1rem,1.8vw,1.35rem)/1.4 var(--jost);max-width:36ch}
+.cut{position:absolute !important;z-index:0 !important}
+.cut.c{background:var(--jaune);border-radius:50%;width:min(34vw,26rem);aspect-ratio:1;right:6vw;top:8vh}
+.cut.t{background:var(--rouge);width:min(40vw,30rem);aspect-ratio:1;right:-4vw;bottom:-6vh;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.cut.r{background:var(--blanc);width:min(2.4vw,1.6rem);height:46vh;right:min(30vw,22rem);bottom:0}
+
+/* carton 2 : les projets */
+.sec{padding:clamp(3.5rem,10vh,7rem) var(--pad)}
+.jaune{background:var(--jaune)}
+.affiches{display:grid;grid-template-columns:1fr minmax(260px,400px);gap:clamp(2rem,7vw,7rem);align-items:center}
+.slug{font:700 1rem var(--jost);letter-spacing:.02em}
+h2{font:800 clamp(2.6rem,7vw,6.2rem)/.9 var(--jost);text-transform:uppercase;letter-spacing:-.03em;margin:.3em 0 .5em;max-width:11ch}
+.txt p:not(.slug,.memo){max-width:48ch}
+.memo{margin-top:1.8rem;padding:1rem 1.2rem;background:var(--noir);color:var(--blanc);font-style:italic;max-width:48ch}
+.poster{container-type:inline-size;position:relative;aspect-ratio:2/3;width:100%;max-width:400px;justify-self:center;background:var(--rouge);color:var(--blanc);overflow:hidden;padding:8%;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:12px 12px 0 var(--noir);transition:translate .2s,box-shadow .2s}
+.poster:hover{translate:-6px -6px;box-shadow:18px 18px 0 var(--noir)}
+.poster .o{position:absolute;border-radius:50%;background:var(--jaune);width:54%;aspect-ratio:1;left:-8%;top:3%;transition:rotate .6s}
+.poster .tri{position:absolute;background:var(--bleu);width:50%;aspect-ratio:1;right:-6%;top:14%;clip-path:polygon(50% 0,100% 100%,0 100%);transition:rotate .6s}
+.poster:hover .o{rotate:90deg}.poster:hover .tri{rotate:-25deg}
+.poster h3{position:relative;font:800 clamp(2.2rem,17cqw,3.6rem)/.88 var(--jost);text-transform:uppercase;letter-spacing:-.02em}
+.poster h3 em{display:block;margin-top:.5em;font:italic 500 clamp(.95rem,5cqw,1.2rem)/1.25 var(--besley);text-transform:none;letter-spacing:0}
+.poster dl{position:relative;margin-top:6%;padding-top:5%;border-top:3px solid var(--blanc);display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font:500 .85rem var(--jost)}
+
+/* carton 3 : le parcours */
+.axis{position:relative;height:3.4rem;margin-top:2.2rem;border-bottom:4px solid var(--noir);font:800 1.1rem var(--jost)}
+.axis span{position:absolute;top:0}
+.axis i{position:absolute;bottom:-4px;height:2.2rem}
+.axis i:nth-of-type(1){background:var(--bleu);left:20.83%;width:12.5%}
+.axis i:nth-of-type(2){background:var(--rouge);left:66.67%;width:16.67%}
+.blocks{display:grid;grid-template-columns:1fr 1fr;margin-top:1.6rem;list-style:none;padding:0}
+.blocks > li{padding:clamp(1.2rem,3vw,2.2rem);color:var(--blanc)}
+.blocks > li:first-child{background:var(--bleu)}
+.blocks > li:last-child{background:var(--rouge)}
+.blocks time{font:700 .95rem var(--jost)}
+.blocks h3{font:800 clamp(1.5rem,2.6vw,2.2rem)/1 var(--jost);text-transform:uppercase;margin:.5rem 0}
+.blocks .role{font-style:italic}
+.blocks ul{padding-left:1.1em;margin-top:.8rem;display:grid;gap:.4rem}
+
+/* carton 4 : générique de fin */
+.fin{background:var(--noir);color:var(--jaune);text-align:center;padding:clamp(4rem,12vh,8rem) var(--pad)}
+.fin h2{margin-inline:auto;color:var(--jaune);max-width:none}
+.fin h2 em{font:italic 900 1em var(--besley);text-transform:none;letter-spacing:0}
+.roll{display:grid;gap:1.3rem;margin:3rem auto;max-width:34rem}
+.roll dt{font:500 .95rem var(--jost);color:var(--blanc);opacity:.8}
+.roll dd{font:700 clamp(1.2rem,4vw,1.9rem) var(--jost);overflow-wrap:anywhere}
+.cv{display:inline-block;padding:1rem 1.8rem;font:800 1.05rem var(--jost);text-transform:uppercase;text-decoration:none;color:var(--noir);
+  background:linear-gradient(var(--rouge),var(--rouge)) 0 100%/100% 0 no-repeat,var(--jaune);transition:background-size .25s,color .25s}
+.cv:hover{background-size:100% 100%;color:var(--blanc)}
+.gag{margin-top:2.5rem;font-style:italic;color:var(--blanc);opacity:.75}
+
+@media (max-width:700px){
+  .cut.c{width:46vw;right:-6vw;top:12vh}
+  .cut.r{display:none}
+  .affiches{grid-template-columns:1fr}
+  .axis span:nth-of-type(2){left:50%}
+  .blocks{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">Les 3 directions</a>
+
+<main>
+<section class="hero">
+  <i class="cut c" aria-hidden="true"></i><i class="cut t" aria-hidden="true"></i><i class="cut r" aria-hidden="true"></i>
+  <p class="top">Un film de</p>
+  <h1 id="nom" aria-label="Nathan Signoud"><span>Nathan</span><span>Signoud</span></h1>
+  <p class="sub">Ingénieur IA et école de management. À la recherche d'un stage de fin d'études en IA, à partir de mai 2027.</p>
+</section>
+
+<section class="sec jaune affiches">
+  <div class="txt">
+    <p class="slug">Séquence 2. Les projets</p>
+    <h2>Trois affiches.</h2>
+    <p>Chaque projet est une affiche. Un clic ouvre sa page.</p>
+    <p class="memo">Note de maquette. Cette affiche n'a ni image, ni lien GitHub, ni démo : elle se compose à partir de formes découpées. Passe la souris dessus.</p>
+  </div>
+  <article class="poster">
+    <i class="o" aria-hidden="true"></i><i class="tri" aria-hidden="true"></i>
+    <h3>Jeu d'enquête <em>à personnages IA</em></h3>
+    <dl><dt>Fine-tuning</dt><dd>QLoRA, sur un LLM</dd><dt>Interface</dt><dd>Gradio</dd></dl>
+  </article>
+</section>
+
+<section class="sec">
+  <p class="slug">Séquence 3. Le parcours</p>
+  <h2>Deux stages, côte à côte.</h2>
+  <div class="axis" aria-hidden="true"><span style="left:0">2024</span><span style="left:50%">2025</span><i></i><i></i></div>
+  <ol class="blocks">
+    <li>
+      <time>Juin → août 2024</time>
+      <h3>Velotech.AI, Amsterdam</h3><p class="role">Stagiaire Data &amp; Computer Vision</p>
+      <ul><li>Un modèle YOLOv8 qui détecte les lampadaires, pour la maintenance urbaine.</li>
+      <li>Premiers résultats décevants, faute de données. J'ai piloté l'annotation par des freelances.</li></ul>
+    </li>
+    <li>
+      <time>Mai → août 2025</time>
+      <h3>ETIS × Fondation Léonie Chaptal, Cergy</h3><p class="role">Stagiaire ingénieur IA &amp; full-stack</p>
+      <ul><li>Un portail de consentement médical en React, Node.js et MongoDB.</li>
+      <li>LLaMA 3 pour résumer et traduire les documents médicaux selon le profil du patient.</li></ul>
+    </li>
+  </ol>
+</section>
+</main>
+
+<footer class="fin">
+  <h2><em>Fin</em></h2>
+  <dl class="roll">
+    <div><dt>Un film de</dt><dd>Nathan Signoud</dd></div>
+    <div><dt>E-mail</dt><dd><a href="mailto:signoudn@gmail.com">signoudn@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nathan-signoud-a114b2251/">nathan-signoud</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/NathanSignoud">NathanSignoud</a></dd></div>
+  </dl>
+  <a class="cv" href="#">Télécharger le CV (PDF)</a>
+  <p class="gag">Aucun GPU n'a été maltraité pendant le tournage.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+// les lettres du nom apparaissent dans l'ordre alphabétique : A, A, A, D, G, H, I, N, N, N, O, S, T, U
+const h1 = document.getElementById('nom');
+const letters = [...h1.querySelectorAll('span')].flatMap(s => {
+  const t = s.textContent; s.textContent = '';
+  return [...t].map(ch => { const i = document.createElement('i'); i.textContent = ch; i.setAttribute('aria-hidden', 'true'); s.append(i); return i; });
+});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const order = [...letters].sort((a, b) => a.textContent.localeCompare(b.textContent, 'fr'));
+  const tl = gsap.timeline({ delay: .3 });
+  tl.from(order, { autoAlpha: 0, scale: .2, yPercent: 40, duration: .45, ease: 'back.out(2)', stagger: .11 }, 0);
+  tl.from('.top,.sub', { autoAlpha: 0, y: 14, duration: .5, stagger: .2 }, '-=.2')
+    .from('.cut.c', { xPercent: 130, rotate: 220, duration: 1.1, ease: 'power4.out' }, 0.2)
+    .from('.cut.t', { xPercent: 60, yPercent: 60, duration: .9, ease: 'power4.out' }, 0.5)
+    .from('.cut.r', { yPercent: 100, duration: .7, ease: 'power4.out' }, 0.8);
+}
+</script>
+</body>
+</html>

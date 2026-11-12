@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les 3 directions</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 1.05rem/1.55 system-ui,sans-serif;background:#f4f4f1;color:#161616;padding:clamp(1rem,5vw,4rem)}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin-bottom:.4em}
+p.lead{max-width:60ch;margin-bottom:2.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+a.card{display:block;text-decoration:none;color:inherit;border:2px solid #161616;background:#fff;transition:translate .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{translate:-4px -4px;box-shadow:6px 6px 0 #161616;outline:none}
+.sw{display:flex;height:3.2rem}.sw i{flex:1}
+.in{padding:1.2rem}
+h2{font-size:1.4rem;margin-bottom:.4rem}
+.in p{font-size:.95rem;margin-top:.5rem}
+.in b{display:block;margin-top:.9rem;text-decoration:underline}
+</style>
+</head>
+<body>
+<h1>Trois directions pour ton site-film</h1>
+<p class="lead">Chaque maquette montre les mêmes quatre extraits : le générique d'ouverture, une affiche de projet sans image ni lien, un bout de la timeline, le générique de fin. Ouvre-les sur ordinateur, puis sur téléphone. Elles sont animées.</p>
+<div class="grid">
+  <a class="card" href="table-de-montage.html">
+    <div class="sw"><i style="background:#EDF0EA"></i><i style="background:#231A14"></i><i style="background:#FFB800"></i><i style="background:#D9301A"></i><i style="background:#1F7A5A"></i></div>
+    <div class="in"><h2>1. Table de montage</h2><p>Une pellicule sur une table lumineuse. Clair, tactile, rythmé en coupes franches. Bricolage Grotesque et Courier Prime.</p><b>Ouvrir</b></div>
+  </a>
+  <a class="card" href="nuit-americaine.html">
+    <div class="sw"><i style="background:#0A1B2A"></i><i style="background:#16405A"></i><i style="background:#DCE8EE"></i><i style="background:#FFB454"></i><i style="background:#E5533D"></i></div>
+    <div class="in"><h2>2. Nuit américaine</h2><p>Nuit bleue, lumières de ville, écran large. Sombre, lent, lyrique. Archivo et Cormorant italique.</p><b>Ouvrir</b></div>
+  </a>
+  <a class="card" href="generique-1960.html">
+    <div class="sw"><i style="background:#1B3FCF"></i><i style="background:#E3262B"></i><i style="background:#FFD21F"></i><i style="background:#FAFAF5"></i><i style="background:#0D0D0D"></i></div>
+    <div class="in"><h2>3. Générique 1960</h2><p>Cartons de titre en aplats, formes découpées, lettres révélées dans l'ordre alphabétique. Jost et Besley.</p><b>Ouvrir</b></div>
+  </a>
+</div>
+</body>
+</html>

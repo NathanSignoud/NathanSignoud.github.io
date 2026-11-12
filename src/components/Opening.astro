@@ -1,0 +1,140 @@
+---
+import { cutCircle, cutStrip } from '../lib/paper';
+import Lens from './Lens.astro';
+import type fr from '../i18n/fr.json';
+
+interface Props {
+  t: typeof fr.opening;
+}
+const { t } = Astro.props;
+
+const words = ['Nathan', 'Signoud'];
+// rang de chaque lettre dans l'ordre alphabétique : c'est son ordre d'apparition
+const flat = words.join('').toLowerCase();
+const ranks: number[] = [];
+[...flat].map((ch, k) => ({ ch, k }))
+  .sort((a, b) => a.ch.localeCompare(b.ch, 'fr') || a.k - b.k)
+  .forEach((l, r) => (ranks[l.k] = r));
+let k = 0;
+const name = words.map((w) => [...w].map((ch) => ({ ch, r: ranks[k++] })));
+
+// 2 × 6 répétitions identiques : la boucle du défilement retombe pile sur ses pieds
+const ticker = (s: string) => Array.from({ length: 12 }, () => s);
+---
+<section class="opening" data-opening aria-labelledby="opening-title">
+  <div class="stage" data-stage>
+    <p class="kicker" data-fade>{t.kicker}</p>
+
+    <div class="layer" data-depth="0.2" aria-hidden="true">
+      <div class="strip a" data-strip>
+        <div class="paper" style={`clip-path:${cutStrip(7)}`}>
+          <p class="ticker">{ticker(t.stripA).map((s) => <span>{s}</span>)}</p>
+        </div>
+      </div>
+    </div>
+    <div class="layer" data-depth="0.35" aria-hidden="true">
+      <div class="strip b" data-strip>
+        <div class="paper" style={`clip-path:${cutStrip(19)}`}>
+          <p class="ticker">{ticker(t.stripB).map((s) => <span>{s}</span>)}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-depth="0.6">
+      <div class="lens" data-lens>
+        <div class="paper" style={`clip-path:${cutCircle(5)}`}>
+          <Lens alt={t.portraitAlt} />
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-depth="1">
+      <h1 id="opening-title" class="name">
+        <span class="sr-only">Nathan Signoud</span>
+        {name.map((w, i) => (
+          <span class={`w w${i + 1}`} aria-hidden="true">
+            {w.map((l) => <span class="l"><span class="li" data-r={l.r}>{l.ch}</span></span>)}
+          </span>
+        ))}
+      </h1>
+    </div>
+
+    <p class="credit" data-fade>{t.credit}</p>
+    <p class="cue" data-fade aria-hidden="true">{t.cue}</p>
+  </div>
+
+  <div class="intro" data-intro>
+    <p class="seq">{t.seq}</p>
+    <p class="say" data-say>{t.say}</p>
+    <p class="more">{t.more}</p>
+  </div>
+</section>
+
+<style>
+  .opening { position: relative; background: var(--bleu); color: var(--blanc); isolation: isolate; }
+  .stage { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+
+  .kicker {
+    position: absolute; z-index: 5; left: var(--pad); top: var(--pad);
+    font: italic 500 clamp(1.1rem, 2vw, 1.6rem)/1 var(--besley);
+  }
+
+  .name {
+    position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
+    font: 800 clamp(3.3rem, 15.5vw, 16.5rem)/0.8 var(--jost);
+    text-transform: uppercase; letter-spacing: -0.035em;
+    filter: var(--paper-lift);
+  }
+  .w { display: block; }
+  .l, .li { display: inline-block; }
+
+  /* les deux bandes se croisent sous le nom ; la blanche file sous le disque */
+  .stage { --sh: clamp(3rem, 9vh, 5.5rem); --a-y: 84%; --a-r: -22deg; --b-y: 74%; --b-r: 4deg; }
+  .strip { position: absolute; left: -40vw; width: 180vw; height: var(--sh); filter: var(--paper-lift); }
+  .strip.a { top: calc(var(--a-y) - var(--sh) / 2); transform: rotate(var(--a-r)); }
+  .strip.b { top: calc(var(--b-y) - var(--sh) / 2); transform: rotate(var(--b-r)); }
+  .strip .paper { height: 100%; display: flex; align-items: center; overflow: hidden; }
+  .a .paper { background: var(--blanc); color: var(--noir); }
+  .b .paper { background: var(--rouge); color: var(--blanc); }
+  .ticker { display: flex; white-space: nowrap; font: 700 clamp(0.85rem, 2.4vh, 1.3rem)/1 var(--jost); text-transform: uppercase; letter-spacing: 0.08em; }
+  .ticker span { padding-right: 2.5em; }
+
+  .lens { position: absolute; right: 7vw; top: 9vh; width: min(30vw, 52vh); aspect-ratio: 1; filter: var(--paper-lift); }
+  .lens .paper { position: relative; width: 100%; height: 100%; background: var(--jaune); }
+
+  .credit {
+    position: absolute; z-index: 5; left: var(--pad); bottom: var(--pad); max-width: 34ch;
+    font: 500 clamp(1rem, 1.4vw, 1.2rem)/1.4 var(--jost);
+  }
+  .cue { position: absolute; z-index: 5; right: var(--pad); bottom: var(--pad); font: 500 0.95rem/1.4 var(--jost); }
+
+  .intro { display: grid; gap: 1.4rem; max-width: 46rem; padding: clamp(3rem, 8vh, 6rem) var(--pad); }
+  .seq { font: 700 1rem/1.2 var(--jost); }
+  .say { font: 500 clamp(2rem, 4.2vw, 3.9rem)/1.06 var(--besley); letter-spacing: -0.015em; text-wrap: balance; }
+  /* le masque de révélation ne doit pas couper les jambages (j, q, p) */
+  .say :global(.word-mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+  .more { max-width: 54ch; font-size: clamp(1rem, 1.25vw, 1.15rem); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker { animation: tick 80s linear infinite; }
+    .b .ticker { animation-direction: reverse; }
+  }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* version animée : la présentation apparaît dans la scène épinglée */
+  :global(html.motion) .intro {
+    position: absolute; z-index: 6; top: 0; left: 0; width: min(50%, 46rem); height: 100svh;
+    align-content: center; visibility: hidden;
+  }
+
+  @media (max-width: 767px) {
+    .stage { --sh: 2.8rem; --a-y: 76%; --a-r: -18deg; --b-y: 70%; --b-r: 6deg; }
+    .name { top: 40%; transform: none; font-size: 19.5vw; }
+    .lens { width: 64vw; right: -10vw; top: 13vh; }
+    .credit { max-width: 26ch; font-size: 0.95rem; }
+    .cue { display: none; }
+    .more { font-size: 0.95rem; line-height: 1.55; }
+    :global(html.motion) .intro { width: 100%; height: auto; top: auto; bottom: 0; padding-bottom: 12vh; gap: 1rem; }
+  }
+</style>

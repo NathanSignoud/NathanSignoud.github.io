@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/jost';
+import '@fontsource-variable/besley';
+import '@fontsource-variable/besley/wght-italic.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  lang: 'fr' | 'en';
+  title: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- avant le premier rendu, pour éviter un flash du contenu animé -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { startSmoothScroll, ScrollTrigger } from '../scripts/motion';
+      import { initOpening } from '../scripts/opening';
+
+      startSmoothScroll();
+      initOpening();
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import t from '../i18n/fr.json';
+---
+<Base lang="fr" title={t.meta.title} description={t.meta.description}>
+  <main id="main">
+    <Opening t={t.opening} />
+  </main>
+</Base>

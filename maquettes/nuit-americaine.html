@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette 2. Nuit américaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0A1B2A;--filtre:#16405A;--lune:#DCE8EE;--sodium:#FFB454;--feu:#E5533D;--bande:#04090F;
+  --sans:"Archivo",sans-serif;--voix:"Cormorant",serif;--pad:clamp(1.25rem,7vw,7rem);--lb:clamp(1.6rem,6.5vh,4rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:var(--lb)}
+body{background:var(--nuit);color:var(--lune);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sodium);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lb{position:fixed;left:0;right:0;height:var(--lb);background:var(--bande);z-index:10}
+.lb.t{top:0}.lb.b{bottom:0}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.back{position:fixed;left:.8rem;bottom:calc(var(--lb) + .6rem);z-index:20;background:var(--lune);color:var(--nuit);padding:.35rem .7rem;font-size:.8rem;text-decoration:none}
+
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:calc(var(--lb) + 2rem) 1rem calc(var(--lb) + 7rem);overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 40%,var(--filtre) 0,var(--nuit) 70%)}
+#bokeh{position:absolute;inset:0;width:100%;height:100%}
+h1{position:relative;font:900 clamp(2.2rem,12vw,11rem)/.92 var(--sans);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;transform-origin:50% 50%}
+h1 span{display:block}
+.voix{position:relative;margin-top:1.6rem;font:italic 400 clamp(1.3rem,3vw,2rem)/1.25 var(--voix);color:var(--sodium)}
+.sub{position:absolute;left:0;right:0;bottom:calc(var(--lb) + 1.6rem);padding-inline:1.25rem;font-size:clamp(.95rem,1.6vw,1.2rem);text-shadow:0 1px 3px #000,0 0 12px #000}
+
+.sec{padding:calc(var(--lb) + clamp(3rem,10vh,7rem)) var(--pad) clamp(3rem,10vh,7rem)}
+.slug{font:italic 400 1.3rem/1 var(--voix);color:var(--sodium)}
+h2{font:800 clamp(2.2rem,6vw,5rem)/.98 var(--sans);font-stretch:100%;letter-spacing:-.02em;margin:.35em 0 .5em;max-width:16ch}
+.memo{font:italic 400 1.2rem/1.4 var(--voix);max-width:56ch;opacity:.8;margin-top:2rem;padding-left:1rem;border-left:2px solid var(--sodium)}
+
+.poster{--x:70%;--y:40%;position:relative;aspect-ratio:2.39/1;margin-top:2.5rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.2rem,4vw,3rem);
+  background:radial-gradient(40% 70% at var(--x) var(--y),rgba(255,180,84,.85) 0,rgba(255,180,84,.18) 45%,transparent 70%),linear-gradient(110deg,#07121C,var(--filtre) 120%);
+  box-shadow:0 0 0 1px rgba(220,232,238,.15)}
+.poster .halo{position:absolute;left:var(--x);top:var(--y);width:16%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(255,230,190,.7);box-shadow:0 0 40px 6px rgba(255,180,84,.55)}
+.poster h3{position:relative;font:800 clamp(1.6rem,4.6vw,4rem)/1 var(--sans);font-stretch:112%;max-width:17ch;text-transform:uppercase;text-wrap:balance}
+.poster p{position:relative;margin-top:.7rem;font:italic 400 clamp(1.1rem,2vw,1.5rem)/1.2 var(--voix)}
+.poster small{position:absolute;right:clamp(1.2rem,4vw,3rem);bottom:clamp(1.2rem,4vw,3rem);font-size:.9rem;text-align:right;opacity:.85}
+
+.shots{list-style:none;padding:0;margin-top:2.5rem;position:relative;display:grid;gap:3.5rem}
+.shots::before{content:"";position:absolute;left:0;top:.6rem;bottom:.6rem;width:1px;background:linear-gradient(var(--filtre),var(--sodium),var(--filtre))}
+.shot{display:grid;grid-template-columns:11rem 1fr;gap:2rem;padding-left:2rem;position:relative;transition:filter 1.4s,opacity 1.4s}
+.js .shot:not(.in){filter:blur(7px);opacity:.25}
+.shot::before{content:"";position:absolute;left:-4px;top:.9rem;width:9px;height:9px;border-radius:50%;background:var(--sodium);box-shadow:0 0 14px var(--sodium)}
+.when{font:italic 400 1.7rem/1.15 var(--voix);color:var(--sodium)}
+.shot h3{font:700 1.5rem/1.15 var(--sans);font-stretch:110%}
+.shot .role{font:italic 400 1.2rem var(--voix);margin-top:.2rem}
+.shot ul{padding-left:1.1em;margin-top:.8rem;display:grid;gap:.4rem;max-width:60ch}
+
+.fin{text-align:center;padding:calc(var(--lb) + 6rem) 1.25rem calc(var(--lb) + 5rem);background:linear-gradient(var(--nuit),#050E17)}
+.fin h2{margin-inline:auto;font-stretch:125%}
+.roll{display:grid;gap:1.6rem;margin:3rem auto;max-width:36rem}
+.roll dt{font:italic 400 1.2rem var(--voix);color:var(--sodium)}
+.roll dd{font:700 clamp(1.1rem,3.4vw,1.5rem) var(--sans);font-stretch:110%;overflow-wrap:anywhere}
+.cv{display:inline-block;border:1px solid var(--sodium);color:var(--sodium);padding:.9rem 1.5rem;text-decoration:none;font-weight:700;transition:background .25s,color .25s}
+.cv:hover{background:var(--sodium);color:var(--nuit)}
+.gag{margin-top:2.5rem;font:italic 400 1.2rem var(--voix);opacity:.7}
+
+@media (max-width:700px){
+  :root{--lb:1.5rem}
+  .poster{aspect-ratio:4/5}
+  .poster .halo{width:34%}
+  .poster small{position:static;margin-top:1rem;text-align:left}
+  .shots::before{display:none}
+  .shot{grid-template-columns:1fr;gap:.4rem;padding-left:0}
+  .shot::before{display:none}
+}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">Les 3 directions</a>
+<div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+
+<main>
+<section class="hero">
+  <canvas id="bokeh" aria-hidden="true"></canvas>
+  <div>
+    <h1 id="nom"><span>Nathan</span><span>Signoud</span></h1>
+    <p class="voix">Ingénieur IA, école de management : deux regards sur le même projet.</p>
+  </div>
+  <p class="sub">Je cherche un stage de fin d'études en IA, à partir de mai 2027.</p>
+</section>
+
+<section class="sec">
+  <p class="slug">Séquence 2. Les projets</p>
+  <h2>Trois projets, un écran large.</h2>
+  <article class="poster" id="poster">
+    <span class="halo" aria-hidden="true"></span>
+    <h3>Jeu d'enquête à personnages IA</h3>
+    <p>Des suspects qui restent cohérents.</p>
+    <small>Fine-tuning QLoRA<br>Interface Gradio</small>
+  </article>
+  <p class="memo">Note de maquette. Cette affiche n'a ni image, ni lien GitHub, ni démo : la lumière se compose toute seule. Bouge la souris, elle te suit.</p>
+</section>
+
+<section class="sec">
+  <p class="slug">Séquence 3. Le parcours</p>
+  <h2>Un plan après l'autre.</h2>
+  <ol class="shots">
+    <li class="shot">
+      <p class="when">Juin → août 2024</p>
+      <div><h3>Velotech.AI, Amsterdam</h3><p class="role">Stagiaire Data &amp; Computer Vision</p>
+      <ul><li>Un modèle YOLOv8 qui détecte les lampadaires, pour la maintenance urbaine.</li>
+      <li>Premiers résultats décevants, faute de données. J'ai piloté l'annotation par des freelances.</li></ul></div>
+    </li>
+    <li class="shot">
+      <p class="when">Mai → août 2025</p>
+      <div><h3>Laboratoire ETIS × Fondation Léonie Chaptal, Cergy</h3><p class="role">Stagiaire ingénieur IA &amp; full-stack</p>
+      <ul><li>Un portail de consentement médical en React, Node.js et MongoDB.</li>
+      <li>LLaMA 3 pour résumer et traduire les documents médicaux selon le profil du patient.</li></ul></div>
+    </li>
+  </ol>
+  <p class="memo">Note de maquette. Chaque plan passe du flou au net quand il arrive à l'écran, comme une mise au point.</p>
+</section>
+</main>
+
+<footer class="fin">
+  <p class="slug">Fin</p>
+  <h2>Générique de fin</h2>
+  <dl class="roll">
+    <div><dt>Un film de</dt><dd>Nathan Signoud</dd></div>
+    <div><dt>E-mail</dt><dd><a href="mailto:signoudn@gmail.com">signoudn@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nathan-signoud-a114b2251/">nathan-signoud</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/NathanSignoud">NathanSignoud</a></dd></div>
+  </dl>
+  <a class="cv" href="#">Télécharger le CV (PDF)</a>
+  <p class="gag">Aucun GPU n'a été maltraité pendant le tournage.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+// plans qui passent du flou au net
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .35 });
+document.querySelectorAll('.shot').forEach(s => still ? s.classList.add('in') : io.observe(s));
+
+// la lumière de l'affiche suit le curseur
+const poster = document.getElementById('poster');
+poster.addEventListener('pointermove', e => {
+  const r = poster.getBoundingClientRect();
+  poster.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100) + '%');
+  poster.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100) + '%');
+});
+
+// nom : image anamorphique écrasée, puis étirée et mise au point
+if (!still) gsap.fromTo('#nom', { scaleX: .55, filter: 'blur(16px)', opacity: 0, letterSpacing: '.25em' },
+  { scaleX: 1, filter: 'blur(0px)', opacity: 1, letterSpacing: '-.01em', duration: 3, ease: 'power3.out', delay: .3, clearProps: 'filter' });
+
+// bokeh : la souris (axe vertical) déplace le plan de mise au point
+const cv = document.getElementById('bokeh'), g = cv.getContext('2d');
+let W, H, focus = .5, tf = .5;
+const lights = Array.from({ length: 30 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: Math.random(), s: .15 + Math.random() * .5, c: i % 7 ? '255,180,84' : '229,83,61', a: .3 + Math.random() * .5 }));
+const fit = () => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; draw(); };
+function draw() {
+  g.clearRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  for (const l of lights) {
+    const d = Math.abs(l.z - focus), r = (14 + l.z * 34) * (W < 700 ? .7 : 1) + d * 40;
+    // le flou est simulé par la douceur du bord : bien moins coûteux qu'un filtre canvas
+    const x = l.x * W, y = l.y * H, soft = Math.min(.85, .08 + d * 1.5);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(${l.c},${l.a * .45})`);
+    gr.addColorStop(1 - soft, `rgba(${l.c},${l.a * .75})`);
+    gr.addColorStop(1, `rgba(${l.c},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+}
+addEventListener('resize', fit); fit();
+if (!still) {
+  addEventListener('pointermove', e => tf = e.clientY / innerHeight);
+  (function loop() {
+    focus += (tf - focus) * .06;
+    for (const l of lights) { l.x += l.s * .00006; if (l.x > 1.05) l.x = -.05; }
+    draw(); requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>
