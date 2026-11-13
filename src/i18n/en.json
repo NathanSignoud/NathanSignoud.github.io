@@ -86,17 +86,16 @@
     "seq": "Sequence 4. Skills",
     "title": "Cast",
     "lede": "The full cast, role by role.",
-    "groups": { "ai": "Starring as AI and data", "web": "Starring as the web", "business": "Starring as business" }
+    "groups": { "ai": "Starring as AI and data", "production": "Starring as production", "business": "Starring as business" }
   },
   "credits": {
     "title": "End credits",
     "rows": [
       ["A film by", "Nathan Signoud"],
       ["Written, trained and edited by", "Nathan Signoud"],
-      ["Shot in", "Cergy, Amsterdam, Paris, Ottawa"],
+      ["Shot in", "Cergy, Grenoble, Amsterdam, Ottawa, Paris"],
       ["Schools", "CY Tech, GEM, Telfer School of Management"],
-      ["Original version", "French, English, Italian"],
-      ["Typefaces", "Jost, Besley"]
+      ["Original version", "French, English, Italian"]
     ],
     "pitch": "The next shot starts in May 2027.",
     "pitchMore": "A six-month end-of-studies internship in AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
@@ -104,7 +103,6 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "end": "The End",
-    "gag": "No GPUs were harmed in the making of this film.",
     "hint": "There's one hidden scene left. Old-school gamers know the code."
   },
   "egg": {

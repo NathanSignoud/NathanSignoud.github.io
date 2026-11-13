@@ -86,17 +86,16 @@
     "seq": "Séquence 4. Compétences",
     "title": "Distribution",
     "lede": "Le casting complet, rôle par rôle.",
-    "groups": { "ai": "Dans le rôle de l'IA et de la data", "web": "Dans le rôle du web", "business": "Dans le rôle du business" }
+    "groups": { "ai": "Dans le rôle de l'IA et de la data", "production": "Dans le rôle de la production", "business": "Dans le rôle du business" }
   },
   "credits": {
     "title": "Générique de fin",
     "rows": [
       ["Un film de", "Nathan Signoud"],
       ["Scénario, entraînement et montage", "Nathan Signoud"],
-      ["Tourné à", "Cergy, Amsterdam, Paris, Ottawa"],
+      ["Tourné à", "Cergy, Grenoble, Amsterdam, Ottawa, Paris"],
       ["Écoles", "CY Tech, GEM, Telfer School of Management"],
-      ["En version originale", "Français, anglais, italien"],
-      ["Typographies", "Jost, Besley"]
+      ["En version originale", "Français, anglais, italien"]
     ],
     "pitch": "Le prochain plan se tourne en mai 2027.",
     "pitchMore": "Stage de fin d'études de six mois, en IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
@@ -104,7 +103,6 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "end": "Fin",
-    "gag": "Aucun GPU n'a été maltraité pendant le tournage.",
     "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code."
   },
   "egg": {

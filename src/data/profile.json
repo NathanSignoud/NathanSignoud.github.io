@@ -5,10 +5,13 @@
   "github": "https://github.com/NathanSignoud",
   "skills": {
     "ai": ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "YOLOv8", "Roboflow", "LLaMA 3", "Fine-tuning QLoRA", "Whisper", "Sentence-BERT", "FAISS", "Gradio", "Spark", "Scala", "Java"],
-    "web": ["React", "Node.js", "Express", "MongoDB", "Flask", "JWT"],
+    "production": {
+      "fr": ["Voyage d'intégration de 450 personnes sur 5 jours", "43 000 € d'événements autofinancés", "Pilotage de l'annotation par des freelances", "Rédaction d'un cahier des charges", "Recrutement d'un freelance", "Gestion de projet", "Méthodes Agile"],
+      "en": ["A 450-person induction trip over 5 days", "€43,000 of self-funded events", "Running annotation work with freelancers", "Writing specifications", "Recruiting a freelancer", "Project management", "Agile methods"]
+    },
     "business": {
-      "fr": ["Gestion de projet", "Méthodes Agile", "Transformation digitale", "Modélisation Excel", "HubSpot", "Prospection B2B"],
-      "en": ["Project management", "Agile methods", "Digital transformation", "Excel modelling", "HubSpot", "B2B prospecting"]
+      "fr": ["Transformation digitale", "Modélisation Excel", "HubSpot", "Prospection B2B"],
+      "en": ["Digital transformation", "Excel modelling", "HubSpot", "B2B prospecting"]
     }
   }
 }
