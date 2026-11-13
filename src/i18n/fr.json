@@ -180,7 +180,9 @@
     "pitchMore": "Stage de fin d'études de six mois, en IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
     "end": "Fin",
     "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code.",
-    "chapter": "Générique de fin"
+    "chapter": "Générique de fin",
+    "codeLabel": "Haut, haut, bas, bas, gauche, droite, gauche, droite, B, A",
+    "touchHint": "Sur téléphone : glissez dans ces directions, puis touchez deux fois."
   },
   "contact": {
     "dock": "Me contacter",
@@ -195,8 +197,19 @@
     "newTab": "(s'ouvre dans un nouvel onglet)"
   },
   "egg": {
-    "title": "Scène cachée",
-    "text": "Vous avez trouvé le code. Écrivez-moi : on en parle autour d'un café.",
+    "title": "Scène cachée : détecte les lampadaires",
+    "rules": "Cliquez sur les lampadaires avant que YOLOv8 ne les détecte. Vous avez 20 secondes. (YOLOv8 est simulé : sa partition est écrite à l’avance.)",
+    "start": "Lancer la prise",
+    "replay": "Rejouer",
+    "you": "Vous",
+    "lamp": "Lampadaire",
+    "tag": "lampadaire",
+    "final": "Vous : {you}. YOLOv8 : {bot}.",
+    "win": "L'humain garde l'avantage. Pour cette fois.",
+    "lose": "YOLOv8 gagne cette prise.",
+    "draw": "Égalité. Il faudra une prise 2.",
+    "text": "Vous avez trouvé la scène cachée. Écrivez-moi, on en parle autour d'un café.",
+    "write": "Écrire un message",
     "close": "Reprendre le film"
   },
   "reperages": {
@@ -367,5 +380,23 @@
     "open": "Voir la page détaillée",
     "navLabel": "Pages voisines",
     "newTab": "(s'ouvre dans un nouvel onglet)"
+  },
+  "form": {
+    "title": "Écrire un message",
+    "name": "Nom",
+    "email": "E-mail",
+    "company": "Entreprise (optionnel)",
+    "message": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Message reçu, coupez !",
+    "successMore": "Je vous réponds vite.",
+    "error": "Le message n'est pas parti. Réessayez, ou écrivez-moi directement à",
+    "invalid": {
+      "name": "Indiquez votre nom.",
+      "email": "Indiquez une adresse e-mail valide.",
+      "message": "Écrivez quelques mots."
+    },
+    "devNote": "Visible seulement en local : renseignez web3formsKey dans src/site.config.ts pour activer le formulaire en ligne."
   }
 }

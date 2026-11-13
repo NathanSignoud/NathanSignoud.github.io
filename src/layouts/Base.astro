@@ -6,7 +6,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Social from '../components/Social.astro';
-import { dicts, type Lang } from '../lib/i18n';
+import { dicts, root, type Lang } from '../lib/i18n';
 import profile from '../data/profile.json';
 
 interface Props {
@@ -68,10 +68,27 @@ const ld = {
     <Social t={t.contact} variant="dock" startHidden={home} />
     <slot />
 
-    <dialog id="egg" class="egg" aria-labelledby="egg-title">
-      <p id="egg-title" class="egg-title">{t.egg.title}</p>
-      <p class="egg-text">{t.egg.text}</p>
-      <form method="dialog"><button class="chip">{t.egg.close}</button></form>
+    <!-- scène cachée : le mini-jeu « Détecte les lampadaires » -->
+    <dialog id="egg" class="egg" aria-labelledby="egg-title"
+      data-lamp={t.egg.lamp} data-tag={t.egg.tag} data-final={t.egg.final} data-win={t.egg.win} data-lose={t.egg.lose} data-draw={t.egg.draw}>
+      <div class="g-top">
+        <p id="egg-title" class="egg-title">{t.egg.title}</p>
+        <p class="g-score" aria-live="polite">
+          <span>{t.egg.you} <b data-you>0</b></span><span>YOLOv8 <b data-bot>0</b></span><span><b data-time>20</b> s</span>
+        </p>
+      </div>
+      <div class="street" data-street></div>
+      <p class="g-intro" data-intro>{t.egg.rules}</p>
+      <div class="g-end" data-end hidden>
+        <p class="g-final" data-final></p>
+        <p class="egg-text">{t.egg.text}</p>
+        <a class="chip" href={`${root(lang)}#contact-form`} data-write>{t.egg.write}</a>
+      </div>
+      <div class="g-actions">
+        <button class="chip" type="button" data-start>{t.egg.start}</button>
+        <button class="chip" type="button" data-replay>{t.egg.replay}</button>
+        <form method="dialog"><button class="chip">{t.egg.close}</button></form>
+      </div>
     </dialog>
 
     <script>
@@ -87,6 +104,7 @@ const ld = {
       import { initReperages } from '../scripts/reperages';
       import { initTrailers } from '../scripts/trailers';
       import { initProgress } from '../scripts/progress';
+      import { initForm } from '../scripts/form';
 
       startSmoothScroll();
       // dans l'ordre des scènes : chaque épinglage décale ceux qui suivent
@@ -101,6 +119,7 @@ const ld = {
       initEgg();
       initContact();
       initProgress();
+      initForm();
       document.fonts.ready.then(() => {
         ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
         ScrollTrigger.refresh();

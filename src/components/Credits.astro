@@ -1,14 +1,16 @@
 ---
 import Social from './Social.astro';
+import ContactForm from './ContactForm.astro';
 import { hasCv } from '../lib/cv';
 import type { Dict } from '../lib/i18n';
 
 interface Props {
   t: Dict['credits'];
   contact: Dict['contact'];
+  form: Dict['form'];
   cv: string;
 }
-const { t, contact, cv } = Astro.props;
+const { t, contact, form, cv } = Astro.props;
 ---
 <section class="fin" id="contact" aria-labelledby="fin-title" data-chapter={t.chapter}>
   <h2 id="fin-title" class="title">{t.title}</h2>
@@ -22,6 +24,7 @@ const { t, contact, cv } = Astro.props;
     <p class="big">{t.pitch}</p>
     <p class="more">{t.pitchMore}</p>
     <Social t={contact} variant="credits" />
+    <ContactForm t={form} />
     {hasCv && <a class="cv" href="/cv.pdf" download data-magnetic>{cv}</a>}
   </div>
 </section>
@@ -32,6 +35,8 @@ const { t, contact, cv } = Astro.props;
 
 <footer class="foot">
   <p class="hint">{t.hint}</p>
+  <!-- l'indice : discret, il se révèle au survol -->
+  <p class="code" tabindex="0"><span class="keys" aria-label={t.codeLabel}>↑ ↑ ↓ ↓ ← → ← → B A</span><span class="touch">{t.touchHint}</span></p>
 </footer>
 
 <style>
@@ -59,8 +64,12 @@ const { t, contact, cv } = Astro.props;
   .iris-disc { width: 100%; height: 100%; display: grid; place-items: center; background: var(--jaune); color: var(--noir); clip-path: circle(var(--r, 34%) at 50% 50%); }
   .end { font: italic 800 clamp(4rem, 16vw, 13rem)/1 var(--besley); }
 
-  .foot { background: var(--noir); color: rgb(250 250 245 / 0.75); text-align: center; padding: 0 var(--pad) 3rem; font: italic 400 1rem var(--besley); }
-  .hint { margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.7; }
+  .foot { background: var(--noir); color: rgb(250 250 245 / 0.75); text-align: center; padding: 0.4rem var(--pad) 3rem; font: italic 400 1rem var(--besley); }
+  .hint { font-size: 0.9rem; opacity: 0.7; }
+  .code { margin-top: 0.8rem; font: 700 0.95rem var(--jost); letter-spacing: 0.3em; opacity: 0.12; transition: opacity 0.4s; }
+  .code:hover, .code:focus-visible { opacity: 0.9; }
+  .touch { display: none; font: italic 400 0.9rem var(--besley); letter-spacing: 0; }
+  @media (hover: none) { .code { opacity: 0.35; } .keys { display: block; } .touch { display: block; margin-top: 0.3rem; } }
 
   @media (max-width: 640px) {
     .rows div { grid-template-columns: 1fr; gap: 0.1rem; }

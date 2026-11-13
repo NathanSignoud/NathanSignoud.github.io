@@ -28,7 +28,7 @@ const t = dicts[lang];
     <Timeline lang={lang} t={t.timeline} />
     <Toolbox lang={lang} t={t.toolbox} />
     <Distribution t={t.distribution} href={(slug) => experiencePath(lang, slug)} />
-    <Credits t={t.credits} contact={t.contact} cv={t.nav.cv} />
+    <Credits t={t.credits} contact={t.contact} form={t.form} cv={t.nav.cv} />
     <Progress label={t.short.progress} />
   </main>
 </Base>

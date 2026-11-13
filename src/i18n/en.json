@@ -180,7 +180,9 @@
     "pitchMore": "A six-month end-of-studies internship in AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
     "end": "The End",
     "hint": "There's one hidden scene left. Old-school gamers know the code.",
-    "chapter": "End credits"
+    "chapter": "End credits",
+    "codeLabel": "Up, up, down, down, left, right, left, right, B, A",
+    "touchHint": "On a phone: swipe in these directions, then tap twice."
   },
   "contact": {
     "dock": "Contact me",
@@ -195,8 +197,19 @@
     "newTab": "(opens in a new tab)"
   },
   "egg": {
-    "title": "Hidden scene",
-    "text": "You found the code. Write to me: let's talk over a coffee.",
+    "title": "Hidden scene: spot the street lamps",
+    "rules": "Click the street lamps before YOLOv8 detects them. You have 20 seconds. (YOLOv8 is simulated: its moves are scripted.)",
+    "start": "Roll the take",
+    "replay": "Play again",
+    "you": "You",
+    "lamp": "Street lamp",
+    "tag": "street lamp",
+    "final": "You: {you}. YOLOv8: {bot}.",
+    "win": "Humans win. This time.",
+    "lose": "YOLOv8 wins this take.",
+    "draw": "It's a tie. We'll need a take 2.",
+    "text": "You found the hidden scene. Write to me: let's talk over a coffee.",
+    "write": "Send a message",
     "close": "Back to the film"
   },
   "reperages": {
@@ -367,5 +380,23 @@
     "open": "See the detailed page",
     "navLabel": "Neighbouring pages",
     "newTab": "(opens in a new tab)"
+  },
+  "form": {
+    "title": "Send a message",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company (optional)",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Message received, that's a wrap!",
+    "successMore": "I'll get back to you soon.",
+    "error": "The message didn't go through. Try again, or write to me directly at",
+    "invalid": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "message": "Please write a few words."
+    },
+    "devNote": "Visible locally only: set web3formsKey in src/site.config.ts to enable the form online."
   }
 }

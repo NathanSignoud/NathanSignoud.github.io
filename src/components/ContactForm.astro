@@ -1,0 +1,53 @@
+---
+import { siteConfig } from '../site.config';
+import profile from '../data/profile.json';
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['form'];
+}
+const { t } = Astro.props;
+const key = siteConfig.web3formsKey;
+// en ligne, pas de clé = pas de formulaire ; en local, on le montre avec un avertissement
+const show = Boolean(key) || import.meta.env.DEV;
+---
+{show && (
+  <form class="cf" id="contact-form" method="post" action="https://api.web3forms.com/submit" novalidate data-contact-form
+    data-key={key} data-err-name={t.invalid.name} data-err-email={t.invalid.email} data-err-message={t.invalid.message}
+    data-sending={t.sending} data-send={t.send}>
+    <h3 class="cf-title">{t.title}</h3>
+    {!key && <p class="dev">{t.devNote}</p>}
+    <div class="row">
+      <label class="field"><span>{t.name}</span><input name="name" autocomplete="name" required maxlength="120" aria-describedby="err-name" /><em id="err-name" class="err"></em></label>
+      <label class="field"><span>{t.email}</span><input name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="err-email" /><em id="err-email" class="err"></em></label>
+    </div>
+    <label class="field"><span>{t.company}</span><input name="company" autocomplete="organization" maxlength="160" /></label>
+    <label class="field"><span>{t.message}</span><textarea name="message" rows="5" required maxlength="5000" aria-describedby="err-message"></textarea><em id="err-message" class="err"></em></label>
+    <!-- piège à robots : invisible pour les humains, rempli par les robots -->
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="send" type="submit" data-magnetic>{t.send}</button>
+    <div class="status" role="status" aria-live="polite" data-status></div>
+    <template data-success><p class="ok"><strong>{t.success}</strong> {t.successMore}</p></template>
+    <template data-error><p class="ko">{t.error} <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p></template>
+  </form>
+)}
+
+<style>
+  .cf { scroll-margin-top: 5rem; margin: 3.5rem auto 0; max-width: 44rem; text-align: left; display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--blanc); color: var(--noir); box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.9); }
+  .cf-title { font: 800 clamp(1.4rem, 2.6vw, 2rem)/1 var(--jost); text-transform: uppercase; }
+  .dev { padding: 0.6rem 0.8rem; outline: 2px dashed var(--rouge); font: 600 0.85rem var(--jost); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: grid; gap: 0.35rem; font: 600 0.95rem var(--jost); }
+  input, textarea { width: 100%; padding: 0.7rem 0.8rem; border: 2px solid var(--noir); border-radius: 0; background: #fff; color: var(--noir); font: 400 1rem var(--besley); }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; box-shadow: none; }
+  [aria-invalid='true'] { border-color: var(--rouge); }
+  .err { min-height: 1.1em; font: italic 500 0.88rem var(--besley); color: var(--rouge); }
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+  .send { justify-self: start; padding: 0.95rem 1.6rem; border: 0; background: var(--noir); color: var(--blanc); font: 800 1rem var(--jost); text-transform: uppercase; cursor: pointer; }
+  .send:hover { background: var(--rouge); }
+  .send:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; box-shadow: none; }
+  .send[disabled] { opacity: 0.6; cursor: wait; }
+  .status :global(.ok) { padding: 0.9rem 1rem; background: var(--jaune); font-size: 1.05rem; }
+  .status :global(.ko) { padding: 0.9rem 1rem; background: var(--rouge); color: var(--blanc); }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>

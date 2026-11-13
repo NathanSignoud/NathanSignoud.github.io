@@ -7,7 +7,7 @@ export function initCredits() {
   const disc = iris.firstElementChild as HTMLElement;
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.fromTo(disc, { '--r': '75%' }, {
-      '--r': '2.5%',
+      '--r': '0%',
       ease: 'power1.in',
       scrollTrigger: { trigger: iris, start: 'top top', end: '+=100%', pin: true, scrub: 0.6 },
     });

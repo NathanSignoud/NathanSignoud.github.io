@@ -67,21 +67,42 @@ a { color: inherit; }
 .cursor.labeled { width: 104px; height: 104px; margin: -52px 0 0 -52px; background: var(--jaune); }
 .cursor span { font: 700 0.8rem/1.1 var(--jost); color: var(--noir); text-align: center; padding: 0 0.6rem; }
 
-/* scène cachée : un carton de film muet */
+/* scène cachée : le mini-jeu « Détecte les lampadaires » */
 .egg {
-  max-width: min(34rem, 90vw); padding: clamp(2rem, 5vw, 3rem); border: 0; text-align: center;
-  background: var(--noir); color: var(--blanc);
-  outline: 2px solid var(--blanc); outline-offset: -14px;
+  width: min(56rem, 94vw); max-height: 94svh; margin: auto; padding: clamp(1rem, 3vw, 1.6rem); border: 0;
+  background: var(--noir); color: var(--blanc); display: none; gap: 1rem;
 }
-.egg::backdrop { background: rgb(0 0 0 / 0.6); }
-.egg-title { font: italic 600 2rem var(--besley); }
-.egg-text { margin: 1rem 0 1.6rem; font-size: 1.2rem; }
-html.silent body { filter: grayscale(1) sepia(0.25) contrast(1.15); }
-@media (prefers-reduced-motion: no-preference) {
-  html.silent body { animation: flicker 0.18s steps(2) infinite; }
+.egg[open] { display: grid; }
+.egg::backdrop { background: rgb(0 0 0 / 0.7); }
+.g-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; }
+.egg-title { font: italic 600 clamp(1.4rem, 3vw, 2rem) var(--besley); color: var(--jaune); }
+.g-score { display: flex; gap: 1.2rem; font: 600 1rem var(--jost); }
+.g-score b { font-size: 1.3rem; color: var(--jaune); font-variant-numeric: tabular-nums; }
+.street {
+  position: relative; height: min(52svh, 22rem); overflow: hidden;
+  background:
+    linear-gradient(transparent 82%, #2a2622 82% 86%, #3b3530 86%) ,
+    linear-gradient(90deg, transparent 4%, #142e9a 4% 18%, transparent 18% 24%, #142e9a 24% 33%, transparent 33% 46%, #142e9a 46% 63%, transparent 63% 70%, #142e9a 70% 88%, transparent 88%) 0 34% / 100% 50% no-repeat,
+    var(--bleu);
 }
-@keyframes flicker { 50% { filter: grayscale(1) sepia(0.25) contrast(1.15) brightness(1.08); } }
-
+.g-lamp {
+  position: absolute; bottom: 14%; height: calc(var(--h) * 70%); aspect-ratio: 1 / 3; translate: -50% 0;
+  padding: 0; border: 0; background: none; cursor: crosshair;
+}
+.g-lamp svg { width: 100%; height: 100%; }
+.g-lamp:focus-visible { outline: 3px solid var(--blanc); outline-offset: 4px; box-shadow: none; }
+/* la boîte de YOLOv8 se referme sur le lampadaire : il faut cliquer avant */
+.bbox { position: absolute; inset: -8% -30%; outline: 3px solid var(--jaune); clip-path: inset(0 100% 100% 0); animation: scan var(--yolo) linear forwards; pointer-events: none; }
+.bbox i { position: absolute; left: -3px; top: -1.4rem; padding: 0.1rem 0.35rem; background: var(--jaune); color: var(--noir); font: 700 0.7rem/1.2 var(--jost); font-style: normal; white-space: nowrap; }
+@keyframes scan { to { clip-path: inset(0 -10% -10% 0); } }
+.g-lamp[data-done='bot'] .bbox { background: rgb(255 210 31 / 0.3); }
+.g-lamp[data-done='you'] { opacity: 0; scale: 1.3; transition: opacity 0.4s, scale 0.4s; }
+.g-lamp[data-done='you'] .bbox { display: none; }
+.g-intro, .egg-text { font-size: 1.05rem; max-width: 52ch; }
+.g-final { font: 700 1.3rem var(--jost); color: var(--jaune); }
+.g-end { display: grid; gap: 0.8rem; justify-items: start; }
+.g-end[hidden], .g-intro[hidden], [data-start][hidden], [data-replay][hidden] { display: none; }
+.g-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 /* transitions entre pages : l'affiche devient la bande-annonce (navigateurs compatibles) */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
