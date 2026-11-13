@@ -69,7 +69,8 @@ const { t, contact, form, cv } = Astro.props;
   .code { margin-top: 0.8rem; font: 700 0.95rem var(--jost); letter-spacing: 0.3em; opacity: 0.12; transition: opacity 0.4s; }
   .code:hover, .code:focus-visible { opacity: 0.9; }
   .touch { display: none; font: italic 400 0.9rem var(--besley); letter-spacing: 0; }
-  @media (hover: none) { .code { opacity: 0.35; } .keys { display: block; } .touch { display: block; margin-top: 0.3rem; } }
+  /* sans survol possible (téléphone), l'indice doit rester lisible */
+  @media (hover: none) { .code { opacity: 0.75; } .keys { display: block; } .touch { display: block; margin-top: 0.3rem; } }
 
   @media (max-width: 640px) {
     .rows div { grid-template-columns: 1fr; gap: 0.1rem; }

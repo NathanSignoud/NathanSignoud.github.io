@@ -9,7 +9,7 @@ interface Props {
 }
 const { motif, color, seed } = Astro.props;
 
-const hex: Record<string, string> = { bleu: '#1b3fcf', rouge: '#e3262b', jaune: '#ffd21f', blanc: '#fafaf5', noir: '#0d0d0d' };
+const hex: Record<string, string> = { bleu: '#1b3fcf', rouge: '#dc2227', jaune: '#ffd21f', blanc: '#fafaf5', noir: '#0d0d0d' };
 const inks = Object.keys(hex).filter((c) => c !== color);
 const pick = (n: number) => hex[inks[(seed + n) % inks.length]];
 const r = (n: number) => ((Math.sin(seed * 97 + n * 13) + 1) / 2);
@@ -46,7 +46,7 @@ const wave = [10, 22, 38, 30, 54, 70, 46, 82, 52, 66, 40, 28, 44, 20, 12];
       {wave.map((h, i) => <rect x={20 + i * 11} y={96 - h / 2} width="7" height={h} rx="1.5" fill="#0d0d0d" />)}
     </svg>
     <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
-      <path d={cutCircleAt(seed + 9, 152, 40, 25)} fill="#e3262b" />
+      <path d={cutCircleAt(seed + 9, 152, 40, 25)} fill="#dc2227" />
     </svg>
   </>
 )}
@@ -57,7 +57,7 @@ const wave = [10, 22, 38, 30, 54, 70, 46, 82, 52, 66, 40, 28, 44, 20, 12];
       <path d={cutPath(seed + 5, [[84, 140], [116, 140], [150, 180], [50, 180]], 4, 0.8)} fill="#2a2622" />
     </svg>
     <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
-      <path d={cutPath(seed, [[100, 26], [164, 136], [36, 136]], 5, 1.2)} fill="#e3262b" />
+      <path d={cutPath(seed, [[100, 26], [164, 136], [36, 136]], 5, 1.2)} fill="#dc2227" />
       <path d={cutPath(seed + 1, [[100, 50], [143, 124], [57, 124]], 4, 0.8)} fill="#fafaf5" />
       <rect x="96" y="70" width="8" height="32" fill="#0d0d0d" /><circle cx="100" cy="112" r="4.6" fill="#0d0d0d" />
       <path d={cutCircleAt(seed + 2, 174, 108, 18)} fill="#1b3fcf" />

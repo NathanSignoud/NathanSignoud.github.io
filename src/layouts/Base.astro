@@ -9,6 +9,8 @@ import Social from '../components/Social.astro';
 import { dicts, ogKey, root, type Lang } from '../lib/i18n';
 import profile from '../data/profile.json';
 import { siteConfig } from '../site.config';
+// la police des titres est préchargée : le nom s'affiche tout de suite dans sa forme finale
+import jostUrl from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -57,6 +59,7 @@ const ld = {
     <link rel="alternate" hreflang="fr" href={fr} />
     <link rel="alternate" hreflang="en" href={en} />
     <link rel="alternate" hreflang="x-default" href={fr} />
+    <link rel="preload" href={jostUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1b3fcf" />
     <meta property="og:type" content="website" />
@@ -141,31 +144,34 @@ const ld = {
       import { initForm } from '../scripts/form';
       import { initPour } from '../scripts/pour';
 
+      // Les mesures ne sont relancées que si la fenêtre change ; le calcul initial est fait
+      // une seule fois, plus bas, quand tout est en place.
+      ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,resize' });
+
       startSmoothScroll();
-      // dans l'ordre des scènes : chaque épinglage décale ceux qui suivent
-      initOpening();
-      initReperages();
-      initTrailers();
-      initCollage();
-      initTimeline();
-      initCredits();
+      initOpening(); // le premier écran, tout de suite
       initMenu();
-      initCursor();
-      initEgg();
-      initContact();
-      initProgress();
-      initForm();
-      initPour();
+
+      // Le reste, une étape par tâche : le navigateur reste réactif entre deux.
+      // Les scènes sont dans l'ordre de la page : chaque épinglage décale celles qui suivent.
+      const steps = [initReperages, initCollage, initTrailers, initTimeline, initCredits, initProgress, initContact, initCursor, initEgg, initForm, initPour];
+      const pause = () => new Promise((r) => setTimeout(r));
+      const loaded = new Promise((r) => (document.readyState === 'complete' ? r(null) : addEventListener('load', r, { once: true })));
+      (async () => {
+        for (const step of steps) {
+          await pause();
+          step();
+        }
+        await Promise.all([document.fonts.ready, loaded]);
+        ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
+        ScrollTrigger.refresh();
+        jumpToHash();
+      })();
 
       // onglet en arrière-plan : le titre passe à « Entracte… », puis revient
       const tabTitle = document.title;
       document.addEventListener('visibilitychange', () => {
         document.title = document.hidden ? document.documentElement.dataset.pause! : tabTitle;
-      });
-      document.fonts.ready.then(() => {
-        ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
-        ScrollTrigger.refresh();
-        jumpToHash();
       });
     </script>
   </body>

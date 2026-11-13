@@ -11,7 +11,7 @@ import profile from '../../data/profile.json';
 // Images de partage (1200 × 630), une par page, générées à la construction du site :
 // une affiche en papier découpé avec le titre de la page.
 const W = 1200, H = 630;
-const hex = { bleu: '#1b3fcf', rouge: '#e3262b', jaune: '#ffd21f', blanc: '#fafaf5', noir: '#0d0d0d' } as const;
+const hex = { bleu: '#1b3fcf', rouge: '#dc2227', jaune: '#ffd21f', blanc: '#fafaf5', noir: '#0d0d0d' } as const;
 type Ink = keyof typeof hex;
 type Poster = { label: string; title: string; bg: Ink; disc: Ink; lang: Lang };
 

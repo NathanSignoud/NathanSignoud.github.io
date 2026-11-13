@@ -38,10 +38,10 @@ const { t, href = () => null } = Astro.props;
   .lede { margin-top: 1.2rem; max-width: 44ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
   .roles { list-style: none; padding: 0; margin-top: clamp(2.5rem, 6vh, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
   .role { display: grid; gap: 0.35rem; padding-top: 1rem; border-top: 3px solid var(--blanc); color: inherit; text-decoration: none; }
-  .as { font: italic 400 1rem var(--besley); opacity: 0.85; }
+  .as { font: italic 400 1rem var(--besley); }
   .name { font: 800 clamp(1.6rem, 2.6vw, 2.3rem)/0.95 var(--jost); text-transform: uppercase; letter-spacing: -0.02em; }
   .fact { margin-top: 0.4rem; font-size: 1.05rem; line-height: 1.45; }
-  .org { font: 700 0.9rem var(--jost); color: var(--jaune); }
+  .org { font: 800 0.9rem var(--jost); text-transform: uppercase; letter-spacing: 0.04em; }
   a.role .name { background: linear-gradient(var(--jaune), var(--jaune)) 0 100% / 0 0.12em no-repeat; transition: background-size 0.35s; }
   a.role:hover .name, a.role:focus-visible .name { background-size: 100% 0.12em; }
   a.role:focus-visible { outline: 3px solid var(--jaune); outline-offset: 6px; box-shadow: none; }

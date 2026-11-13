@@ -95,23 +95,27 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
     font: 800 clamp(3.3rem, 15.5vw, 16.5rem)/0.8 var(--jost);
     text-transform: uppercase; letter-spacing: -0.035em;
-    filter: var(--paper-lift);
+    /* ombre du texte plutôt qu'un filtre : les lettres bougent, un filtre serait recalculé à chaque image */
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.14), 0 10px 14px rgb(0 0 0 / 0.28);
   }
   .w { display: block; }
   .l, .li { display: inline-block; }
 
   /* les deux bandes se croisent sous le nom ; la blanche file sous le disque */
   .stage { --sh: clamp(3rem, 9vh, 5.5rem); --a-y: 84%; --a-r: -22deg; --b-y: 74%; --b-r: 4deg; }
-  .strip { position: absolute; left: -40vw; width: 180vw; height: var(--sh); filter: var(--paper-lift); }
+  .strip { --sh-on: 1; position: absolute; left: -40vw; width: 180vw; height: var(--sh); }
+  /* l'ombre est une forme floue à part, immobile : le texte qui défile dans la bande ne la fait pas redessiner */
+  .strip::before { content: ""; position: absolute; inset: 16% 0 4%; background: rgb(0 0 0 / 0.34); filter: blur(7px); translate: 0 9px; opacity: var(--sh-on); }
   .strip.a { top: calc(var(--a-y) - var(--sh) / 2); transform: rotate(var(--a-r)); }
   .strip.b { top: calc(var(--b-y) - var(--sh) / 2); transform: rotate(var(--b-r)); }
-  .strip .paper { height: 100%; display: flex; align-items: center; overflow: hidden; }
+  .strip .paper { position: relative; height: 100%; display: flex; align-items: center; overflow: hidden; }
   .a .paper { background: var(--blanc); color: var(--noir); }
   .b .paper { background: var(--rouge); color: var(--blanc); }
   .ticker { display: flex; white-space: nowrap; font: 700 clamp(0.85rem, 2.4vh, 1.3rem)/1 var(--jost); text-transform: uppercase; letter-spacing: 0.08em; }
   .ticker span { padding-right: 2.5em; }
 
-  .lens { position: absolute; right: 7vw; top: 9vh; width: min(30vw, 52vh); aspect-ratio: 1; filter: var(--paper-lift); }
+  .lens { --sh-on: 1; position: absolute; right: 7vw; top: 9vh; width: min(30vw, 52vh); aspect-ratio: 1; }
+  .lens::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; background: rgb(0 0 0 / 0.36); filter: blur(9px); translate: 0 10px; opacity: var(--sh-on); }
   .lens .paper { position: relative; width: 100%; height: 100%; background: var(--jaune); }
 
   .credit {
@@ -127,7 +131,8 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
   .say :global(.word-mask) { padding-bottom: 0.2em; margin-bottom: -0.2em; }
   .more { max-width: 54ch; font-size: clamp(1rem, 1.25vw, 1.15rem); }
 
-  @media (prefers-reduced-motion: no-preference) {
+  /* le texte des bandes ne défile que sur ordinateur (même raison que le grain) */
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .ticker { animation: tick 80s linear infinite; }
     .b .ticker { animation-direction: reverse; }
   }
