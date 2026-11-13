@@ -3,17 +3,25 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Poster from './Poster.astro';
+import DetailBody from './DetailBody.astro';
+import DetailNav from './DetailNav.astro';
 import { dicts, other, projectPath, root, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
   project: CollectionEntry<'projects'>;
+  prev: CollectionEntry<'projects'>;
   next: CollectionEntry<'projects'>;
 }
-const { lang, project, next } = Astro.props;
+const { lang, project, prev, next } = Astro.props;
 const t = dicts[lang];
 const d = project.data;
 const txt = d[lang];
+const links = [
+  ...(d.github ? [{ label: t.project.github, url: d.github }] : []),
+  ...(d.demo ? [{ label: t.project.demo, url: d.demo }] : []),
+  ...d.links,
+];
 ---
 <Base lang={lang} title={`${txt.title} | Nathan Signoud`} description={txt.tagline} alt={projectPath(other(lang), project.id)}>
   <main id="main" class="pp">
@@ -24,36 +32,22 @@ const txt = d[lang];
       <h1 class="title">{txt.title}</h1>
       <p class="tag">{txt.tagline}</p>
       {d.status === 'wip' && <p class="status">{t.project.status}</p>}
-      {txt.context && d.status !== 'wip' && <p class="ctx">{txt.context}</p>}
 
-      <h2>{t.project.synopsis}</h2>
-      <ul class="points">{txt.points.map((p) => <li>{p}</li>)}</ul>
-
-      <h2>{t.project.credits}</h2>
-      <ul class="stack" role="list">{d.stack.map((s) => <li>{s}</li>)}</ul>
+      <DetailBody t={t.detail} context={txt.context} mission={txt.mission} did={txt.did ?? txt.points}
+        results={txt.results} learned={txt.learned} stack={d.stack} links={links} />
 
       {(d.video || d.image) && (
-        <>
+        <section class="media-block">
           <h2>{t.project.media}</h2>
           {d.video
             ? <video class="media" src={d.video} controls preload="metadata" playsinline></video>
             : d.image && <Image class="media" src={d.image} alt={txt.title} widths={[640, 1280]} sizes="(min-width: 861px) 50vw, 100vw" />}
-        </>
+        </section>
       )}
 
-      {(d.github || d.demo) && (
-        <p class="links">
-          {d.github && <a href={d.github} data-magnetic>{t.project.github}</a>}
-          {d.demo && <a href={d.demo} data-magnetic>{t.project.demo}</a>}
-        </p>
-      )}
-
-      <nav class="after" aria-label={t.project.next}>
-        <a href={`${root(lang)}#projets`}>{t.project.all}</a>
-        {next.id !== project.id && (
-          <a class="next" href={projectPath(lang, next.id)}><span>{t.project.next}</span>{next.data[lang].title}</a>
-        )}
-      </nav>
+      <DetailNav t={t.detail} back={`${root(lang)}#projets`} backLabel={t.project.all}
+        prev={prev.id !== project.id ? { href: projectPath(lang, prev.id), title: prev.data[lang].title } : null}
+        next={next.id !== project.id ? { href: projectPath(lang, next.id), title: next.data[lang].title } : null} />
     </article>
   </main>
 </Base>

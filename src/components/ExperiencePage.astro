@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import DetailBody from './DetailBody.astro';
+import DetailNav from './DetailNav.astro';
+import Frames from './Frames.astro';
+import { dicts, experiencePath, formatRange, other, root, type Lang } from '../lib/i18n';
+
+type Exp = CollectionEntry<'experiences'>;
+interface Props {
+  lang: Lang;
+  exp: Exp;
+  prev: Exp | null;
+  next: Exp | null;
+}
+const { lang, exp, prev, next } = Astro.props;
+const t = dicts[lang];
+const d = exp.data;
+const txt = d[lang];
+const place = d.place ? `${d.org}, ${d.place}` : d.org;
+const link = (e: Exp | null) => (e ? { href: experiencePath(lang, e.id), title: e.data.org } : null);
+---
+<Base lang={lang} title={`${d.org} | Nathan Signoud`} description={`${txt.role}. ${formatRange(lang, d.start, d.end)}.`}
+  alt={experiencePath(other(lang), exp.id)}>
+  <main id="main" class:list={['xp', d.track]}>
+    <article class="body">
+      <p class="when"><span class="tag">{t.timeline.tracks[d.track]}</span>{formatRange(lang, d.start, d.end)}</p>
+      <h1 class="title">{d.org}</h1>
+      {d.place && <p class="place">{d.place}</p>}
+      <p class="role">{txt.role}</p>
+
+      <DetailBody t={t.detail} context={txt.context} mission={txt.mission} did={txt.did ?? txt.points}
+        results={txt.results} learned={txt.learned} stack={d.stack} links={d.links} />
+
+      {(d.photos.length > 0 || d.video) && (
+        <section class="media-block">
+          <h2>{t.detail.media}</h2>
+          {d.video && <video class="media" src={d.video} controls preload="metadata" playsinline></video>}
+          <Frames slug={exp.id} photos={d.photos} lang={lang} soon={t.timeline.photoSoon} fallback={place} tc={d.start.replace('-', ':')} />
+        </section>
+      )}
+
+      <DetailNav t={t.detail} back={`${root(lang)}#parcours`} backLabel={t.detail.back} prev={link(prev)} next={link(next)} />
+    </article>
+  </main>
+</Base>
+
+<style>
+  /* la salle de montage : fond noir, la couleur de la piste en filet */
+  .xp { --c: var(--jaune); min-height: 100svh; background: var(--noir); color: var(--blanc); padding: clamp(6rem, 14vh, 8rem) var(--pad) clamp(4rem, 10vh, 6rem); }
+  .xp.tech { --c: var(--blanc); }
+  .xp.business { --c: var(--rouge); }
+  .body { max-width: 48rem; margin: 0 auto; border-left: 4px solid var(--c); padding-left: clamp(1rem, 3vw, 2rem); }
+  .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; font: 600 1rem var(--jost); color: rgb(250 250 245 / 0.8); }
+  .tag { padding: 0.15em 0.55em; background: var(--c); color: var(--noir); font-weight: 700; }
+  .business .tag { color: var(--blanc); }
+  .title { margin-top: 0.8rem; font: 800 clamp(2.2rem, 5.5vw, 4.4rem)/0.95 var(--jost); text-transform: uppercase; letter-spacing: -0.03em; text-wrap: balance; }
+  .place { margin-top: 0.6rem; font: 600 1.1rem var(--jost); color: var(--jaune); }
+  .role { margin-top: 0.8rem; font: italic 500 clamp(1.2rem, 2vw, 1.5rem)/1.3 var(--besley); }
+  .media-block { margin-top: 2.4rem; }
+  .media-block h2 { font: 700 1rem/1.2 var(--jost); padding-bottom: 0.5rem; margin-bottom: 1.2rem; border-bottom: 2px solid rgb(250 250 245 / 0.4); }
+  .media { width: 100%; margin-bottom: 1.2rem; }
+</style>

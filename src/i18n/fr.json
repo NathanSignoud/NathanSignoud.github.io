@@ -351,5 +351,21 @@
         "slug": "pitstop"
       }
     ]
+  },
+  "detail": {
+    "context": "Contexte",
+    "mission": "Mission",
+    "did": "Ce que j'ai fait",
+    "results": "Résultats",
+    "learned": "Ce que j'ai appris",
+    "stack": "Outils",
+    "links": "Liens",
+    "media": "Images du tournage",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "back": "Retour à la frise",
+    "open": "Voir la page détaillée",
+    "navLabel": "Pages voisines",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   }
 }

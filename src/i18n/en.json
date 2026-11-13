@@ -351,5 +351,21 @@
         "slug": "pitstop"
       }
     ]
+  },
+  "detail": {
+    "context": "Context",
+    "mission": "Mission",
+    "did": "What I did",
+    "results": "Results",
+    "learned": "What I learned",
+    "stack": "Tools",
+    "links": "Links",
+    "media": "Behind the scenes",
+    "prev": "Previous",
+    "next": "Next",
+    "back": "Back to the timeline",
+    "open": "See the detailed page",
+    "navLabel": "Neighbouring pages",
+    "newTab": "(opens in a new tab)"
   }
 }

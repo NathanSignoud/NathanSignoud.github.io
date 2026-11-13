@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { formatRange, monthIndex, TIMELINE_START, type Lang, type Dict } from '../lib/i18n';
+import { dicts, experiencePath, formatRange, monthIndex, TIMELINE_START, type Lang, type Dict } from '../lib/i18n';
 import { cutStrip } from '../lib/paper';
 import Frames from './Frames.astro';
 
@@ -9,6 +9,7 @@ interface Props {
   t: Dict['timeline'];
 }
 const { lang, t } = Astro.props;
+const open = dicts[lang].detail.open;
 
 const trackOrder = { school: 0, tech: 1, business: 2 } as const;
 const stops = (await getCollection('experiences')).sort(
@@ -79,6 +80,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
                 <li>{pt.split(/\[(.+?)\]/).map((part, k) => (k % 2 ? <span class="count" data-count={part.replace(/\D/g, '')}>{part}</span> : part))}</li>
               ))}</ul>
             )}
+            <a class="open" href={experiencePath(lang, s.id)}>{open}</a>
           </div>
           <Frames slug={s.id} photos={s.data.photos} lang={lang} soon={t.photoSoon}
             fallback={s.data.place ? `${s.data.org}, ${s.data.place}` : s.data.org}
@@ -158,6 +160,8 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   .card h3 { margin-top: 0.6rem; font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.1 var(--jost); }
   .place { font-weight: 400; }
   .role { margin-top: 0.4rem; font-style: italic; }
+  .open { display: inline-block; margin-top: 1rem; font: 700 0.95rem var(--jost); color: var(--c); text-underline-offset: 0.25em; }
+  .business .open { color: var(--blanc); }
   .card ul { margin-top: 0.8rem; padding-left: 1.1em; display: grid; gap: 0.4rem; }
   .cta {
     display: inline-block; margin-top: 1.2rem; padding: 0.85rem 1.3rem; background: var(--jaune); color: var(--noir);

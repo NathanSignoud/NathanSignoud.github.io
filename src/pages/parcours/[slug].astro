@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import ExperiencePage from '../../components/ExperiencePage.astro';
+import { monthIndex } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('experiences')).sort((a, b) => monthIndex(a.data.start, 'start') - monthIndex(b.data.start, 'start') || a.id.localeCompare(b.id));
+  return all.map((exp, i) => ({ params: { slug: exp.id }, props: { exp, prev: all[i - 1] ?? null, next: all[i + 1] ?? null } }));
+}
+const { exp, prev, next } = Astro.props;
+---
+<ExperiencePage lang="fr" exp={exp} prev={prev} next={next} />

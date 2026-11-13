@@ -10,7 +10,7 @@ import Toolbox from './Toolbox.astro';
 import Distribution from './Distribution.astro';
 import Credits from './Credits.astro';
 import Progress from './Progress.astro';
-import { dicts, other, root, shortPath, type Lang } from '../lib/i18n';
+import { dicts, experiencePath, other, root, shortPath, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -27,7 +27,7 @@ const t = dicts[lang];
     <Projects lang={lang} t={t.projects} />
     <Timeline lang={lang} t={t.timeline} />
     <Toolbox lang={lang} t={t.toolbox} />
-    <Distribution t={t.distribution} />
+    <Distribution t={t.distribution} href={(slug) => experiencePath(lang, slug)} />
     <Credits t={t.credits} contact={t.contact} cv={t.nav.cv} />
     <Progress label={t.short.progress} />
   </main>

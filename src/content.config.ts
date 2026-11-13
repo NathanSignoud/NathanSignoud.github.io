@@ -4,12 +4,23 @@ import { z } from 'astro/zod';
 
 // "2024" ou "2024-06" (les guillemets sont inutiles dans le YAML)
 const date = z.coerce.string().regex(/^\d{4}(-\d{2})?$/, 'Format attendu : 2024 ou 2024-06');
+const list = z.array(z.string()).nullish();
+
+// rubriques des pages détaillées : toutes optionnelles, une rubrique vide n'est pas affichée
+const detail = {
+  context: z.string().nullish(), // Contexte
+  mission: z.string().nullish(), // Mission
+  did: list, //                     Ce que j'ai fait (sinon : les points)
+  results: list, //                 Résultats
+  learned: list, //                 Ce que j'ai appris
+};
+const links = z.array(z.object({ label: z.string(), url: z.url() })).default([]);
 
 const projectText = z.object({
   title: z.string(),
   tagline: z.string(),
-  context: z.string().nullish(),
   points: z.array(z.string()),
+  ...detail,
 });
 
 const projects = defineCollection({
@@ -26,13 +37,14 @@ const projects = defineCollection({
       demo: z.url().nullish(),
       image: image().nullish(),
       video: z.string().nullish(),
+      links,
       fr: projectText,
       en: projectText,
     }),
 });
 
 // dans les points, un nombre entre crochets ([450]) devient un compteur animé
-const experienceText = z.object({ role: z.string(), points: z.array(z.string()) });
+const experienceText = z.object({ role: z.string(), points: z.array(z.string()), ...detail });
 const localized = z.object({ fr: z.string(), en: z.string() });
 
 const experiences = defineCollection({
@@ -43,6 +55,9 @@ const experiences = defineCollection({
     end: date.nullish(),
     org: z.string(),
     place: z.string().nullish(),
+    stack: z.array(z.string()).default([]),
+    video: z.string().nullish(), // ex. /videos/velotech.mp4 (fichier dans public/videos/)
+    links,
     // fichiers dans src/assets/experiences/<nom du fichier YAML>/ ; absents = « Photo à venir »
     photos: z
       .array(z.object({ src: z.string(), caption: localized.nullish(), alt: localized.nullish() }))

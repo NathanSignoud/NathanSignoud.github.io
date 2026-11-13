@@ -5,6 +5,12 @@ org: Velotech.AI
 place: Amsterdam
 # Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/velotech/
 # Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+# Page détaillée (/parcours/<nom du fichier>/) : rubriques toutes optionnelles, une rubrique vide n'est pas affichée.
+#   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
+#   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
+#   (sans did, la page reprend les points)
+stack: [YOLOv8, Roboflow, PyTorch]
+
 photos:
   - src: 1.jpg
   - src: 2.jpg
@@ -16,11 +22,25 @@ fr:
     - "Premiers résultats décevants, faute de données : j'ai piloté l'annotation par des freelances, avec un guide d'annotation et un contrôle qualité."
     - Un algorithme qui choisit la meilleure image grâce à la profondeur d'une caméra stéréo.
     - Rédaction du cahier des charges et recrutement d'un freelance.
+  did:
+    - Entraînement d'un modèle YOLOv8 qui détecte les lampadaires, pour la maintenance urbaine.
+    - "Prise 1 : premiers résultats décevants."
+    - "Diagnostic : pas assez de données pour apprendre."
+    - "Prise 2 : un guide d'annotation, des freelances pour annoter, un contrôle qualité sur leur travail."
+    - Un algorithme qui choisit la meilleure image grâce à la profondeur d'une caméra stéréo.
+    - Rédaction du cahier des charges et recrutement d'un freelance.
 
 en:
   role: Data & Computer Vision intern in a 7-person start-up, working in English
   points:
     - Trained a YOLOv8 model that detects street lamps, for urban maintenance (Roboflow, PyTorch).
     - "Disappointing first results due to a lack of data: I ran the annotation work with freelancers, with an annotation guide and quality control."
+    - An algorithm that picks the best image using depth from a stereo camera.
+    - Wrote the specifications and recruited a freelancer.
+  did:
+    - Trained a YOLOv8 model that detects street lamps, for urban maintenance.
+    - "Take 1: disappointing first results."
+    - "Diagnosis: not enough data to learn from."
+    - "Take 2: an annotation guide, freelancers to annotate, quality control on their work."
     - An algorithm that picks the best image using depth from a stereo camera.
     - Wrote the specifications and recruited a freelancer.

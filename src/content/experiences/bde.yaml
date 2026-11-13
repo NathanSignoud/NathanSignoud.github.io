@@ -6,6 +6,11 @@ place:
 
 # Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/bde/
 # Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+# Page détaillée (/parcours/<nom du fichier>/) : rubriques toutes optionnelles, une rubrique vide n'est pas affichée.
+#   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
+#   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
+#   (sans did, la page reprend les points)
+
 photos:
   - src: voyage.jpg
     caption: { fr: Le voyage d'intégration, en: The induction trip }
