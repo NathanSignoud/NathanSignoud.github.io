@@ -55,11 +55,14 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
                 <span class="clip-name">{c.org}</span>
               </span>
             ))}
+            {/* le stage de fin d'études : un clip encore vide, sur la piste des stages */}
+            {tr.k === 'tech' && (
+              <span class="clip ghost" data-clip={stops.length} style={`--lane:0;left:${pct(NEXT.start)};width:${pct(NEXT.end + 1 - NEXT.start)}`}>
+                <span class="clip-name">{t.next.title}</span>
+              </span>
+            )}
           </div>
         ))}
-        <span class="clip ghost" data-clip={stops.length} style={`left:${pct(NEXT.start)};width:${pct(NEXT.end + 1 - NEXT.start)}`}>
-          <span class="clip-name">{t.next.title}</span>
-        </span>
       </div>
       <div class="playhead"><span data-tc>2021:01</span></div>
     </div>
@@ -87,6 +90,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
         <h3>{t.next.role}</h3>
         <p class="role">{t.next.text}</p>
         <a class="cta" href="#contact" data-magnetic>{t.next.cta}</a>
+        <figure class="todo-frame" aria-hidden="true"><div class="pic"><p>{t.next.shoot}</p></div></figure>
       </li>
     </ol>
   </div>
@@ -110,7 +114,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   .tech .clip { --c: var(--tech); }
   .business .clip { --c: var(--business); color: var(--blanc); }
   .clip-name { display: none; }
-  .clip.ghost { top: 1.8rem; bottom: 0; background: transparent; outline: 2px dashed var(--jaune); outline-offset: -2px; color: var(--jaune); }
+  .clip.ghost { background: transparent; outline: 2px dashed var(--tech); outline-offset: -2px; color: var(--tech); }
   .playhead { display: none; }
 
   .cards { list-style: none; padding: 0; display: grid; gap: 2rem; }
@@ -123,7 +127,31 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   }
   .card.tech { --c: var(--tech); }
   .card.business { --c: var(--business); }
-  .card.next { --c: var(--jaune); }
+  /* le plan suivant : style des stages, mais « à tourner » (pointillés, photogramme vide) */
+  .card.next { --c: var(--tech); border-left-style: dashed; display: grid; grid-template-columns: minmax(0, 58ch) minmax(0, 18rem); column-gap: clamp(2rem, 4vw, 4rem); }
+  .card.next > :not(.todo-frame) { grid-column: 1; }
+  .card.next .cta { justify-self: start; }
+  .todo-frame { grid-column: 2; grid-row: 1 / span 4; align-self: start; margin: 0; padding: 0.9rem 0.55rem; border: 2px dashed rgb(250 250 245 / 0.6); rotate: 1.5deg; }
+  .todo-frame .pic { aspect-ratio: 3 / 2; display: grid; place-items: center; background: repeating-linear-gradient(45deg, rgb(250 250 245 / 0.06) 0 10px, transparent 10px 20px); }
+  .todo-frame p { font: italic 400 1rem var(--besley); color: rgb(250 250 245 / 0.75); }
+
+  /* téléphone : frise verticale, trois pistes en rails à gauche, scroll naturel */
+  @media (max-width: 899px) {
+    .window { display: none; }
+    .cards { position: relative; padding-left: 2.4rem; gap: 2.6rem; }
+    .cards::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2rem; opacity: 0.3;
+      background: linear-gradient(90deg, transparent 0.3rem, var(--school) 0.3rem 0.5rem, transparent 0.5rem 0.95rem, var(--tech) 0.95rem 1.15rem, transparent 1.15rem 1.6rem, var(--business) 1.6rem 1.8rem, transparent 1.8rem);
+    }
+    .card { position: relative; border-left: 0; padding-left: 0; }
+    .card.school { --lane: 0; }
+    .card.tech, .card.next { --lane: 1; }
+    .card.business { --lane: 2; }
+    .card::before { content: ""; position: absolute; top: 0.2rem; bottom: 0; left: calc(-2.4rem + 0.25rem + var(--lane) * 0.65rem); width: 0.3rem; background: var(--c); }
+    .card.next::before { background: repeating-linear-gradient(var(--c) 0 6px, transparent 6px 12px); }
+    .card.next { grid-template-columns: 1fr; }
+    .todo-frame { grid-column: 1; grid-row: auto; margin-top: 1.2rem; width: min(78%, 18rem); }
+  }
   .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.8rem; font: 600 0.95rem var(--jost); color: rgb(250 250 245 / 0.8); }
   .tag { padding: 0.15em 0.55em; background: var(--c); color: var(--noir); font-weight: 700; }
   .business .tag { color: var(--blanc); }
