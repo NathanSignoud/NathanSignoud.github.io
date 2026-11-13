@@ -80,7 +80,8 @@
       "cta": "Proposer le tournage"
     },
     "months": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
-    "now": "aujourd'hui"
+    "now": "aujourd'hui",
+    "photoSoon": "Photo à venir"
   },
   "skills": {
     "seq": "Séquence 4. Compétences",

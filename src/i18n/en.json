@@ -80,7 +80,8 @@
       "cta": "Pitch the shoot"
     },
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "now": "now"
+    "now": "now",
+    "photoSoon": "Photo to come"
   },
   "skills": {
     "seq": "Sequence 4. Skills",

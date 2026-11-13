@@ -16,6 +16,25 @@ export function initTimeline() {
   const months = cards.map((c) => Number(c.dataset.m));
   const n = cards.length;
 
+  // compteurs ([450] dans le YAML) : de zéro jusqu'au chiffre réel, une fois par fiche
+  const fmt = new Intl.NumberFormat(document.documentElement.lang);
+  const counted = new WeakSet<HTMLElement>();
+  const countUp = (card: HTMLElement) => {
+    if (counted.has(card)) return;
+    counted.add(card);
+    card.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const o = { v: 0 };
+      gsap.to(o, { v: Number(el.dataset.count), duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = fmt.format(Math.round(o.v)); } });
+    });
+  };
+
+  gsap.matchMedia().add('(max-width: 899px), (max-height: 599px)', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && countUp(e.target as HTMLElement)), { threshold: 0.5 });
+    cards.forEach((c) => c.querySelector('[data-count]') && io.observe(c));
+    return () => io.disconnect();
+  });
+
   gsap.matchMedia().add('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', () => {
     root.classList.add('is-scrub');
     const setX = gsap.quickSetter(tracks, 'x', 'px');
@@ -28,16 +47,18 @@ export function initTimeline() {
       setX(win.clientWidth / 2 - (m / span) * tracks.offsetWidth - 10);
       tc.textContent = `${2021 + Math.floor(m / 12)}:${String(Math.floor(m % 12) + 1).padStart(2, '0')}`;
       const a = Math.round(f);
+      root.style.setProperty('--drift', (f - a).toFixed(3)); // parallaxe des photogrammes
       if (a === active) return;
       active = a;
       cards.forEach((c, j) => c.classList.toggle('on', j === a));
+      countUp(cards[a]);
       clips.forEach((c) => c.classList.toggle('on', Number(c.dataset.clip) === a));
     };
 
     const st = ScrollTrigger.create({
       trigger: root,
       start: 'top top',
-      end: () => '+=' + innerHeight * 0.6 * n,
+      end: () => '+=' + innerHeight * 0.5 * n,
       pin: true,
       snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: 'power1.inOut' },
       onUpdate: (s) => render(s.progress),

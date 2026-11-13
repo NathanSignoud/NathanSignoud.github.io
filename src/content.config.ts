@@ -31,7 +31,9 @@ const projects = defineCollection({
     }),
 });
 
+// dans les points, un nombre entre crochets ([450]) devient un compteur animé
 const experienceText = z.object({ role: z.string(), points: z.array(z.string()) });
+const localized = z.object({ fr: z.string(), en: z.string() });
 
 const experiences = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/experiences' }),
@@ -41,6 +43,11 @@ const experiences = defineCollection({
     end: date.nullish(),
     org: z.string(),
     place: z.string().nullish(),
+    // fichiers dans src/assets/experiences/<nom du fichier YAML>/ ; absents = « Photo à venir »
+    photos: z
+      .array(z.object({ src: z.string(), caption: localized.nullish(), alt: localized.nullish() }))
+      .max(3)
+      .default([]),
     fr: experienceText,
     en: experienceText,
   }),

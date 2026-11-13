@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../lib/i18n';
+
+interface Photo {
+  src: string;
+  caption?: { fr: string; en: string } | null;
+  alt?: { fr: string; en: string } | null;
+}
+interface Props {
+  slug: string;
+  photos: Photo[];
+  lang: Lang;
+  /** légende par défaut : le lieu */
+  fallback: string;
+  soon: string;
+  /** timecode de base, ex. 2024:06 */
+  tc: string;
+}
+const { slug, photos, lang, fallback, soon, tc } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/experiences/*/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+---
+{photos.length > 0 && (
+  <div class="frames">
+    {photos.map((p, i) => {
+      const img = files[`../assets/experiences/${slug}/${p.src}`]?.default;
+      const cap = p.caption?.[lang] ?? fallback;
+      return (
+        <figure class="frame" style={`--i:${i}`}>
+          <div class:list={['pic', { soon: !img }]}>
+            {img
+              ? <Image src={img} alt={p.alt?.[lang] ?? cap} widths={[320, 640, 960]} sizes="(min-width: 900px) 20vw, 45vw" loading="lazy" />
+              : <p>{soon} — {cap}</p>}
+          </div>
+          <figcaption><span class="tc">{tc} / {String(i + 1).padStart(2, '0')}</span>{img && <span> {cap}</span>}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+)}
+
+<style>
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .frames:has(.frame:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* un photogramme : bande sombre perforée, image au centre */
+  .frame {
+    margin: 0; padding: 0.9rem 0.55rem 0.6rem; background:
+      repeating-linear-gradient(90deg, rgb(250 250 245 / 0.75) 0 7px, transparent 7px 15px) 4px 0.3rem / 100% 5px no-repeat,
+      #1d1916;
+    rotate: calc((var(--i) - 0.5) * 2.4deg);
+    box-shadow: 0 14px 24px -12px rgb(0 0 0 / 0.8);
+  }
+  .frame:nth-child(2) { margin-top: 1.6rem; }
+  .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #2a2622; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* sans photo : grain et trame, et ce qu'on attend */
+  .soon {
+    display: grid; place-items: center; padding: 0.8rem; text-align: center;
+    background: radial-gradient(circle, rgb(250 250 245 / 0.13) 1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(160deg, #35302b, #221e1b);
+    font: italic 400 clamp(0.8rem, 1vw, 0.95rem)/1.3 var(--besley); color: rgb(250 250 245 / 0.75);
+  }
+  figcaption { margin-top: 0.45rem; font: 600 0.72rem/1.3 var(--jost); color: rgb(250 250 245 / 0.8); }
+  .tc { color: var(--jaune); font-variant-numeric: tabular-nums; }
+</style>

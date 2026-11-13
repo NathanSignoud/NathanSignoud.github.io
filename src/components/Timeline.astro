@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { formatRange, monthIndex, TIMELINE_START, type Lang, type Dict } from '../lib/i18n';
 import { cutStrip } from '../lib/paper';
+import Frames from './Frames.astro';
 
 interface Props {
   lang: Lang;
@@ -66,10 +67,19 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
     <ol class="cards" role="list">
       {stops.map((s, i) => (
         <li class:list={['card', s.data.track]} data-stop={i} data-m={monthIndex(s.data.start, 'start')}>
-          <p class="when"><span class="tag">{t.tracks[s.data.track]}</span>{formatRange(lang, s.data.start, s.data.end)}</p>
-          <h3>{s.data.org}{s.data.place && <span class="place">, {s.data.place}</span>}</h3>
-          <p class="role">{s.data[lang].role}</p>
-          {s.data[lang].points.length > 0 && <ul>{s.data[lang].points.map((pt) => <li>{pt}</li>)}</ul>}
+          <div class="txt">
+            <p class="when"><span class="tag">{t.tracks[s.data.track]}</span>{formatRange(lang, s.data.start, s.data.end)}</p>
+            <h3>{s.data.org}{s.data.place && <span class="place">, {s.data.place}</span>}</h3>
+            <p class="role">{s.data[lang].role}</p>
+            {s.data[lang].points.length > 0 && (
+              <ul>{s.data[lang].points.map((pt) => (
+                <li>{pt.split(/\[(.+?)\]/).map((part, k) => (k % 2 ? <span class="count" data-count={part.replace(/\D/g, '')}>{part}</span> : part))}</li>
+              ))}</ul>
+            )}
+          </div>
+          <Frames slug={s.id} photos={s.data.photos} lang={lang} soon={t.photoSoon}
+            fallback={s.data.place ? `${s.data.org}, ${s.data.place}` : s.data.org}
+            tc={s.data.start.replace('-', ':')} />
         </li>
       ))}
       <li class="card next" data-stop={stops.length} data-m={NEXT.start}>
@@ -104,7 +114,13 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   .playhead { display: none; }
 
   .cards { list-style: none; padding: 0; display: grid; gap: 2rem; }
-  .card { --c: var(--school); padding-left: 1.2rem; border-left: 4px solid var(--c); max-width: 62ch; }
+  .card { --c: var(--school); padding-left: 1.2rem; border-left: 4px solid var(--c); }
+  .txt { max-width: 62ch; }
+  /* fiche avec photos : le texte à gauche, les photogrammes à droite (dessous sur téléphone) */
+  .card:has(.frames) { display: grid; grid-template-columns: minmax(0, 58ch) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+  @media (max-width: 899px) {
+    .card:has(.frames) { grid-template-columns: 1fr; }
+  }
   .card.tech { --c: var(--tech); }
   .card.business { --c: var(--business); }
   .card.next { --c: var(--jaune); }
@@ -142,6 +158,13 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   :global(.is-scrub) .cards { display: grid; align-items: start; padding-top: 1rem; }
   :global(.is-scrub) .card { grid-area: 1 / 1; opacity: 0; translate: 0 1.2rem; transition: opacity 0.45s, translate 0.45s; }
   :global(.is-scrub) .card.on { opacity: 1; translate: 0 0; }
+  /* les photogrammes se dévoilent l'un après l'autre et dérivent un peu entre deux crans */
+  :global(.is-scrub) .card :global(.frame) {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 calc(var(--drift, 0) * (-50px - var(--i) * 40px));
+    transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1) calc(0.15s + var(--i) * 0.14s);
+  }
+  :global(.is-scrub) .card.on :global(.frame) { clip-path: inset(0 -20px); }
   @media (max-height: 760px) {
     :global(.is-scrub) .card ul { display: none; }
   }

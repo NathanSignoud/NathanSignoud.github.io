@@ -4,16 +4,25 @@ end: 2025-05
 org: BDE CY Tech
 place:
 
+# Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/bde/
+# Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+photos:
+  - src: voyage.jpg
+    caption: { fr: Le voyage d'intégration, en: The induction trip }
+  - src: remise-diplomes.jpg
+    caption: { fr: La remise des diplômes 2025, en: The 2025 graduation night }
+
+# Un nombre entre crochets devient un compteur animé.
 fr:
   role: Vice-président
   points:
-    - Un voyage d'intégration de 450 personnes sur 5 jours.
-    - 43 000 € d'événements, autofinancés.
+    - Un voyage d'intégration de [450] personnes sur [5] jours.
+    - "[43 000] € d'événements, autofinancés."
     - La soirée de remise des diplômes 2025.
 
 en:
   role: Vice-president of the student union
   points:
-    - An induction trip for 450 people over 5 days.
-    - €43,000 of self-funded events.
+    - An induction trip for [450] people over [5] days.
+    - "€[43,000] of self-funded events."
     - The 2025 graduation night.

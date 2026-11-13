@@ -3,6 +3,11 @@ start: 2021          # 2021 ou 2021-09
 end: 2027            # vide = en cours
 org: CY Tech
 place:
+# Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/cytech/
+# Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+photos:
+  - src: 1.jpg
+  - src: 2.jpg
 
 fr:
   role: Ingénieur en mathématiques appliquées et informatique, spécialité intelligence artificielle

@@ -3,6 +3,11 @@ start: 2026-05
 end: 2026-07
 org: PitStop Event
 place: Paris
+# Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/pitstop/
+# Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+photos:
+  - src: 1.jpg
+  - src: 2.jpg
 
 fr:
   role: Développement commercial

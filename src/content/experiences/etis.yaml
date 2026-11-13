@@ -3,6 +3,11 @@ start: 2025-05
 end: 2025-08
 org: Laboratoire ETIS × Fondation Léonie Chaptal
 place: Cergy
+# Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/etis/
+# Tant qu'un fichier manque, un cadre « Photo à venir » s'affiche à sa place.
+photos:
+  - src: 1.jpg
+  - src: 2.jpg
 
 fr:
   role: Stagiaire ingénieur IA & full-stack
