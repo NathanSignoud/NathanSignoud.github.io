@@ -1,0 +1,37 @@
+---
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['makingof'];
+}
+const { t } = Astro.props;
+const repo = 'https://github.com/NathanSignoud/NathanSignoud.github.io';
+---
+<section class="mo" id="making-of" aria-labelledby="mo-title" data-chapter={t.chapter}>
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="mo-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+  <!-- une feuille de service : poste, outil, rôle -->
+  <dl class="sheet">
+    {t.rows.map(([tool, role]) => (
+      <div class="row"><dt>{tool}</dt><dd>{role}</dd></div>
+    ))}
+  </dl>
+  <a class="repo" href={repo} target="_blank" rel="noopener" data-magnetic>{t.repo}<span class="sr-only"> {t.newTab}</span></a>
+</section>
+
+<style>
+  .mo { background: var(--bleu); color: var(--blanc); padding: clamp(5rem, 12vh, 8rem) var(--pad); }
+  .lede { margin-top: 1.2rem; max-width: 42ch; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+  .sheet { margin-top: clamp(2.5rem, 6vh, 4rem); max-width: 60rem; border-top: 2px solid var(--blanc); }
+  .row { display: grid; grid-template-columns: minmax(10rem, 0.6fr) 1.4fr; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid rgb(250 250 245 / 0.4); }
+  dt { font: 800 clamp(1.1rem, 1.8vw, 1.5rem)/1.2 var(--jost); text-transform: uppercase; }
+  dd { font-size: 1.1rem; }
+  .repo { display: inline-block; margin-top: 2.4rem; padding: 0.85rem 1.3rem; background: var(--blanc); color: var(--noir); font: 700 1rem var(--jost); text-decoration: none; }
+  .repo:hover { background: var(--jaune); }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

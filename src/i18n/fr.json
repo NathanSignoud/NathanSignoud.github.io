@@ -15,11 +15,51 @@
     "switchLang": "en",
     "cv": "Télécharger le CV (PDF)",
     "chapters": [
-      { "id": "a-propos", "n": "1", "label": "À propos" },
-      { "id": "projets", "n": "2", "label": "Projets" },
-      { "id": "parcours", "n": "3", "label": "Parcours" },
-      { "id": "competences", "n": "4", "label": "Compétences" },
-      { "id": "contact", "n": "Fin", "label": "Contact" }
+      {
+        "id": "a-propos",
+        "n": "1",
+        "label": "À propos"
+      },
+      {
+        "id": "reperages",
+        "n": "2",
+        "label": "Repérages"
+      },
+      {
+        "id": "bandes-annonces",
+        "n": "3",
+        "label": "Projets"
+      },
+      {
+        "id": "parcours",
+        "n": "4",
+        "label": "Parcours"
+      },
+      {
+        "id": "betisier",
+        "n": "5",
+        "label": "Bêtisier"
+      },
+      {
+        "id": "competences",
+        "n": "6",
+        "label": "Compétences"
+      },
+      {
+        "id": "hors-champ",
+        "n": "7",
+        "label": "Hors champ"
+      },
+      {
+        "id": "making-of",
+        "n": "8",
+        "label": "Making-of"
+      },
+      {
+        "id": "contact",
+        "n": "Fin",
+        "label": "Contact"
+      }
     ]
   },
   "opening": {
@@ -31,30 +71,65 @@
     "seq": "Séquence 1. À propos",
     "say": "J'entraîne des modèles, et j'explique à quoi ils servent.",
     "more": "Double diplôme : ingénieur en intelligence artificielle à CY Tech, Programme Grande École à GEM. En 2026, échange à la Telfer School of Management, à Ottawa. Je cherche un stage de fin d'études de six mois en IA, en conseil tech ou en transformation digitale, à partir de mai 2027.",
-    "portraitAlt": "Portrait de Nathan Signoud"
+    "portraitAlt": "Portrait de Nathan Signoud",
+    "cam1": "Caméra 1",
+    "cam2": "Caméra 2",
+    "sayA": "J'entraîne des modèles,",
+    "sayB": "et j'explique à quoi ils servent.",
+    "chapter": "À propos"
   },
   "horsChamp": {
     "title": "Hors champ",
     "lede": "Ce qui se passe quand la caméra ne tourne pas. Du cinéma, donc assis. Puis de l'escalade et de la randonnée, pour compenser.",
-    "cinema": { "title": "Cinéma et audiovisuel", "text": "D'où ce site en forme de film. Au cas où ce n'était pas clair.", "photo": "Photo à venir : cinéma", "alt": "Nathan sur un tournage" },
-    "climb": { "title": "Escalade, en bloc", "text": "Un problème, plusieurs essais, et ça finit par passer. Un peu comme l'entraînement d'un modèle.", "photo": "Photo à venir : escalade", "alt": "Nathan en escalade" },
-    "hike": { "title": "Randonnée", "text": "Pour couper le Wi-Fi de plein gré.", "photo": "Photo à venir : randonnée", "alt": "Nathan en randonnée" },
+    "cinema": {
+      "title": "Cinéma et audiovisuel",
+      "text": "D'où ce site en forme de film. Au cas où ce n'était pas clair.",
+      "photo": "Photo à venir : cinéma",
+      "alt": "Nathan sur un tournage"
+    },
+    "climb": {
+      "title": "Escalade, en bloc",
+      "text": "Un problème, plusieurs essais, et ça finit par passer. Un peu comme l'entraînement d'un modèle.",
+      "photo": "Photo à venir : escalade",
+      "alt": "Nathan en escalade"
+    },
+    "hike": {
+      "title": "Randonnée",
+      "text": "Pour couper le Wi-Fi de plein gré.",
+      "photo": "Photo à venir : randonnée",
+      "alt": "Nathan en randonnée"
+    },
     "vo": {
       "title": "Version originale",
       "lede": "Pistes audio disponibles",
       "tracks": [
-        { "code": "FR", "name": "Français", "level": "Langue maternelle" },
-        { "code": "EN", "name": "Anglais", "level": "Courant, TOEFL iBT 90" },
-        { "code": "IT", "name": "Italien", "level": "Niveau B1" }
+        {
+          "code": "FR",
+          "name": "Français",
+          "level": "Langue maternelle"
+        },
+        {
+          "code": "EN",
+          "name": "Anglais",
+          "level": "Courant, TOEFL iBT 90"
+        },
+        {
+          "code": "IT",
+          "name": "Italien",
+          "level": "Niveau B1"
+        }
       ]
-    }
+    },
+    "chapter": "Hors champ",
+    "seq": "Séquence 7. Hors champ"
   },
   "projects": {
-    "seq": "Séquence 2. Projets",
+    "seq": "Séquence 3. Les affiches",
     "title": "À l'affiche",
     "lede": "Trois projets, trois affiches. Chacune ouvre sa bande-annonce.",
     "wip": "En tournage",
-    "open": "Bande-annonce"
+    "open": "Bande-annonce",
+    "chapter": "Projets"
   },
   "project": {
     "label": "Bande-annonce",
@@ -68,10 +143,14 @@
     "next": "Projet suivant"
   },
   "timeline": {
-    "seq": "Séquence 3. Parcours",
+    "seq": "Séquence 4. Parcours",
     "title": "Le montage",
     "lede": "Trois pistes en parallèle : l'école, la tech et le business. Et un dernier plan, encore vide.",
-    "tracks": { "school": "École", "tech": "Tech", "business": "Business" },
+    "tracks": {
+      "school": "École",
+      "tech": "Tech",
+      "business": "Business"
+    },
     "next": {
       "when": "Mai 2027",
       "title": "Plan suivant",
@@ -79,29 +158,64 @@
       "text": "En IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
       "cta": "Proposer le tournage"
     },
-    "months": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "months": [
+      "janv.",
+      "févr.",
+      "mars",
+      "avr.",
+      "mai",
+      "juin",
+      "juil.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov.",
+      "déc."
+    ],
     "now": "aujourd'hui",
-    "photoSoon": "Photo à venir"
+    "photoSoon": "Photo à venir",
+    "chapter": "Parcours"
   },
   "skills": {
-    "seq": "Séquence 4. Compétences",
+    "seq": "Séquence 6. Compétences",
     "title": "Distribution",
     "lede": "Le casting complet, rôle par rôle.",
-    "groups": { "ai": "Dans le rôle de l'IA et de la data", "production": "Dans le rôle de la production", "business": "Dans le rôle du business" }
+    "groups": {
+      "ai": "Dans le rôle de l'IA et de la data",
+      "production": "Dans le rôle de la production",
+      "business": "Dans le rôle du business"
+    },
+    "chapter": "Compétences"
   },
   "credits": {
     "title": "Générique de fin",
     "rows": [
-      ["Un film de", "Nathan Signoud"],
-      ["Scénario, entraînement et montage", "Nathan Signoud"],
-      ["Tourné à", "Cergy, Grenoble, Amsterdam, Ottawa, Paris"],
-      ["Écoles", "CY Tech, GEM, Telfer School of Management"],
-      ["En version originale", "Français, anglais, italien"]
+      [
+        "Un film de",
+        "Nathan Signoud"
+      ],
+      [
+        "Scénario, entraînement et montage",
+        "Nathan Signoud"
+      ],
+      [
+        "Tourné à",
+        "Cergy, Grenoble, Amsterdam, Ottawa, Paris"
+      ],
+      [
+        "Écoles",
+        "CY Tech, GEM, Telfer School of Management"
+      ],
+      [
+        "En version originale",
+        "Français, anglais, italien"
+      ]
     ],
     "pitch": "Le prochain plan se tourne en mai 2027.",
     "pitchMore": "Stage de fin d'études de six mois, en IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
     "end": "Fin",
-    "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code."
+    "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code.",
+    "chapter": "Générique de fin"
   },
   "contact": {
     "dock": "Me contacter",
@@ -119,5 +233,124 @@
     "title": "Scène cachée",
     "text": "Vous avez trouvé le code. Écrivez-moi : on en parle autour d'un café.",
     "close": "Reprendre le film"
+  },
+  "reperages": {
+    "chapter": "Repérages",
+    "seq": "Séquence 2. Repérages",
+    "title": "Repérages",
+    "lede": "Les lieux du tournage, dans l'ordre. Cinq villes, deux continents.",
+    "places": {
+      "cergy": {
+        "name": "Cergy",
+        "what": "CY Tech et le laboratoire ETIS"
+      },
+      "grenoble": {
+        "name": "Grenoble",
+        "what": "GEM Alpine Business School"
+      },
+      "amsterdam": {
+        "name": "Amsterdam",
+        "what": "Velotech.AI, été 2024"
+      },
+      "ottawa": {
+        "name": "Ottawa",
+        "what": "Telfer School of Management, 2026"
+      },
+      "paris": {
+        "name": "Paris",
+        "what": "PitStop Event, 2026"
+      }
+    }
+  },
+  "trailers": {
+    "chapter": "Bandes-annonces",
+    "seq": "Séquence 3. Bandes-annonces",
+    "title": "Bandes-annonces",
+    "lede": "Trois projets, trois extraits. Le film complet est sur l'affiche de chacun.",
+    "full": "Voir la bande-annonce complète",
+    "suspect": {
+      "title": "Jeu d'enquête à personnages IA",
+      "room": "Salle d'interrogatoire",
+      "prompt": "Posez une question au suspect :",
+      "qa": [
+        [
+          "Où étiez-vous mardi soir ?",
+          "À la bibliothèque. Le bibliothécaire peut confirmer : il ne m'a pas quitté des yeux."
+        ],
+        [
+          "Vous connaissiez la victime ?",
+          "De vue. Comme tout le monde ici. Ça ne fait pas de moi un coupable."
+        ],
+        [
+          "Pourquoi vos mains tremblent ?",
+          "Le café. Trois tasses. C'est tout ce que j'avoue."
+        ]
+      ],
+      "note": "Interrogatoire écrit pour cette bande-annonce. Dans le jeu, c'est un LLM fine-tuné avec QLoRA qui répond, sans sortir de son personnage."
+    },
+    "voice": {
+      "title": "Assistant vocal hors ligne",
+      "listen": "Écoute…",
+      "heard": "« Comment protéger mes cultures pendant la saison sèche ? »",
+      "found": "Vidéo la plus proche trouvée, parmi plus de 350.",
+      "note": "Exemple illustratif. Whisper transcrit la question, Sentence-BERT et FAISS cherchent la bonne vidéo. Sans réseau."
+    },
+    "signs": {
+      "title": "Panneaux de signalisation",
+      "box": "panneau ?",
+      "note": "Projet en cours : un pipeline en deux étapes avec YOLOv8, détecter puis classer."
+    }
+  },
+  "betisier": {
+    "chapter": "Bêtisier",
+    "seq": "Séquence 5. Bêtisier",
+    "title": "Bêtisier",
+    "lede": "Velotech.AI, Amsterdam, été 2024. Tout ne marche pas à la première prise.",
+    "prod": "Velotech.AI",
+    "scene": "Scène",
+    "takes": [
+      {
+        "clap": "Prise 1",
+        "text": "Premiers résultats de YOLOv8 sur les lampadaires : décevants."
+      },
+      {
+        "clap": "Diagnostic",
+        "text": "Pas assez de données pour apprendre."
+      },
+      {
+        "clap": "Prise 2",
+        "text": "Un guide d'annotation, des freelances pour annoter, un contrôle qualité sur leur travail."
+      }
+    ]
+  },
+  "makingof": {
+    "chapter": "Making-of",
+    "seq": "Séquence 8. Making-of",
+    "title": "Making-of",
+    "lede": "Ce site est aussi un projet. Voici sa feuille de service.",
+    "rows": [
+      [
+        "Astro",
+        "Le plateau : un site statique, rapide, en français et en anglais."
+      ],
+      [
+        "GSAP et ScrollTrigger",
+        "La mise en scène : chaque séquence est réglée sur le scroll."
+      ],
+      [
+        "Lenis",
+        "Le travelling : un défilement doux à la souris."
+      ],
+      [
+        "Papier découpé",
+        "Les décors : des formes irrégulières générées à la construction du site."
+      ],
+      [
+        "GitHub Pages",
+        "La diffusion : chaque modification est publiée automatiquement."
+      ]
+    ],
+    "repo": "Voir le code du site",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   }
 }

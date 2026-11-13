@@ -15,11 +15,51 @@
     "switchLang": "fr",
     "cv": "Download the CV (PDF)",
     "chapters": [
-      { "id": "a-propos", "n": "1", "label": "About" },
-      { "id": "projets", "n": "2", "label": "Projects" },
-      { "id": "parcours", "n": "3", "label": "Experience" },
-      { "id": "competences", "n": "4", "label": "Skills" },
-      { "id": "contact", "n": "End", "label": "Contact" }
+      {
+        "id": "a-propos",
+        "n": "1",
+        "label": "About"
+      },
+      {
+        "id": "reperages",
+        "n": "2",
+        "label": "Locations"
+      },
+      {
+        "id": "bandes-annonces",
+        "n": "3",
+        "label": "Projects"
+      },
+      {
+        "id": "parcours",
+        "n": "4",
+        "label": "Experience"
+      },
+      {
+        "id": "betisier",
+        "n": "5",
+        "label": "Bloopers"
+      },
+      {
+        "id": "competences",
+        "n": "6",
+        "label": "Skills"
+      },
+      {
+        "id": "hors-champ",
+        "n": "7",
+        "label": "Off screen"
+      },
+      {
+        "id": "making-of",
+        "n": "8",
+        "label": "Making-of"
+      },
+      {
+        "id": "contact",
+        "n": "End",
+        "label": "Contact"
+      }
     ]
   },
   "opening": {
@@ -31,30 +71,65 @@
     "seq": "Sequence 1. About",
     "say": "I train models, and I explain what they're for.",
     "more": "Double degree: artificial intelligence engineering at CY Tech, Grande École Programme at GEM. Academic exchange at the Telfer School of Management, Ottawa, in 2026. I'm looking for a six-month end-of-studies internship in AI, tech consulting or digital transformation, starting May 2027.",
-    "portraitAlt": "Portrait of Nathan Signoud"
+    "portraitAlt": "Portrait of Nathan Signoud",
+    "cam1": "Camera 1",
+    "cam2": "Camera 2",
+    "sayA": "I train models,",
+    "sayB": "and I explain what they're for.",
+    "chapter": "About"
   },
   "horsChamp": {
     "title": "Off screen",
     "lede": "What happens when the camera isn't rolling. Cinema, so sitting down. Then bouldering and hiking, to make up for it.",
-    "cinema": { "title": "Film and video", "text": "Hence a website shaped like a film. In case that wasn't clear.", "photo": "Photo to come: cinema", "alt": "Nathan on a film shoot" },
-    "climb": { "title": "Bouldering", "text": "One problem, several attempts, and eventually it goes. A bit like training a model.", "photo": "Photo to come: climbing", "alt": "Nathan bouldering" },
-    "hike": { "title": "Hiking", "text": "To switch off the Wi-Fi, willingly.", "photo": "Photo to come: hiking", "alt": "Nathan hiking" },
+    "cinema": {
+      "title": "Film and video",
+      "text": "Hence a website shaped like a film. In case that wasn't clear.",
+      "photo": "Photo to come: cinema",
+      "alt": "Nathan on a film shoot"
+    },
+    "climb": {
+      "title": "Bouldering",
+      "text": "One problem, several attempts, and eventually it goes. A bit like training a model.",
+      "photo": "Photo to come: climbing",
+      "alt": "Nathan bouldering"
+    },
+    "hike": {
+      "title": "Hiking",
+      "text": "To switch off the Wi-Fi, willingly.",
+      "photo": "Photo to come: hiking",
+      "alt": "Nathan hiking"
+    },
     "vo": {
       "title": "Original version",
       "lede": "Available audio tracks",
       "tracks": [
-        { "code": "FR", "name": "French", "level": "Native" },
-        { "code": "EN", "name": "English", "level": "Fluent, TOEFL iBT 90" },
-        { "code": "IT", "name": "Italian", "level": "B1 level" }
+        {
+          "code": "FR",
+          "name": "French",
+          "level": "Native"
+        },
+        {
+          "code": "EN",
+          "name": "English",
+          "level": "Fluent, TOEFL iBT 90"
+        },
+        {
+          "code": "IT",
+          "name": "Italian",
+          "level": "B1 level"
+        }
       ]
-    }
+    },
+    "chapter": "Off screen",
+    "seq": "Sequence 7. Off screen"
   },
   "projects": {
-    "seq": "Sequence 2. Projects",
+    "seq": "Sequence 3. The posters",
     "title": "Now showing",
     "lede": "Three projects, three posters. Each one opens its trailer.",
     "wip": "Now filming",
-    "open": "Trailer"
+    "open": "Trailer",
+    "chapter": "Projects"
   },
   "project": {
     "label": "Trailer",
@@ -68,10 +143,14 @@
     "next": "Next project"
   },
   "timeline": {
-    "seq": "Sequence 3. Experience",
+    "seq": "Sequence 4. Experience",
     "title": "The edit",
     "lede": "Three parallel tracks: school, tech and business. And one last shot, still empty.",
-    "tracks": { "school": "School", "tech": "Tech", "business": "Business" },
+    "tracks": {
+      "school": "School",
+      "tech": "Tech",
+      "business": "Business"
+    },
     "next": {
       "when": "May 2027",
       "title": "Next shot",
@@ -79,29 +158,64 @@
       "text": "In AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
       "cta": "Pitch the shoot"
     },
-    "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
     "now": "now",
-    "photoSoon": "Photo to come"
+    "photoSoon": "Photo to come",
+    "chapter": "Experience"
   },
   "skills": {
-    "seq": "Sequence 4. Skills",
+    "seq": "Sequence 6. Skills",
     "title": "Cast",
     "lede": "The full cast, role by role.",
-    "groups": { "ai": "Starring as AI and data", "production": "Starring as production", "business": "Starring as business" }
+    "groups": {
+      "ai": "Starring as AI and data",
+      "production": "Starring as production",
+      "business": "Starring as business"
+    },
+    "chapter": "Skills"
   },
   "credits": {
     "title": "End credits",
     "rows": [
-      ["A film by", "Nathan Signoud"],
-      ["Written, trained and edited by", "Nathan Signoud"],
-      ["Shot in", "Cergy, Grenoble, Amsterdam, Ottawa, Paris"],
-      ["Schools", "CY Tech, GEM, Telfer School of Management"],
-      ["Original version", "French, English, Italian"]
+      [
+        "A film by",
+        "Nathan Signoud"
+      ],
+      [
+        "Written, trained and edited by",
+        "Nathan Signoud"
+      ],
+      [
+        "Shot in",
+        "Cergy, Grenoble, Amsterdam, Ottawa, Paris"
+      ],
+      [
+        "Schools",
+        "CY Tech, GEM, Telfer School of Management"
+      ],
+      [
+        "Original version",
+        "French, English, Italian"
+      ]
     ],
     "pitch": "The next shot starts in May 2027.",
     "pitchMore": "A six-month end-of-studies internship in AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
     "end": "The End",
-    "hint": "There's one hidden scene left. Old-school gamers know the code."
+    "hint": "There's one hidden scene left. Old-school gamers know the code.",
+    "chapter": "End credits"
   },
   "contact": {
     "dock": "Contact me",
@@ -119,5 +233,124 @@
     "title": "Hidden scene",
     "text": "You found the code. Write to me: let's talk over a coffee.",
     "close": "Back to the film"
+  },
+  "reperages": {
+    "chapter": "Locations",
+    "seq": "Sequence 2. Locations",
+    "title": "Locations",
+    "lede": "Where it was shot, in order. Five cities, two continents.",
+    "places": {
+      "cergy": {
+        "name": "Cergy",
+        "what": "CY Tech and the ETIS lab"
+      },
+      "grenoble": {
+        "name": "Grenoble",
+        "what": "GEM Alpine Business School"
+      },
+      "amsterdam": {
+        "name": "Amsterdam",
+        "what": "Velotech.AI, summer 2024"
+      },
+      "ottawa": {
+        "name": "Ottawa",
+        "what": "Telfer School of Management, 2026"
+      },
+      "paris": {
+        "name": "Paris",
+        "what": "PitStop Event, 2026"
+      }
+    }
+  },
+  "trailers": {
+    "chapter": "Trailers",
+    "seq": "Sequence 3. Trailers",
+    "title": "Trailers",
+    "lede": "Three projects, three clips. The full film is on each one's poster.",
+    "full": "See the full trailer",
+    "suspect": {
+      "title": "AI-character detective game",
+      "room": "Interrogation room",
+      "prompt": "Ask the suspect a question:",
+      "qa": [
+        [
+          "Where were you on Tuesday night?",
+          "At the library. The librarian can confirm: he didn't take his eyes off me."
+        ],
+        [
+          "Did you know the victim?",
+          "By sight. Like everyone here. That doesn't make me guilty."
+        ],
+        [
+          "Why are your hands shaking?",
+          "Coffee. Three cups. That's all I'm admitting to."
+        ]
+      ],
+      "note": "Interrogation written for this trailer. In the game, an LLM fine-tuned with QLoRA answers, without breaking character."
+    },
+    "voice": {
+      "title": "Offline voice assistant",
+      "listen": "Listening…",
+      "heard": "“How do I protect my crops during the dry season?”",
+      "found": "Closest video found, out of more than 350.",
+      "note": "Illustrative example. Whisper transcribes the question, Sentence-BERT and FAISS find the right video. No network needed."
+    },
+    "signs": {
+      "title": "Traffic signs",
+      "box": "sign?",
+      "note": "Work in progress: a two-stage pipeline with YOLOv8, detect then classify."
+    }
+  },
+  "betisier": {
+    "chapter": "Bloopers",
+    "seq": "Sequence 5. Bloopers",
+    "title": "Bloopers",
+    "lede": "Velotech.AI, Amsterdam, summer 2024. Not everything works on the first take.",
+    "prod": "Velotech.AI",
+    "scene": "Scene",
+    "takes": [
+      {
+        "clap": "Take 1",
+        "text": "First YOLOv8 results on street lamps: disappointing."
+      },
+      {
+        "clap": "Diagnosis",
+        "text": "Not enough data to learn from."
+      },
+      {
+        "clap": "Take 2",
+        "text": "An annotation guide, freelancers to annotate, quality control on their work."
+      }
+    ]
+  },
+  "makingof": {
+    "chapter": "Making-of",
+    "seq": "Sequence 8. Making-of",
+    "title": "Making-of",
+    "lede": "This site is a project too. Here's its call sheet.",
+    "rows": [
+      [
+        "Astro",
+        "The set: a fast static site, in French and English."
+      ],
+      [
+        "GSAP and ScrollTrigger",
+        "The staging: every sequence is timed to the scroll."
+      ],
+      [
+        "Lenis",
+        "The tracking shot: smooth scrolling with the mouse."
+      ],
+      [
+        "Cut paper",
+        "The sets: irregular shapes generated when the site is built."
+      ],
+      [
+        "GitHub Pages",
+        "The release: every change is published automatically."
+      ]
+    ],
+    "repo": "See the site's code",
+    "newTab": "(opens in a new tab)"
   }
 }

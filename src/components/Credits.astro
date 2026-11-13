@@ -10,7 +10,7 @@ interface Props {
 }
 const { t, contact, cv } = Astro.props;
 ---
-<section class="fin" id="contact" aria-labelledby="fin-title">
+<section class="fin" id="contact" aria-labelledby="fin-title" data-chapter={t.chapter}>
   <h2 id="fin-title" class="title">{t.title}</h2>
   <dl class="rows">
     {t.rows.map(([role, who]) => (

@@ -21,7 +21,7 @@ const name = words.map((w) => [...w].map((ch) => ({ ch, r: ranks[k++] })));
 // 2 × 6 répétitions identiques : la boucle du défilement retombe pile sur ses pieds
 const ticker = (s: string) => Array.from({ length: 12 }, () => s);
 ---
-<section class="opening" data-opening aria-labelledby="opening-title">
+<section class="opening" data-opening data-chapter={t.chapter} aria-labelledby="opening-title">
   <div class="stage" data-stage>
     <p class="kicker" data-fade>{t.kicker}</p>
 
@@ -57,6 +57,11 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
           </span>
         ))}
       </h1>
+    </div>
+
+    <div class="cams" aria-hidden="true">
+      <div class="cam cam-a"><p class="cam-n">{t.cam1}</p><p class="cam-role">{t.stripA}</p><p class="cam-say">{t.sayA}</p></div>
+      <div class="cam cam-b"><p class="cam-n">{t.cam2}</p><p class="cam-role">{t.stripB}</p><p class="cam-say">{t.sayB}</p></div>
     </div>
 
     <p class="credit" data-fade>{t.credit}</p>
@@ -122,6 +127,21 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
   }
   @keyframes tick { to { transform: translateX(-50%); } }
 
+  /* Deux caméras : deux moitiés d'écran, une par profil (seulement dans la version animée) */
+  .cams { display: none; }
+  :global(html.motion) .cams { display: block; position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+  .cam {
+    position: absolute; top: 0; bottom: 0; width: 50%; visibility: hidden;
+    display: grid; align-content: center; gap: 1.2rem; padding: var(--pad) clamp(1.5rem, 4vw, 4rem);
+  }
+  .cam-a { left: 0; background: var(--blanc); color: var(--noir); }
+  .cam-b { right: 0; background: var(--rouge); color: var(--blanc); mix-blend-mode: multiply; }
+  .cam-n { display: flex; align-items: center; gap: 0.5em; font: 700 1rem/1 var(--jost); }
+  .cam-n::before { content: ""; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--rouge); }
+  .cam-b .cam-n::before { background: var(--blanc); }
+  .cam-role { font: 800 clamp(1.8rem, 4vw, 3.6rem)/0.95 var(--jost); text-transform: uppercase; letter-spacing: -0.02em; }
+  .cam-say { font: 500 clamp(1.5rem, 2.8vw, 2.6rem)/1.1 var(--besley); max-width: 18ch; }
+
   /* version animée : la présentation apparaît dans la scène épinglée */
   :global(html.motion) .intro {
     position: absolute; z-index: 6; top: 0; left: 0; width: min(50%, 46rem); height: 100svh;
@@ -136,5 +156,8 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     .cue { display: none; }
     .more { font-size: 0.95rem; line-height: 1.55; }
     :global(html.motion) .intro { width: 100%; height: auto; top: auto; bottom: 0; padding-bottom: 12vh; gap: 1rem; }
+    .cam { width: 100%; height: 50%; top: auto; bottom: auto; gap: 0.6rem; }
+    .cam-a { top: 0; }
+    .cam-b { bottom: 0; }
   }
 </style>

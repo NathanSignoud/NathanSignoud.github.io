@@ -21,8 +21,9 @@ const holds = [
   { x: 90, y: 38, s: 7, c: 'noir' }, { x: 3, y: 28, s: 6, c: 'blanc' }, { x: 86, y: 6, s: 8, c: 'jaune' },
 ];
 ---
-<section class="hc" id="hors-champ" aria-labelledby="hc-title">
+<section class="hc" id="hors-champ" aria-labelledby="hc-title" data-chapter={t.chapter}>
   <header class="head">
+    <p class="seq">{t.seq}</p>
     <h2 id="hc-title" class="h-sec">{t.title}</h2>
     <p class="lede">{t.lede}</p>
   </header>
@@ -45,23 +46,26 @@ const holds = [
     <figcaption><h3>{t.cinema.title}</h3><p>{t.cinema.text}</p></figcaption>
   </figure>
 
-  <figure class="panel climb" data-assemble>
+  <figure class="panel climb" data-assemble data-climb>
     <div class="art">
       <PhotoSlot name="escalade" alt={t.climb.alt} label={t.climb.photo} class="volume" style={`clip-path:${cutRect(41, 1.5, 1)};--tone:var(--jaune)`} />
       {holds.map((h, i) => (
-        <i class="cut hold" data-piece aria-hidden="true"
-          style={`left:${h.x}%;top:${h.y}%;width:${h.s}%;background:var(--${h.c});clip-path:${cutCircle(50 + i, 24, 7)}`}></i>
+        <i class="cut hold" data-piece data-hold={h.y} aria-hidden="true"
+          style={`left:${h.x}%;top:${h.y}%;width:${h.s}%;--c:var(--${h.c});clip-path:${cutCircle(50 + i, 24, 7)}`}></i>
       ))}
     </div>
     <figcaption><h3>{t.climb.title}</h3><p>{t.climb.text}</p></figcaption>
   </figure>
 
-  <figure class="panel hike" data-assemble>
+  <figure class="panel hike" data-assemble data-hike>
     <div class="art">
       <i class="cut sun" data-piece style={`clip-path:${cutCircle(61)}`} aria-hidden="true"></i>
       <i class="cut peak back" data-piece style={`clip-path:${cutPolygon(62, [[50, 2], [98, 98], [2, 98]], 7, 0.9)}`} aria-hidden="true"></i>
       <PhotoSlot name="randonnee" alt={t.hike.alt} label={t.hike.photo} class="peak front"
         style={`clip-path:${cutPolygon(63, [[50, 2], [98, 98], [2, 98]], 7, 0.7)}`} />
+      <svg class="profile" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 36L10 30L16 32L26 22L32 25L42 14L48 18L58 9L64 13L74 6L82 9L92 3L100 5" />
+      </svg>
     </div>
     <figcaption><h3>{t.hike.title}</h3><p>{t.hike.text}</p></figcaption>
   </figure>
@@ -121,7 +125,13 @@ const holds = [
   .climb { grid-column: 1 / 6; grid-row: 2; rotate: 1.4deg; align-self: start; }
   .climb .art { aspect-ratio: 4 / 5; background: var(--rouge); }
   .climb :global(.volume) { left: 14%; top: 9%; width: 72%; height: 48%; rotate: 4deg; }
-  .hold { aspect-ratio: 1; translate: -50% -50%; filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35)); }
+  .hold { aspect-ratio: 1; translate: -50% -50%; background: var(--c); filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35)); transition: background 0.3s, filter 0.3s; }
+  /* version animée : les prises sont éteintes et s'allument une à une pendant l'ascension */
+  :global(html.motion) .hold:not(.lit) { background: rgb(13 13 13 / 0.28); }
+  .hold.lit { filter: drop-shadow(0 0 10px var(--c)) drop-shadow(0 3px 2px rgb(0 0 0 / 0.35)); }
+  /* profil d'altitude de la randonnée, tracé au scroll */
+  .profile { left: 0; right: 0; bottom: 4%; width: 100%; height: 26%; overflow: visible; }
+  .profile path { fill: none; stroke: var(--rouge); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 
   /* randonnée : la photo est la montagne */
   .hike { grid-column: 7 / 12; grid-row: 2; margin-top: clamp(4rem, 12vw, 10rem); rotate: -1.8deg; }

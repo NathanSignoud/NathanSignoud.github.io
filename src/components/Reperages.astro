@@ -1,0 +1,82 @@
+---
+import { cutCircle, cutPath } from '../lib/paper';
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['reperages'];
+}
+const { t } = Astro.props;
+
+// carte stylisée (viewBox 1000 × 560) : l'Atlantique est raccourci, Ottawa reste à gauche
+const pos: Record<string, [number, number]> = {
+  cergy: [612, 246], grenoble: [668, 372], amsterdam: [672, 150], ottawa: [150, 268], paris: [640, 268],
+};
+const order = ['cergy', 'grenoble', 'amsterdam', 'ottawa', 'paris'];
+// un segment courbe par étape, dessiné l'un après l'autre
+const legs = order.slice(1).map((k, i) => {
+  const [x1, y1] = pos[order[i]], [x2, y2] = pos[k];
+  const lift = Math.min(160, Math.hypot(x2 - x1, y2 - y1) * 0.35);
+  return `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - lift} ${x2} ${y2}`;
+});
+---
+<section class="rp" id="reperages" aria-labelledby="rp-title" data-reperages data-chapter={t.chapter}>
+  <div class="stage">
+    <header class="head">
+      <p class="seq">{t.seq}</p>
+      <h2 id="rp-title" class="h-sec">{t.title}</h2>
+      <p class="lede">{t.lede}</p>
+    </header>
+
+    <div class="map">
+      <svg viewBox="0 0 1000 560" aria-hidden="true">
+        <rect width="1000" height="560" fill="#1b3fcf" />
+        <path d={cutPath(91, [[0, 120], [230, 90], [300, 200], [260, 420], [120, 500], [0, 470]], 7, 5)} fill="#fafaf5" />
+        <path d={cutPath(92, [[520, 60], [800, 40], [930, 180], [880, 420], [760, 520], [600, 470], [540, 330], [560, 190]], 7, 6)} fill="#fafaf5" />
+        <g class="waves" stroke="#fafaf5" stroke-width="3" fill="none" opacity="0.5">
+          <path d="M360 250q15-10 30 0t30 0M380 290q15-10 30 0t30 0M350 330q15-10 30 0t30 0" />
+        </g>
+        {legs.map((d) => <path class="leg" d={d} pathLength="1" fill="none" stroke="#e3262b" stroke-width="5" stroke-linecap="round" />)}
+      </svg>
+      <ol class="places" role="list">
+        {order.map((k, i) => (
+          <li class:list={['place', k]} style={`--x:${pos[k][0] / 10}%;--y:${(pos[k][1] / 560) * 100}%`} data-place={i}>
+            <i class="pin" style={`clip-path:${cutCircle(95 + i)}`} aria-hidden="true"></i>
+            <span class="label"><strong>{t.places[k as keyof typeof t.places].name}</strong> {t.places[k as keyof typeof t.places].what}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rp { background: var(--blanc); color: var(--noir); }
+  .stage { padding: clamp(5rem, 12vh, 8rem) var(--pad); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .lede { margin-top: 1.2rem; max-width: 34ch; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+  .rp .h-sec { font-size: clamp(2.6rem, 4.6vw, 5rem); }
+  .map { position: relative; box-shadow: 0 1px 0 rgb(0 0 0 / 0.12), 0 26px 40px -22px rgb(0 0 0 / 0.5); rotate: -0.8deg; }
+  .map svg { width: 100%; height: auto; }
+  .places { list-style: none; padding: 0; }
+  .place { position: absolute; left: var(--x); top: var(--y); }
+  .pin { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; background: var(--jaune); box-shadow: 0 0 0 3px var(--noir); }
+  .label {
+    position: absolute; left: 14px; top: -14px; width: max-content; max-width: 15rem; padding: 0.35rem 0.6rem;
+    background: var(--noir); color: var(--blanc); font: 500 0.82rem/1.3 var(--jost); box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+  }
+  .label strong { display: block; font-weight: 800; text-transform: uppercase; color: var(--jaune); }
+  /* Cergy et Paris sont voisines : leurs étiquettes partent de chaque côté */
+  .cergy .label { left: auto; right: 14px; top: -46px; }
+  .paris .label { top: 8px; }
+  .ottawa .label { top: 10px; }
+
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; }
+    .map { rotate: none; }
+    /* téléphone : la carte seule, puis les lieux en liste dessous */
+    .places { position: static; display: grid; gap: 0.6rem; margin-top: 1.4rem; counter-reset: p; }
+    .place { position: static; display: flex; gap: 0.7rem; align-items: baseline; }
+    .pin { position: static; flex: none; width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--noir); }
+    .label, .cergy .label, .paris .label, .ottawa .label { position: static; max-width: none; background: none; color: var(--noir); box-shadow: none; padding: 0; }
+    .label strong { display: inline; color: var(--rouge); margin-right: 0.4em; }
+  }
+</style>

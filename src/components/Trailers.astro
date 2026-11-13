@@ -1,0 +1,162 @@
+---
+import { cutCircleAt, cutPath, cutRect } from '../lib/paper';
+import { projectPath, type Lang, type Dict } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict['trailers'];
+  wip: string;
+}
+const { lang, t, wip } = Astro.props;
+const bars = Array.from({ length: 28 }, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 1.7) * 62 + Math.sin(i * 0.6) * 20)));
+---
+<section class="tr" id="bandes-annonces" aria-labelledby="tr-title" data-trailers data-chapter={t.chapter}>
+  <div class="stage">
+    <div class="track" data-track>
+      <header class="head">
+        <p class="seq">{t.seq}</p>
+        <h2 id="tr-title" class="h-sec">{t.title}</h2>
+        <p class="lede">{t.lede}</p>
+      </header>
+
+      <!-- 1. l'interrogatoire, entièrement écrit à l'avance -->
+      <article class="panel suspect" data-panel aria-labelledby="tr-1">
+        <div class="art" aria-hidden="true">
+          <i class="lamp" style={`clip-path:${cutPath(301, [[38, 0], [62, 0], [100, 100], [0, 100]], 5, 1)}`}></i>
+          <svg viewBox="0 0 200 200"><path d={cutCircleAt(302, 100, 78, 26)} fill="#0d0d0d" /><path d="M48 200L54 128Q100 96 146 128L152 200Z" fill="#0d0d0d" /></svg>
+        </div>
+        <div class="body">
+          <h3 id="tr-1" class="p-title">{t.suspect.title}</h3>
+          <p class="room">{t.suspect.room}</p>
+          <p class="prompt">{t.suspect.prompt}</p>
+          <div class="qs" role="group" aria-label={t.suspect.prompt}>
+            {t.suspect.qa.map(([q, a]) => <button type="button" class="q" data-answer={a} aria-pressed="false">{q}</button>)}
+          </div>
+          <p class="answer" aria-live="polite" data-answer-box></p>
+          <p class="note">{t.suspect.note}</p>
+          <a class="full" href={projectPath(lang, 'jeu-enquete')}>{t.full}</a>
+        </div>
+      </article>
+
+      <!-- 2. la voix devient texte, puis résultat -->
+      <article class="panel voice" data-panel aria-labelledby="tr-2">
+        <div class="body">
+          <h3 id="tr-2" class="p-title">{t.voice.title}</h3>
+          <p class="listen">{t.voice.listen}</p>
+          <div class="wave" aria-hidden="true">{bars.map((h, i) => <i style={`--h:${h}%;--i:${i}`}></i>)}</div>
+          <p class="heard">{t.voice.heard}</p>
+          <p class="found" style={`clip-path:${cutRect(311, 1, 1.2)}`}>{t.voice.found}</p>
+          <p class="note">{t.voice.note}</p>
+          <a class="full" href={projectPath(lang, 'assistant-vocal')}>{t.full}</a>
+        </div>
+      </article>
+
+      <!-- 3. les boîtes de détection se dessinent -->
+      <article class="panel signs" data-panel aria-labelledby="tr-3">
+        <span class="tape">{wip}</span>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 260">
+            <path d={cutPath(321, [[0, 200], [400, 180], [400, 260], [0, 260]], 6, 3)} fill="#2a2622" />
+            <rect x="96" y="120" width="6" height="90" fill="#fafaf5" opacity="0.8" />
+            <path d={cutPath(322, [[99, 40], [150, 128], [48, 128]], 5, 1.5)} fill="#e3262b" />
+            <path d={cutPath(323, [[99, 62], [132, 118], [66, 118]], 4, 1)} fill="#fafaf5" />
+            <rect x="286" y="110" width="6" height="96" fill="#fafaf5" opacity="0.8" />
+            <circle cx="289" cy="92" r="30" fill="#1b3fcf" /><path d="M289 74l12 14h-7v16h-10v-16h-7z" fill="#fafaf5" />
+            <rect x="196" y="76" width="56" height="40" fill="#ffd21f" /><rect x="222" y="116" width="5" height="88" fill="#fafaf5" opacity="0.8" />
+            <g class="boxes" fill="none" stroke="#ffd21f" stroke-width="3">
+              <rect pathLength="1" x="40" y="32" width="118" height="104" />
+              <rect pathLength="1" x="252" y="56" width="74" height="74" />
+              <rect pathLength="1" x="188" y="68" width="72" height="56" />
+            </g>
+            <g class="tags" font-family="Jost Variable, sans-serif" font-size="12" font-weight="700">
+              <rect x="40" y="16" width="70" height="16" fill="#ffd21f" /><text x="45" y="28" fill="#0d0d0d">{t.signs.box}</text>
+              <rect x="252" y="40" width="70" height="16" fill="#ffd21f" /><text x="257" y="52" fill="#0d0d0d">{t.signs.box}</text>
+              <rect x="188" y="52" width="70" height="16" fill="#ffd21f" /><text x="193" y="64" fill="#0d0d0d">{t.signs.box}</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3 id="tr-3" class="p-title">{t.signs.title}</h3>
+          <p class="note">{t.signs.note}</p>
+          <a class="full" href={projectPath(lang, 'panneaux')}>{t.full}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tr { background: var(--noir); color: var(--blanc); overflow: hidden; }
+  .stage { padding: clamp(5rem, 12vh, 8rem) 0; }
+  @media (min-width: 861px) {
+    :global(html.motion) .tr .stage { min-height: 100svh; display: grid; align-content: center; padding-block: 4.5rem 2rem; }
+  }
+  .track { display: flex; gap: clamp(1.5rem, 3vw, 3rem); padding-inline: var(--pad); align-items: stretch; }
+  .head { flex: 0 0 min(34rem, 80vw); align-self: center; }
+  .lede { margin-top: 1.2rem; max-width: 34ch; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+
+  .panel {
+    position: relative; flex: 0 0 min(64rem, 82vw); display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(1.5rem, 3vw, 2.8rem); min-height: min(36rem, 72svh); overflow: hidden;
+    box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.9);
+  }
+  .p-title { font: 800 clamp(1.5rem, 2.6vw, 2.4rem)/0.95 var(--jost); text-transform: uppercase; letter-spacing: -0.02em; }
+  .body { display: grid; align-content: center; gap: 1rem; }
+  .note { font: italic 400 0.98rem/1.45 var(--besley); opacity: 0.85; max-width: 46ch; }
+  .full { justify-self: start; font: 700 1rem var(--jost); text-underline-offset: 0.25em; }
+
+  /* interrogatoire : une lampe, un suspect, des questions */
+  .suspect { background: var(--blanc); color: var(--noir); }
+  .suspect .art { position: relative; background: #26221f; }
+  .lamp { position: absolute; left: 10%; right: 10%; top: 0; height: 75%; background: linear-gradient(rgb(255 210 31 / 0.85), rgb(255 210 31 / 0.15)); }
+  .suspect svg { position: absolute; left: 10%; right: 10%; bottom: 0; width: 80%; }
+  .room { font: 700 0.95rem var(--jost); color: var(--rouge); }
+  .prompt { font-style: italic; }
+  .qs { display: grid; gap: 0.5rem; }
+  .q {
+    justify-self: start; text-align: left; border: 2px solid var(--noir); background: transparent; color: var(--noir);
+    padding: 0.6rem 0.9rem; font: 600 1rem var(--jost); cursor: pointer; transition: background 0.2s, color 0.2s;
+  }
+  .q:hover, .q[aria-pressed='true'] { background: var(--noir); color: var(--blanc); }
+  .q:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; box-shadow: none; }
+  .answer { min-height: 4.2em; padding: 0.8rem 1rem; background: var(--jaune); font: 500 1.1rem/1.4 var(--besley); }
+  .answer:empty { background: repeating-linear-gradient(90deg, rgb(13 13 13 / 0.15) 0 10px, transparent 10px 18px) 1rem 50% / calc(100% - 2rem) 2px no-repeat, var(--jaune); }
+
+  /* assistant vocal */
+  .voice { background: var(--jaune); color: var(--noir); grid-template-columns: 1fr; }
+  .listen { font: 700 1rem var(--jost); }
+  .wave { display: flex; align-items: center; gap: 0.35rem; height: 7rem; }
+  .wave i { flex: 1; height: var(--h); background: var(--noir); border-radius: 2px; transform-origin: center; }
+  .heard { font: 600 clamp(1.3rem, 2.4vw, 2rem)/1.2 var(--besley); }
+  .found { justify-self: start; padding: 0.8rem 1.1rem; background: var(--blanc); font: 700 1rem var(--jost); }
+
+  /* panneaux */
+  .signs { background: var(--bleu); }
+  .signs .art { display: grid; align-items: end; }
+  .tape {
+    position: absolute; z-index: 2; top: 1.9rem; right: -2.6rem; width: 12rem; rotate: 35deg; padding: 0.4em 0; text-align: center;
+    background: var(--jaune); color: var(--noir); font: 700 0.9rem var(--jost); box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+  }
+
+  /* la séquence se joue quand le panneau arrive à l'écran (classe .play posée par le script) */
+  :global(html.motion) .wave i { scale: 1 0.12; }
+  :global(html.motion) .play .wave i { animation: talk 0.9s ease-in-out calc(var(--i) * 0.03s) 3 alternate both; }
+  :global(html.motion) .heard, :global(html.motion) .found { opacity: 0; translate: 0 0.6rem; transition: opacity 0.5s, translate 0.5s; }
+  :global(html.motion) .play .heard { opacity: 1; translate: 0 0; transition-delay: 2.4s; }
+  :global(html.motion) .play .found { opacity: 1; translate: 0 0; transition-delay: 3.4s; }
+  :global(html.motion) .boxes rect { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :global(html.motion) .play .boxes rect { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-out; }
+  :global(html.motion) .play .boxes rect:nth-child(2) { transition-delay: 0.5s; }
+  :global(html.motion) .play .boxes rect:nth-child(3) { transition-delay: 1s; }
+  :global(html.motion) .tags { opacity: 0; transition: opacity 0.4s 1.8s; }
+  :global(html.motion) .play .tags { opacity: 1; }
+  @keyframes talk { to { scale: 1 1; } }
+
+  @media (max-width: 860px) {
+    /* téléphone : un carrousel au pouce, sans épinglage */
+    .track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 1rem; }
+    .head { flex-basis: 84vw; }
+    .panel { flex-basis: 86vw; grid-template-columns: 1fr; min-height: 0; scroll-snap-align: center; }
+    .suspect .art { height: 10rem; }
+  }
+</style>

@@ -65,13 +65,13 @@ const links = [
   .credits .copy { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--jaune); }
   .credits .copy .hint { display: none; }
 
-  /* dock : quatre étiquettes de papier sur le bord gauche */
+  /* dock : quatre étiquettes de papier sur le bord droit, le seul qui reste libre */
   .dock {
-    position: fixed; z-index: 45; left: clamp(0.6rem, 1.5vw, 1.2rem); top: 50%; translate: 0 -50%;
+    position: fixed; z-index: 45; right: clamp(0.6rem, 1.5vw, 1.2rem); top: 50%; translate: 0 -50%;
     display: grid; gap: 0.5rem; transition: opacity 0.35s, translate 0.35s;
     filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.25));
   }
-  .dock.is-hidden { opacity: 0; translate: -140% -50%; pointer-events: none; }
+  .dock.is-hidden { opacity: 0; translate: 140% -50%; pointer-events: none; }
   /* seule l'icône est découpée, pour que la mini-carte puisse sortir sur le côté */
   .dock .ico {
     display: grid; place-items: center; width: 2.6rem; height: 2.6rem; background: var(--blanc); color: var(--noir);
@@ -80,12 +80,11 @@ const links = [
   .dock .soc:hover .ico { background: var(--jaune); }
   .dock .soc:focus-visible { outline: none; }
   .dock .soc:focus-visible .ico { background: var(--jaune); box-shadow: inset 0 0 0 3px var(--noir); }
-  .dock .hint { left: calc(100% + 0.6rem); bottom: auto; top: 50%; translate: 0.4rem -50%; }
+  .dock .hint { left: auto; right: calc(100% + 0.6rem); bottom: auto; top: 50%; translate: -0.4rem -50%; }
   .dock .soc:hover .hint, .dock .soc:focus-visible .hint { translate: 0 -50%; }
 
   @media (max-width: 860px) {
-    .dock { top: auto; bottom: 3.2rem; left: auto; right: 0.6rem; translate: none; grid-auto-flow: column; }
-    .dock.is-hidden { translate: 0 160%; }
-    .dock .hint { display: none; }
+    /* téléphone : pas de dock, il masquerait le contenu ; le menu et le générique donnent les contacts */
+    .dock { display: none; }
   }
 </style>

@@ -84,9 +84,14 @@ const ld = {
       import { initCursor } from '../scripts/cursor';
       import { initEgg } from '../scripts/egg';
       import { initContact } from '../scripts/contact';
+      import { initReperages } from '../scripts/reperages';
+      import { initTrailers } from '../scripts/trailers';
 
       startSmoothScroll();
+      // dans l'ordre des scènes : chaque épinglage décale ceux qui suivent
       initOpening();
+      initReperages();
+      initTrailers();
       initCollage();
       initTimeline();
       initCredits();
@@ -95,6 +100,7 @@ const ld = {
       initEgg();
       initContact();
       document.fonts.ready.then(() => {
+        ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
         ScrollTrigger.refresh();
         jumpToHash();
       });

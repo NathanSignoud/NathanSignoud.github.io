@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Opening from './Opening.astro';
-import HorsChamp from './HorsChamp.astro';
+import Reperages from './Reperages.astro';
+import Trailers from './Trailers.astro';
 import Projects from './Projects.astro';
 import Timeline from './Timeline.astro';
+import Betisier from './Betisier.astro';
 import Skills from './Skills.astro';
+import HorsChamp from './HorsChamp.astro';
+import MakingOf from './MakingOf.astro';
 import Credits from './Credits.astro';
 import { dicts, other, root, type Lang } from '../lib/i18n';
 
@@ -16,11 +20,16 @@ const t = dicts[lang];
 ---
 <Base lang={lang} title={t.meta.title} description={t.meta.description} alt={root(other(lang))} home>
   <main id="main">
+    <!-- spectaculaire et calme en alternance -->
     <Opening t={t.opening} />
-    <HorsChamp t={t.horsChamp} />
+    <Reperages t={t.reperages} />
+    <Trailers lang={lang} t={t.trailers} wip={t.projects.wip} />
     <Projects lang={lang} t={t.projects} />
     <Timeline lang={lang} t={t.timeline} />
+    <Betisier t={t.betisier} />
     <Skills lang={lang} t={t.skills} />
+    <HorsChamp t={t.horsChamp} />
+    <MakingOf t={t.makingof} />
     <Credits t={t.credits} contact={t.contact} cv={t.nav.cv} />
   </main>
 </Base>

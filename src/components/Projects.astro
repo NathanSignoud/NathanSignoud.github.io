@@ -10,7 +10,7 @@ interface Props {
 const { lang, t } = Astro.props;
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="pj" id="projets" aria-labelledby="pj-title">
+<section class="pj" id="projets" aria-labelledby="pj-title" data-chapter={t.chapter}>
   <header class="head">
     <p class="seq">{t.seq}</p>
     <h2 id="pj-title" class="h-sec">{t.title}</h2>

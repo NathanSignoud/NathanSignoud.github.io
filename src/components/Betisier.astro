@@ -1,0 +1,57 @@
+---
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['betisier'];
+}
+const { t } = Astro.props;
+---
+<section class="bt" id="betisier" aria-labelledby="bt-title" data-chapter={t.chapter}>
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="bt-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+  <ol class="takes" role="list">
+    {t.takes.map((take, i) => (
+      <li class="take" data-take style={`--i:${i}`}>
+        <div class="clap" aria-hidden="true">
+          <i class="stick"></i>
+          <div class="board">
+            <span>{t.prod}</span><span>{t.scene} 1</span><span>{take.clap}</span>
+          </div>
+        </div>
+        <p class="label">{take.clap}</p>
+        <p class="text">{take.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .bt { background: var(--blanc); color: var(--noir); padding: clamp(5rem, 12vh, 8rem) var(--pad); }
+  .lede { margin-top: 1.2rem; max-width: 46ch; font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+  .takes { list-style: none; padding: 0; margin-top: clamp(3rem, 7vh, 4.5rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+  .take { rotate: calc((var(--i) - 1) * 1.5deg); }
+  .take:nth-child(2) { margin-top: 3rem; }
+  /* un clap : la barre rayée se referme quand la prise arrive à l'écran */
+  .clap { position: relative; padding-top: 1.6rem; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.3)); }
+  .stick {
+    position: absolute; left: 0; right: 0; top: 0; height: 1.6rem; transform-origin: 0 100%; rotate: -18deg;
+    background: repeating-linear-gradient(-55deg, var(--noir) 0 18px, var(--blanc) 18px 36px); outline: 2px solid var(--noir);
+    transition: rotate 0.35s cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  .take.shut .stick, :global(html:not(.motion)) .stick { rotate: 0deg; }
+  .board {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--blanc); border: 2px solid var(--noir);
+    font: 700 0.85rem/1 var(--jost); text-transform: uppercase;
+  }
+  .board span { padding: 0.8rem; background: var(--noir); color: var(--blanc); }
+  .board span:last-child { grid-column: 1 / -1; font-size: 1.6rem; color: var(--jaune); }
+  .label { margin-top: 1.2rem; font: 800 1.3rem var(--jost); }
+  .text { margin-top: 0.4rem; font-size: 1.15rem; max-width: 30ch; }
+  @media (max-width: 860px) {
+    .takes { grid-template-columns: 1fr; }
+    .take:nth-child(2) { margin-top: 0; }
+  }
+</style>

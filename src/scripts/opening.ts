@@ -50,6 +50,7 @@ export function initOpening() {
       // 2. Au scroll : le nom s'envole comme du papier soufflé, l'objectif s'avance,
       //    les bandes encadrent la présentation.
       const rand = gsap.utils.random;
+      const axis = wide ? 'xPercent' : 'yPercent'; // téléphone : l'écran se coupe en haut / bas
       const target = () =>
         wide
           ? { cx: W() * 0.7, cy: H() * 0.5, d: Math.min(W() * 0.42, H() * 0.7) }
@@ -62,7 +63,7 @@ export function initOpening() {
           id: 'a-propos', // le menu « À propos » rejoint la fin de cette scène
           trigger: root,
           start: 'top top',
-          end: () => '+=' + H() * 1.8,
+          end: () => '+=' + H() * 2.6,
           pin: true,
           scrub: 0.8,
           invalidateOnRefresh: true,
@@ -89,10 +90,18 @@ export function initOpening() {
         .fromTo(rings, { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: 'power2.out' }, 0.35)
         .to(stripA, { y: () => H() * (wide ? 0.12 : 0.06) - box(stripA).cy, rotation: wide ? -2 : -3, duration: 0.6, ease: 'power2.inOut' }, 0.1)
         .to(stripB, { y: () => H() * (wide ? 0.88 : 0.95) - box(stripB).cy, rotation: wide ? 1.5 : 2, duration: 0.6, ease: 'power2.inOut' }, 0.12)
-        .set(q('[data-intro]'), { visibility: 'visible' }, 0.55)
-        .from(q('.seq'), { autoAlpha: 0, y: 16, duration: 0.15 }, 0.58)
-        .from(split.words, { yPercent: 110, duration: 0.3, stagger: 0.02, ease: 'power2.out' }, 0.62)
-        .from(q('.more'), { autoAlpha: 0, y: 20, duration: 0.2 }, 0.85)
+        // Deux caméras : l'écran se coupe en deux, puis les deux moitiés se croisent et laissent un seul plan
+        .set(q('.cam'), { visibility: 'visible' }, 0.7)
+        .fromTo(q('.cam-a'), { [axis]: -100 }, { [axis]: 0, duration: 0.2, ease: 'power3.out' }, 0.7)
+        .fromTo(q('.cam-b'), { [axis]: 100 }, { [axis]: 0, duration: 0.2, ease: 'power3.out' }, 0.72)
+        .from(q('.cam-say'), { autoAlpha: 0, y: 20, duration: 0.12, stagger: 0.06 }, 0.82)
+        .set(q('[data-intro]'), { visibility: 'visible' }, 1)
+        .to(q('.cam > *'), { autoAlpha: 0, duration: 0.06 }, 0.98)
+        .to(q('.cam-a'), { [axis]: 200, duration: 0.3, ease: 'power2.in' }, 1)
+        .to(q('.cam-b'), { [axis]: -200, duration: 0.3, ease: 'power2.in' }, 1)
+        .from(q('.seq'), { autoAlpha: 0, y: 16, duration: 0.15 }, 1.15)
+        .from(split.words, { yPercent: 110, duration: 0.3, stagger: 0.02, ease: 'power2.out' }, 1.2)
+        .from(q('.more'), { autoAlpha: 0, y: 20, duration: 0.2 }, 1.42)
         .to({}, { duration: 0.25 });
 
       // 3. À la souris : chaque couche de papier bouge selon sa profondeur.

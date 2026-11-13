@@ -33,7 +33,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   return { k, name: t.tracks[k], clips, lanes: Math.max(1, laneEnds.length) };
 });
 ---
-<section class="tl" id="parcours" aria-labelledby="tl-title" data-timeline>
+<section class="tl" id="parcours" aria-labelledby="tl-title" data-timeline data-chapter={t.chapter}>
   <div class="stage">
     <header class="head">
       <p class="seq">{t.seq}</p>

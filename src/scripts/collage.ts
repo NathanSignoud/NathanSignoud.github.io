@@ -1,4 +1,4 @@
-import { gsap } from './motion';
+import { gsap, ScrollTrigger } from './motion';
 
 /**
  * Collages en papier : quand un panneau [data-assemble] entre à l'écran, ses pièces [data-piece]
@@ -23,6 +23,28 @@ export function initCollage() {
           stagger: 0.02,
           scrollTrigger: { trigger: panel, start: 'top 95%', end: 'top 35%', scrub: 0.8 },
         });
+      });
+
+      // escalade : les prises s'allument du bas vers le haut au fil du scroll
+      const climb = document.querySelector<HTMLElement>('[data-climb]');
+      if (climb) {
+        const holds = [...climb.querySelectorAll<HTMLElement>('[data-hold]')].sort((a, b) => Number(b.dataset.hold) - Number(a.dataset.hold));
+        ScrollTrigger.create({
+          trigger: climb, start: 'top 80%', end: 'bottom 35%',
+          onUpdate: (s) => { const n = Math.round(s.progress * holds.length); holds.forEach((h, i) => h.classList.toggle('lit', i < n)); },
+        });
+      }
+      // randonnée : le profil d'altitude se trace
+      const profile = document.querySelector('[data-hike] .profile path');
+      if (profile) {
+        gsap.fromTo(profile, { strokeDasharray: 1, strokeDashoffset: 1 }, {
+          strokeDashoffset: 0, ease: 'none',
+          scrollTrigger: { trigger: '[data-hike]', start: 'top 75%', end: 'bottom 40%', scrub: 0.6 },
+        });
+      }
+      // bêtisier : chaque clap claque quand sa prise arrive
+      document.querySelectorAll<HTMLElement>('[data-take]').forEach((take) => {
+        ScrollTrigger.create({ trigger: take, start: 'top 72%', onEnter: () => take.classList.add('shut') });
       });
 
       if (wide) {
