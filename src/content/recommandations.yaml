@@ -1,0 +1,15 @@
+# Critiques presse : les recommandations de tes anciens tuteurs ou collègues.
+#
+# Tant que cette liste est vide, la section n'apparaît NULLE PART sur le site.
+# N'ajoute que de vraies citations, mot pour mot, avec l'accord de leur auteur.
+#
+# Exemple (retire les « # » en début de ligne pour l'activer) :
+#
+# - citation: "Le texte exact de la recommandation."
+#   nom: Prénom Nom
+#   poste: Son poste                              # optionnel
+#   entreprise: Son entreprise                    # optionnel
+#   linkedin: https://www.linkedin.com/in/...     # optionnel
+#
+# Pour afficher une traduction sur la version anglaise :
+#   citation: { fr: "Texte français.", en: "English text." }

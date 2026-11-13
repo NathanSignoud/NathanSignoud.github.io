@@ -72,7 +72,8 @@
     "sayA": "J'entraîne des modèles,",
     "sayB": "et j'explique à quoi ils servent.",
     "chapter": "À propos",
-    "short": "Version courte"
+    "short": "Version courte",
+    "hello": "Bonjour {nom}"
   },
   "horsChamp": {
     "title": "Hors champ",
@@ -104,7 +105,8 @@
     "lede": "Chaque affiche ouvre la page détaillée du projet.",
     "wip": "En tournage",
     "open": "Bande-annonce",
-    "chapter": "Projets"
+    "chapter": "Projets",
+    "pick": "Sélection pour {nom}"
   },
   "project": {
     "label": "Bande-annonce",
@@ -398,5 +400,10 @@
       "message": "Écrivez quelques mots."
     },
     "devNote": "Visible seulement en local : renseignez web3formsKey dans src/site.config.ts pour activer le formulaire en ligne."
+  },
+  "press": {
+    "title": "Critiques presse",
+    "lede": "Ce qu’en disent celles et ceux qui ont travaillé avec moi.",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   }
 }

@@ -25,7 +25,7 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
 ---
 <section class="opening" data-opening data-chapter={t.chapter} aria-labelledby="opening-title">
   <div class="stage" data-stage>
-    <p class="kicker" data-fade>{t.kicker}</p>
+    <p class="kicker" data-fade><span class="hello" data-hello={t.hello} hidden></span>{t.kicker}</p>
 
     <div class="layer" data-depth="0.2" aria-hidden="true">
       <div class="strip a" data-strip>
@@ -86,6 +86,10 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     position: absolute; z-index: 5; left: var(--pad); top: var(--pad);
     font: italic 500 clamp(1.1rem, 2vw, 1.6rem)/1 var(--besley);
   }
+
+  /* lien personnalisé (?pour=) : une étiquette « Bonjour <Entreprise> » au-dessus du générique */
+  .hello { display: block; width: fit-content; margin-bottom: 0.6rem; padding: 0.35em 0.7em; rotate: -1.5deg; background: var(--jaune); color: var(--noir); font: 700 1.05rem/1.15 var(--jost); }
+  .hello[hidden] { display: none; }
 
   .name {
     position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
@@ -158,6 +162,8 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     /* téléphone : la version courte reste visible, sous « Un film de » */
     .cue { right: auto; bottom: auto; left: var(--pad); top: calc(var(--pad) + 2.4rem); }
     .cue span { display: none; }
+    .kicker { max-width: 46vw; }
+    .greeted .cue { top: calc(var(--pad) + 5rem); }
     .more { font-size: 0.95rem; line-height: 1.55; }
     :global(html.motion) .intro { width: 100%; height: auto; top: auto; bottom: 0; padding-bottom: 12vh; gap: 1rem; }
     .cam { width: 100%; height: 50%; top: auto; bottom: auto; gap: 0.6rem; }

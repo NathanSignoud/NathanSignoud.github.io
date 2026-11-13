@@ -105,6 +105,7 @@ const ld = {
       import { initTrailers } from '../scripts/trailers';
       import { initProgress } from '../scripts/progress';
       import { initForm } from '../scripts/form';
+      import { initPour } from '../scripts/pour';
 
       startSmoothScroll();
       // dans l'ordre des scènes : chaque épinglage décale ceux qui suivent
@@ -120,6 +121,7 @@ const ld = {
       initContact();
       initProgress();
       initForm();
+      initPour();
       document.fonts.ready.then(() => {
         ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
         ScrollTrigger.refresh();

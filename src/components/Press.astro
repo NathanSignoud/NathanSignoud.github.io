@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang, Dict } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict['press'];
+}
+const { lang, t } = Astro.props;
+const quotes = await getCollection('recommandations');
+const loc = (v: string | { fr: string; en: string }) => (typeof v === 'string' ? v : v[lang]);
+---
+{/* sans recommandation dans recommandations.yaml, rien n'est rendu : ni titre, ni emplacement */}
+{quotes.length > 0 && (
+  <section class="pr" id="critiques" aria-labelledby="pr-title" data-chapter={t.title}>
+    <header class="head">
+      <h2 id="pr-title" class="h-sec">{t.title}</h2>
+      <p class="lede">{t.lede}</p>
+    </header>
+    <ul class="quotes" role="list">
+      {quotes.map((q, i) => (
+        <li style={`--i:${i}`}>
+          <figure>
+            <blockquote><p>{loc(q.data.citation)}</p></blockquote>
+            <figcaption>
+              {q.data.linkedin
+                ? <a class="who" href={q.data.linkedin} target="_blank" rel="noopener">{q.data.nom}<span class="sr-only"> {t.newTab}</span></a>
+                : <span class="who">{q.data.nom}</span>}
+              {(q.data.poste || q.data.entreprise) && (
+                <span class="role">{[q.data.poste && loc(q.data.poste), q.data.entreprise].filter(Boolean).join(', ')}</span>
+              )}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .pr { background: var(--jaune); color: var(--noir); padding: clamp(5rem, 12vh, 8rem) var(--pad); }
+  .lede { margin-top: 1.2rem; max-width: 44ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+  /* des citations de presse comme sur une affiche : la phrase en grand, la signature en capitales */
+  .quotes { list-style: none; padding: 0; margin-top: clamp(2.5rem, 6vh, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
+  figure { margin: 0; }
+  blockquote { margin: 0; quotes: "« " " »"; font: italic 500 clamp(1.4rem, 2.4vw, 2.1rem)/1.22 var(--besley); text-wrap: balance; }
+  blockquote p::before { content: open-quote; }
+  blockquote p::after { content: close-quote; }
+  :global(html[lang='en']) blockquote { quotes: "“" "”"; }
+  figcaption { margin-top: 1.1rem; padding-top: 0.8rem; border-top: 3px solid var(--noir); display: grid; gap: 0.15rem; }
+  .who { font: 800 1.1rem/1.2 var(--jost); text-transform: uppercase; color: inherit; text-underline-offset: 0.2em; }
+  .role { font: 500 0.98rem var(--jost); }
+</style>

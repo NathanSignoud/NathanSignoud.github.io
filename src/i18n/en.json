@@ -72,7 +72,8 @@
     "sayA": "I train models,",
     "sayB": "and I explain what they're for.",
     "chapter": "About",
-    "short": "Short version"
+    "short": "Short version",
+    "hello": "Hello {nom}"
   },
   "horsChamp": {
     "title": "Off screen",
@@ -104,7 +105,8 @@
     "lede": "Each poster opens the project's detailed page.",
     "wip": "Now filming",
     "open": "Trailer",
-    "chapter": "Projects"
+    "chapter": "Projects",
+    "pick": "Picked for {nom}"
   },
   "project": {
     "label": "Trailer",
@@ -398,5 +400,10 @@
       "message": "Please write a few words."
     },
     "devNote": "Visible locally only: set web3formsKey in src/site.config.ts to enable the form online."
+  },
+  "press": {
+    "title": "Press reviews",
+    "lede": "What the people who worked with me say.",
+    "newTab": "(opens in a new tab)"
   }
 }

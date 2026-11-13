@@ -16,9 +16,9 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <h2 id="pj-title" class="h-sec">{t.title}</h2>
     <p class="lede">{t.lede}</p>
   </header>
-  <ul class="wall" role="list" data-wall>
+  <ul class="wall" role="list" data-wall data-pick={t.pick}>
     {projects.map((p) => (
-      <li>
+      <li data-project={p.id}>
         <Poster project={p} lang={lang} wipLabel={t.wip} href={projectPath(lang, p.id)} cursorLabel={t.open} />
       </li>
     ))}
@@ -41,6 +41,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   .wall li:nth-child(3n + 2) { rotate: 1.5deg; margin-top: 5rem; }
   .wall li:nth-child(3n + 3) { rotate: -1deg; margin-top: 2rem; }
   .wall li:nth-child(3n + 3)::before { left: 66%; rotate: 5deg; }
+
+  /* lien personnalisé (?pour=) : les affiches choisies passent devant, avec une étiquette */
+  .wall :global(li.featured) { order: -1; }
+  .wall :global(.pick) {
+    position: absolute; z-index: 4; left: -0.6rem; bottom: 1.2rem; rotate: -3deg; padding: 0.4em 0.8em;
+    background: var(--noir); color: var(--jaune); font: 700 0.85rem/1.2 var(--jost); box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+  }
 
   @media (max-width: 860px) {
     /* sur téléphone : un carrousel qu'on fait glisser au pouce */

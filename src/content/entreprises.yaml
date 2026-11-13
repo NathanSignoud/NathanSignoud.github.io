@@ -1,0 +1,15 @@
+# Liens personnalisés : https://nathansignoud.github.io/?pour=<clé>
+#
+# Avec ce lien, l'intro affiche « Bonjour <nom> » et les affiches des projets
+# choisis passent en premier. Une clé inconnue est ignorée : le site s'affiche normalement.
+#
+# Attention : ce fichier est visible par tous dans le dépôt GitHub public.
+#
+# La clé s'écrit en minuscules, sans espace ni accent (lettres, chiffres, tirets).
+# « projets » reprend les noms des fichiers de src/content/projects/ (sans .yaml).
+#
+# Exemple (retire les « # » en début de ligne pour l'activer) :
+#
+# lenstra:
+#   nom: Lenstra
+#   projets: [jeu-enquete, panneaux]              # optionnel

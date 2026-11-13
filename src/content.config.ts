@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { parse } from 'yaml';
 
 // "2024" ou "2024-06" (les guillemets sont inutiles dans le YAML)
 const date = z.coerce.string().regex(/^\d{4}(-\d{2})?$/, 'Format attendu : 2024 ou 2024-06');
@@ -68,4 +69,25 @@ const experiences = defineCollection({
   }),
 });
 
-export const collections = { projects, experiences };
+// un seul fichier, une liste ; un fichier vide (ou tout en commentaires) donne une collection vide
+const text = z.union([z.string(), localized]);
+const recommandations = defineCollection({
+  loader: file('src/content/recommandations.yaml', {
+    parser: (src) => ((parse(src) ?? []) as Record<string, unknown>[]).map((r, i) => ({ id: String(i + 1), ...r })),
+  }),
+  schema: z.object({
+    citation: text,
+    nom: z.string(),
+    poste: text.nullish(),
+    entreprise: z.string().nullish(),
+    linkedin: z.url().nullish(),
+  }),
+});
+
+// liens personnalisés ?pour=<clé> : une entrée par clé
+const entreprises = defineCollection({
+  loader: file('src/content/entreprises.yaml', { parser: (src) => parse(src) ?? {} }),
+  schema: z.object({ nom: z.string(), projets: z.array(z.string()).default([]) }),
+});
+
+export const collections = { projects, experiences, recommandations, entreprises };
