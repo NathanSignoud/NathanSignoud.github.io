@@ -5,6 +5,7 @@ import '@fontsource-variable/besley/wght-italic.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
+import Social from '../components/Social.astro';
 import { dicts, type Lang } from '../lib/i18n';
 import profile from '../data/profile.json';
 
@@ -64,6 +65,7 @@ const ld = {
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
     <Header lang={lang} t={t.nav} alt={alt} home={home} />
+    <Social t={t.contact} variant="dock" startHidden={home} />
     <slot />
 
     <dialog id="egg" class="egg" aria-labelledby="egg-title">
@@ -81,6 +83,7 @@ const ld = {
       import { initMenu, jumpToHash } from '../scripts/menu';
       import { initCursor } from '../scripts/cursor';
       import { initEgg } from '../scripts/egg';
+      import { initContact } from '../scripts/contact';
 
       startSmoothScroll();
       initOpening();
@@ -90,6 +93,7 @@ const ld = {
       initMenu();
       initCursor();
       initEgg();
+      initContact();
       document.fonts.ready.then(() => {
         ScrollTrigger.refresh();
         jumpToHash();

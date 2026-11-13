@@ -100,11 +100,20 @@
     ],
     "pitch": "The next shot starts in May 2027.",
     "pitchMore": "A six-month end-of-studies internship in AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
-    "email": "Email",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
     "end": "The End",
     "hint": "There's one hidden scene left. Old-school gamers know the code."
+  },
+  "contact": {
+    "dock": "Contact me",
+    "linkedin": "LinkedIn",
+    "linkedinHint": "See my background",
+    "github": "GitHub",
+    "githubHint": "See my code",
+    "email": "Email me",
+    "emailHint": "Email me",
+    "copy": "Copy my email",
+    "copied": "Copied!",
+    "newTab": "(opens in a new tab)"
   },
   "egg": {
     "title": "Hidden scene",

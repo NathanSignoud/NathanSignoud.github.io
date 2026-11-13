@@ -100,11 +100,20 @@
     ],
     "pitch": "Le prochain plan se tourne en mai 2027.",
     "pitchMore": "Stage de fin d'études de six mois, en IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
-    "email": "E-mail",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
     "end": "Fin",
     "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code."
+  },
+  "contact": {
+    "dock": "Me contacter",
+    "linkedin": "LinkedIn",
+    "linkedinHint": "Voir mon parcours",
+    "github": "GitHub",
+    "githubHint": "Voir mon code",
+    "email": "M'écrire",
+    "emailHint": "M'écrire",
+    "copy": "Copier mon email",
+    "copied": "Copié !",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   },
   "egg": {
     "title": "Scène cachée",

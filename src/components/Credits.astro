@@ -1,14 +1,14 @@
 ---
-import profile from '../data/profile.json';
+import Social from './Social.astro';
 import { hasCv } from '../lib/cv';
 import type { Dict } from '../lib/i18n';
 
 interface Props {
   t: Dict['credits'];
+  contact: Dict['contact'];
   cv: string;
 }
-const { t, cv } = Astro.props;
-const linkedinHandle = 'nathan-signoud';
+const { t, contact, cv } = Astro.props;
 ---
 <section class="fin" id="contact" aria-labelledby="fin-title">
   <h2 id="fin-title" class="title">{t.title}</h2>
@@ -21,11 +21,7 @@ const linkedinHandle = 'nathan-signoud';
   <div class="pitch">
     <p class="big">{t.pitch}</p>
     <p class="more">{t.pitchMore}</p>
-    <ul class="contacts" role="list">
-      <li><span>{t.email}</span><a href={`mailto:${profile.email}`} data-magnetic>{profile.email}</a></li>
-      <li><span>{t.linkedin}</span><a href={profile.linkedin} data-magnetic>{linkedinHandle}</a></li>
-      <li><span>{t.github}</span><a href={profile.github} data-magnetic>NathanSignoud</a></li>
-    </ul>
+    <Social t={contact} variant="credits" />
     {hasCv && <a class="cv" href="/cv.pdf" download data-magnetic>{cv}</a>}
   </div>
 </section>
@@ -51,14 +47,6 @@ const linkedinHandle = 'nathan-signoud';
   .pitch { margin: clamp(5rem, 14vh, 9rem) auto 0; max-width: 58rem; }
   .big { font: 800 clamp(2.2rem, 5.6vw, 5rem)/0.98 var(--jost); text-transform: uppercase; letter-spacing: -0.03em; text-wrap: balance; }
   .more { margin: 1.4rem auto 0; max-width: 50ch; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
-  .contacts { list-style: none; padding: 0; margin-top: 3rem; display: grid; gap: 1.2rem; }
-  .contacts li { display: grid; gap: 0.15rem; justify-items: center; }
-  .contacts span { font: italic 400 1rem var(--besley); color: var(--jaune); }
-  .contacts a {
-    display: inline-block; font: 700 clamp(1.3rem, 3.4vw, 2.4rem)/1.15 var(--jost); text-decoration: none; overflow-wrap: anywhere;
-    background: linear-gradient(var(--rouge), var(--rouge)) 0 92% / 0 0.14em no-repeat; transition: background-size 0.35s;
-  }
-  .contacts a:hover, .contacts a:focus-visible { background-size: 100% 0.14em; }
   .cv {
     display: inline-block; margin-top: 3rem; padding: 1rem 1.8rem; color: var(--noir); text-decoration: none;
     font: 800 1.05rem var(--jost); text-transform: uppercase;
