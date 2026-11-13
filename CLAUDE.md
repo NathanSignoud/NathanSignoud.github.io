@@ -13,6 +13,18 @@ Plan validé (architecture, méthode, vérification) :
   - Ouverture épinglée au scroll : le nom s'assemble (lettres par ordre alphabétique), se sépare ; le cercle avance et révèle le portrait ; les bandes l'encadrent.
   - Fin : fermeture à l'iris sur le cercle.
 - Palette : bleu `#1B3FCF`, rouge `#E3262B`, jaune `#FFD21F`, blanc `#FAFAF5`, noir `#0D0D0D`. Polices : Jost (titres) + Besley (texte, voix).
+- Palette en vigueur dans `src/styles/tokens.css` : le rouge est `#dc2227` (assombri pour le contraste AA du blanc sur rouge).
+- Ordre des séquences (version 3) : 1 À propos, 2 Repérages, 3 Hors champ, 4a Bandes-annonces + 4b À l'affiche, 5 Le montage, 6 La boîte à outils du cinéaste, 7 Distribution, (Critiques presse, masquée tant que vide), 8 Générique de fin. Bêtisier et Making-of supprimés.
+- Pages : accueil, `/version-courte/`, `/parcours/<slug>/`, `/projets/<slug>/` (et leurs versions `/en/…`), `404`.
+- Où modifier le contenu :
+  - `src/content/experiences/*.yaml` et `src/content/projects/*.yaml` : un fichier par entrée, rubriques de page détaillée optionnelles (context, mission, did, results, learned, stack, links, photos, video).
+  - `src/content/recommandations.yaml` (Critiques presse) et `src/content/entreprises.yaml` (liens `?pour=<clé>`) : vides au départ, à ne remplir qu'avec du vrai.
+  - `src/i18n/fr.json` et `en.json` : tous les textes d'interface. `src/data/profile.json` : contacts et outils.
+  - `src/site.config.ts` : clé Web3Forms, balise Google Search Console, code GoatCounter (vides = fonctions désactivées).
+  - Photos : `src/assets/photos/` (portrait, cinema, escalade, randonnee) et `src/assets/experiences/<slug>/`.
+- Vérifications : `npx astro check`, `npm run build`, captures avec `node tools/shots.mjs`, blocage au chargement avec `node tools/perf.mjs` (sur `npx astro preview`). Le serveur de dev peut servir des scripts périmés (erreur 504) après un `npm install` : le relancer avec `--force`, ou tester sur la version de production.
+- Performance : ne jamais animer un élément placé dans un parent qui porte un `filter` (ombre portée) ; sur téléphone, pas d'animation CSS permanente. Dernière mesure Lighthouse mobile de l'accueil : 85 en performance, 100 ailleurs.
+- En attente de décision de Nathan : le son (deux concepts proposés, rien d'implémenté), et un éventuel allègement de l'ouverture sur téléphone pour dépasser 90 en performance.
 - Le dossier `maquettes/` ne fait pas partie du site et sera supprimé à la fin.
 - Serveurs MCP ajoutés pour ce projet : `playwright` (captures) et `context7` (doc à jour). Astro est en version 7 : vérifier sa doc avant d'écrire la structure.
 
