@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import DetailBody from './DetailBody.astro';
 import DetailNav from './DetailNav.astro';
 import Frames from './Frames.astro';
-import { dicts, experiencePath, formatRange, other, root, type Lang } from '../lib/i18n';
+import { dicts, experiencePath, formatRange, ogKey, other, root, type Lang } from '../lib/i18n';
 
 type Exp = CollectionEntry<'experiences'>;
 interface Props {
@@ -21,7 +21,7 @@ const place = d.place ? `${d.org}, ${d.place}` : d.org;
 const link = (e: Exp | null) => (e ? { href: experiencePath(lang, e.id), title: e.data.org } : null);
 ---
 <Base lang={lang} title={`${d.org} | Nathan Signoud`} description={`${txt.role}. ${formatRange(lang, d.start, d.end)}.`}
-  alt={experiencePath(other(lang), exp.id)}>
+  alt={experiencePath(other(lang), exp.id)} og={ogKey(lang, 'parcours', exp.id)}>
   <main id="main" class:list={['xp', d.track]}>
     <article class="body">
       <p class="when"><span class="tag">{t.timeline.tracks[d.track]}</span>{formatRange(lang, d.start, d.end)}</p>

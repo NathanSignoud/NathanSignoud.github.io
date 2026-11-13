@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Social from './Social.astro';
 import profile from '../data/profile.json';
 import { hasCv } from '../lib/cv';
-import { dicts, formatRange, monthIndex, other, projectPath, root, shortPath, type Lang } from '../lib/i18n';
+import { dicts, formatRange, monthIndex, ogKey, other, projectPath, root, shortPath, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -22,7 +22,7 @@ const skills = [
   [t.toolbox.groups.methods, profile.skills.methods[lang]],
 ] as const;
 ---
-<Base lang={lang} title={s.title} description={s.description} alt={shortPath(other(lang))}>
+<Base lang={lang} title={s.title} description={s.description} alt={shortPath(other(lang))} og={ogKey(lang, 'courte')}>
   <main id="main" class="short">
     <header class="top">
       <p class="seq">{s.kicker}</p>

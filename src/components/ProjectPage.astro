@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Poster from './Poster.astro';
 import DetailBody from './DetailBody.astro';
 import DetailNav from './DetailNav.astro';
-import { dicts, other, projectPath, root, type Lang } from '../lib/i18n';
+import { dicts, ogKey, other, projectPath, root, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -23,7 +23,7 @@ const links = [
   ...d.links,
 ];
 ---
-<Base lang={lang} title={`${txt.title} | Nathan Signoud`} description={txt.tagline} alt={projectPath(other(lang), project.id)}>
+<Base lang={lang} title={`${txt.title} | Nathan Signoud`} description={txt.tagline} alt={projectPath(other(lang), project.id)} og={ogKey(lang, 'projet', project.id)}>
   <main id="main" class="pp">
     <div class="poster-col"><Poster project={project} lang={lang} wipLabel={t.projects.wip} /></div>
 

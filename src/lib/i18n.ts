@@ -9,7 +9,10 @@ export const other = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
 
 export const root = (lang: Lang) => (lang === 'fr' ? '/' : '/en/');
 export const shortPath = (lang: Lang) => (lang === 'fr' ? '/version-courte/' : '/en/short/');
-export const experiencePath = (lang: Lang, slug: string) =>
+/** Nom de l'image de partage d'une page, générée par src/pages/og/[key].png.ts. */
+export const ogKey = (lang: Lang, kind: 'accueil' | 'courte' | 'parcours' | 'projet', slug?: string) =>
+  [kind, slug, lang].filter(Boolean).join('-');
+export const experiencePath =(lang: Lang, slug: string) =>
   lang === 'fr' ? `/parcours/${slug}/` : `/en/experience/${slug}/`;
 export const projectPath = (lang: Lang, slug: string) =>
   lang === 'fr' ? `/projets/${slug}/` : `/en/projects/${slug}/`;

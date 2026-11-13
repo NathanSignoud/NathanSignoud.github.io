@@ -6,8 +6,9 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Social from '../components/Social.astro';
-import { dicts, root, type Lang } from '../lib/i18n';
+import { dicts, ogKey, root, type Lang } from '../lib/i18n';
 import profile from '../data/profile.json';
+import { siteConfig } from '../site.config';
 
 interface Props {
   lang: Lang;
@@ -16,8 +17,10 @@ interface Props {
   /** même page dans l'autre langue */
   alt: string;
   home?: boolean;
+  /** image de partage de la page (voir ogKey) ; par défaut, celle de l'accueil */
+  og?: string;
 }
-const { lang, title, description, alt, home = false } = Astro.props;
+const { lang, title, description, alt, home = false, og = ogKey(lang, 'accueil') } = Astro.props;
 const t = dicts[lang];
 
 const site = Astro.site!;
@@ -25,12 +28,16 @@ const here = new URL(Astro.url.pathname, site).href;
 const there = new URL(alt, site).href;
 const fr = lang === 'fr' ? here : there;
 const en = lang === 'en' ? here : there;
+const ogImage = new URL(`/og/${og}.png`, site).href;
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
   url: site.href,
   email: `mailto:${profile.email}`,
+  description: t.meta.description,
+  alumniOf: ['CY Tech', 'GEM Alpine Business School'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  knowsLanguage: ['fr', 'en', 'it'],
   sameAs: [profile.linkedin, profile.github],
 };
 ---
@@ -41,6 +48,8 @@ const ld = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {siteConfig.googleSiteVerification && <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />}
     <link rel="canonical" href={here} />
     <link rel="alternate" hreflang="fr" href={fr} />
     <link rel="alternate" hreflang="en" href={en} />
@@ -48,15 +57,37 @@ const ld = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1b3fcf" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={here} />
-    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={t.meta.locale} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {siteConfig.goatcounterCode && (
+      <>
+        <script is:inline>
+          // statistiques : une visite venue d'un lien personnalisé est comptée à part (/?pour=<clé>)
+          window.goatcounter = {
+            path: function (p) {
+              var k = new URLSearchParams(location.search).get('pour');
+              if (!k) try { k = sessionStorage.getItem('pour'); } catch (e) {}
+              k = (k || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+              return k ? p + '?pour=' + k : p;
+            },
+          };
+        </script>
+        <script is:inline async data-goatcounter={`https://${siteConfig.goatcounterCode}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+      </>
+    )}
     <!-- avant le premier rendu, pour éviter un flash du contenu animé -->
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
