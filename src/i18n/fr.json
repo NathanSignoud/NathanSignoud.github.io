@@ -55,7 +55,8 @@
         "n": "8",
         "label": "Générique de fin"
       }
-    ]
+    ],
+    "pause": "Entracte…"
   },
   "opening": {
     "kicker": "Un film de",
@@ -405,5 +406,11 @@
     "title": "Critiques presse",
     "lede": "Ce qu’en disent celles et ceux qui ont travaillé avec moi.",
     "newTab": "(s'ouvre dans un nouvel onglet)"
+  },
+  "notFound": {
+    "kicker": "Erreur 404",
+    "title": "Scène coupée au montage",
+    "text": "Cette page n'a pas survécu au montage final. Le film, lui, est toujours à l'affiche.",
+    "back": "Retour au film"
   }
 }

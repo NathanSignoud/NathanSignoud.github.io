@@ -19,8 +19,10 @@ interface Props {
   home?: boolean;
   /** image de partage de la page (voir ogKey) ; par défaut, celle de l'accueil */
   og?: string;
+  /** page à ne pas référencer (404) */
+  noindex?: boolean;
 }
-const { lang, title, description, alt, home = false, og = ogKey(lang, 'accueil') } = Astro.props;
+const { lang, title, description, alt, home = false, og = ogKey(lang, 'accueil'), noindex = false } = Astro.props;
 const t = dicts[lang];
 
 const site = Astro.site!;
@@ -42,13 +44,14 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-pause={t.nav.pause}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
+    {noindex && <meta name="robots" content="noindex" />}
     {siteConfig.googleSiteVerification && <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />}
     <link rel="canonical" href={here} />
     <link rel="alternate" hreflang="fr" href={fr} />
@@ -153,6 +156,12 @@ const ld = {
       initProgress();
       initForm();
       initPour();
+
+      // onglet en arrière-plan : le titre passe à « Entracte… », puis revient
+      const tabTitle = document.title;
+      document.addEventListener('visibilitychange', () => {
+        document.title = document.hidden ? document.documentElement.dataset.pause! : tabTitle;
+      });
       document.fonts.ready.then(() => {
         ScrollTrigger.sort(); // recalcul dans l'ordre de la page, épinglages compris
         ScrollTrigger.refresh();

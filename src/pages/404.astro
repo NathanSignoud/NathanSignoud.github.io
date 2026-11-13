@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { cutStrip } from '../lib/paper';
+import { dicts } from '../lib/i18n';
+
+// GitHub Pages sert cette page pour toute adresse inconnue, en français comme en anglais :
+// les deux textes sont dans la page, un petit script affiche celui de la bonne langue.
+const langs = (['fr', 'en'] as const).map((lang) => ({ lang, t: dicts[lang].notFound, home: lang === 'fr' ? '/' : '/en/' }));
+---
+<Base lang="fr" title={`${dicts.fr.notFound.title} | Nathan Signoud`} description={dicts.fr.notFound.text} alt="/en/" noindex>
+  <main id="main" class="nf">
+    <!-- une bande de pellicule coupée en deux -->
+    <div class="cut" aria-hidden="true">
+      <i style={`clip-path:${cutStrip(404, 30, 6)}`}></i>
+      <i style={`clip-path:${cutStrip(405, 30, 6)}`}></i>
+    </div>
+    {langs.map(({ lang, t, home }) => (
+      <div class="msg" lang={lang} data-lang={lang} hidden={lang !== 'fr'}>
+        <p class="seq">{t.kicker}</p>
+        <h1>{t.title}</h1>
+        <p class="text">{t.text}</p>
+        <a class="back" href={home} data-magnetic>{t.back}</a>
+      </div>
+    ))}
+  </main>
+</Base>
+
+<script is:inline>
+  if (location.pathname.startsWith('/en/')) {
+    document.documentElement.lang = 'en';
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== 'en'; });
+  }
+</script>
+
+<style>
+  .nf { position: relative; min-height: 100svh; display: grid; align-content: center; gap: 2rem; padding: clamp(6rem, 14vh, 8rem) var(--pad) 4rem; background: var(--noir); color: var(--blanc); overflow: hidden; }
+  .cut { display: flex; gap: clamp(1.5rem, 5vw, 4rem); margin-inline: calc(var(--pad) * -1); }
+  .cut i { flex: 1; height: clamp(3rem, 8vh, 5rem); background: var(--blanc); }
+  .cut i:first-child { rotate: -4deg; translate: 0 -0.6rem; background: var(--jaune); }
+  .cut i:last-child { rotate: 5deg; translate: 0 1.2rem; }
+  h1 { margin-top: 0.4rem; font: 800 clamp(2.6rem, 8vw, 7rem)/0.88 var(--jost); text-transform: uppercase; letter-spacing: -0.035em; text-wrap: balance; max-width: 14ch; }
+  .text { margin-top: 1.4rem; font-size: clamp(1.1rem, 1.6vw, 1.4rem); max-width: 40ch; }
+  .back { display: inline-block; margin-top: 2rem; padding: 1rem 1.6rem; background: var(--jaune); color: var(--noir); font: 800 1.05rem var(--jost); text-transform: uppercase; text-decoration: none; }
+  .back:hover { background: var(--blanc); }
+</style>

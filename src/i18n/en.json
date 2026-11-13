@@ -55,7 +55,8 @@
         "n": "8",
         "label": "End credits"
       }
-    ]
+    ],
+    "pause": "Intermission…"
   },
   "opening": {
     "kicker": "A film by",
@@ -405,5 +406,11 @@
     "title": "Press reviews",
     "lede": "What the people who worked with me say.",
     "newTab": "(opens in a new tab)"
+  },
+  "notFound": {
+    "kicker": "Error 404",
+    "title": "Scene cut in the edit",
+    "text": "This page didn't make the final cut. The film itself is still showing.",
+    "back": "Back to the film"
   }
 }
