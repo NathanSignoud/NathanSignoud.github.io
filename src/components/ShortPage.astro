@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Social from './Social.astro';
+import profile from '../data/profile.json';
+import { hasCv } from '../lib/cv';
+import { dicts, formatRange, monthIndex, other, projectPath, root, shortPath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dicts[lang];
+const s = t.short;
+// du plus récent au plus ancien ; les crochets des compteurs ne servent qu'au film
+const experiences = (await getCollection('experiences')).sort((a, b) => monthIndex(b.data.start, 'start') - monthIndex(a.data.start, 'start'));
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const plain = (text: string) => text.replace(/\[(.+?)\]/g, '$1');
+const skills = [
+  [t.skills.groups.ai, profile.skills.ai],
+  [t.skills.groups.production, profile.skills.production[lang]],
+  [t.skills.groups.business, profile.skills.business[lang]],
+] as const;
+---
+<Base lang={lang} title={s.title} description={s.description} alt={shortPath(other(lang))}>
+  <main id="main" class="short">
+    <header class="top">
+      <p class="seq">{s.kicker}</p>
+      <h1>Nathan Signoud</h1>
+      <p class="lede">{t.opening.credit}</p>
+      <p class="actions">
+        {hasCv && <a class="chip" href="/cv.pdf" download>{t.nav.cv}</a>}
+        <a class="chip" href={root(lang)}>{s.full}</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="s-profile">
+      <h2 id="s-profile">{s.profile}</h2>
+      <p class="say">{t.opening.say}</p>
+      <p>{t.opening.more}</p>
+    </section>
+
+    <section aria-labelledby="s-parcours">
+      <h2 id="s-parcours">{s.parcours}</h2>
+      <ul class="list">
+        {experiences.map((e) => (
+          <li>
+            <p class="when">{formatRange(lang, e.data.start, e.data.end)}</p>
+            <p><strong>{e.data.org}</strong>{e.data.place && `, ${e.data.place}`}. {e.data[lang].role}.</p>
+            {e.data[lang].points.length > 0 && <ul class="pts">{e.data[lang].points.map((p) => <li>{plain(p)}</li>)}</ul>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-projets">
+      <h2 id="s-projets">{s.projets}</h2>
+      <ul class="list">
+        {projects.map((p) => (
+          <li>
+            <p><a href={projectPath(lang, p.id)}><strong>{p.data[lang].title}</strong></a>{p.data.status === 'wip' && <span class="wip"> ({s.wip})</span>}</p>
+            <p>{p.data[lang].points.join(' ')}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="s-skills">
+      <h2 id="s-skills">{s.competences}</h2>
+      <dl class="skills">
+        {skills.map(([role, names]) => <div><dt>{role}</dt><dd>{names.join(', ')}</dd></div>)}
+        <div><dt>{s.langues}</dt><dd>{t.horsChamp.vo.tracks.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="s-contact" class="contact">
+      <h2 id="s-contact">{s.contact}</h2>
+      <Social t={t.contact} variant="credits" />
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* une page sobre, lisible d'un coup d'œil : aucune animation */
+  .short { max-width: 52rem; margin: 0 auto; padding: clamp(6rem, 14vh, 8rem) var(--pad) 4rem; display: grid; gap: clamp(2.5rem, 6vh, 3.5rem); }
+  h1 { margin-top: 0.4rem; font: 800 clamp(2.6rem, 7vw, 5rem)/0.9 var(--jost); text-transform: uppercase; letter-spacing: -0.03em; }
+  .lede { margin-top: 1rem; font-size: 1.2rem; }
+  .actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .actions .chip { background: var(--jaune); }
+  h2 { font: 800 1.1rem/1 var(--jost); text-transform: uppercase; padding-bottom: 0.6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--noir); }
+  .say { font: 500 1.5rem/1.2 var(--besley); margin-bottom: 0.6rem; }
+  .list { list-style: none; padding: 0; display: grid; gap: 1.1rem; }
+  .when { font: 700 0.9rem var(--jost); color: var(--rouge); }
+  .pts { margin-top: 0.3rem; padding-left: 1.1em; font-size: 1rem; }
+  .wip { font-style: italic; }
+  .skills { display: grid; gap: 0.8rem; }
+  .skills dt { font: 700 0.95rem var(--jost); }
+  .contact { background: var(--noir); color: var(--blanc); padding: 1.6rem; }
+  .contact h2 { border-color: var(--blanc); }
+  .contact :global(.credits) { justify-content: flex-start; margin-top: 0.5rem; }
+  .contact :global(.credits .soc) { font-size: 1.2rem; }
+</style>

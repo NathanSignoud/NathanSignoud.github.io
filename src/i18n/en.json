@@ -76,7 +76,8 @@
     "cam2": "Camera 2",
     "sayA": "I train models,",
     "sayB": "and I explain what they're for.",
-    "chapter": "About"
+    "chapter": "About",
+    "short": "Short version"
   },
   "horsChamp": {
     "title": "Off screen",
@@ -352,5 +353,20 @@
     ],
     "repo": "See the site's code",
     "newTab": "(opens in a new tab)"
+  },
+  "short": {
+    "title": "Nathan Signoud, the short version",
+    "description": "Nathan Signoud's profile in 30 seconds: experience, projects, skills, contact.",
+    "kicker": "Short version",
+    "lede": "The film in 30 seconds.",
+    "full": "Watch the full film",
+    "profile": "Profile",
+    "parcours": "Experience",
+    "projets": "Projects",
+    "competences": "Skills",
+    "langues": "Languages",
+    "contact": "Contact",
+    "wip": "in progress",
+    "progress": "Progress through the film"
   }
 }

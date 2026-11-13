@@ -1,5 +1,5 @@
 ---
-import { root, type Lang, type Dict } from '../lib/i18n';
+import { dicts, root, shortPath, type Lang, type Dict } from '../lib/i18n';
 import { hasCv } from '../lib/cv';
 import { cutCircle } from '../lib/paper';
 import profile from '../data/profile.json';
@@ -44,6 +44,7 @@ const base = home ? '' : root(lang);
     </nav>
     <div class="aside">
       <a href={alt} hreflang={t.switchLang} lang={t.switchLang}>{t.switch}</a>
+      <a href={shortPath(lang)}>{dicts[lang].opening.short}</a>
       {hasCv && <a href="/cv.pdf" download>{t.cv}</a>}
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
     </div>

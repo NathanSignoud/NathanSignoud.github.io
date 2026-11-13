@@ -76,7 +76,8 @@
     "cam2": "Caméra 2",
     "sayA": "J'entraîne des modèles,",
     "sayB": "et j'explique à quoi ils servent.",
-    "chapter": "À propos"
+    "chapter": "À propos",
+    "short": "Version courte"
   },
   "horsChamp": {
     "title": "Hors champ",
@@ -352,5 +353,20 @@
     ],
     "repo": "Voir le code du site",
     "newTab": "(s'ouvre dans un nouvel onglet)"
+  },
+  "short": {
+    "title": "Nathan Signoud, la version courte",
+    "description": "Le profil de Nathan Signoud en 30 secondes : parcours, projets, compétences, contact.",
+    "kicker": "Version courte",
+    "lede": "Le film en 30 secondes.",
+    "full": "Voir le film complet",
+    "profile": "Profil",
+    "parcours": "Parcours",
+    "projets": "Projets",
+    "competences": "Compétences",
+    "langues": "Langues",
+    "contact": "Contact",
+    "wip": "en cours",
+    "progress": "Progression dans le film"
   }
 }

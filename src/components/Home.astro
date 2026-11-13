@@ -10,7 +10,8 @@ import Skills from './Skills.astro';
 import HorsChamp from './HorsChamp.astro';
 import MakingOf from './MakingOf.astro';
 import Credits from './Credits.astro';
-import { dicts, other, root, type Lang } from '../lib/i18n';
+import { dicts, other, root, shortPath, type Lang } from '../lib/i18n';
+import Progress from './Progress.astro';
 
 interface Props {
   lang: Lang;
@@ -21,7 +22,7 @@ const t = dicts[lang];
 <Base lang={lang} title={t.meta.title} description={t.meta.description} alt={root(other(lang))} home>
   <main id="main">
     <!-- spectaculaire et calme en alternance -->
-    <Opening t={t.opening} />
+    <Opening t={t.opening} shortHref={shortPath(lang)} />
     <Reperages t={t.reperages} />
     <Trailers lang={lang} t={t.trailers} wip={t.projects.wip} />
     <Projects lang={lang} t={t.projects} />
@@ -31,5 +32,6 @@ const t = dicts[lang];
     <HorsChamp t={t.horsChamp} />
     <MakingOf t={t.makingof} />
     <Credits t={t.credits} contact={t.contact} cv={t.nav.cv} />
+    <Progress label={t.short.progress} />
   </main>
 </Base>

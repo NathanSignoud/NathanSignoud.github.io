@@ -5,8 +5,10 @@ import type fr from '../i18n/fr.json';
 
 interface Props {
   t: typeof fr.opening;
+  /** lien vers la version courte */
+  shortHref: string;
 }
-const { t } = Astro.props;
+const { t, shortHref } = Astro.props;
 
 const words = ['Nathan', 'Signoud'];
 // rang de chaque lettre dans l'ordre alphabétique : c'est son ordre d'apparition
@@ -65,7 +67,7 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     </div>
 
     <p class="credit" data-fade>{t.credit}</p>
-    <p class="cue" data-fade aria-hidden="true">{t.cue}</p>
+    <div class="cue" data-fade><span aria-hidden="true">{t.cue}</span><a class="chip" href={shortHref}>{t.short}</a></div>
   </div>
 
   <div class="intro" id="a-propos" data-intro>
@@ -112,7 +114,7 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     position: absolute; z-index: 5; left: var(--pad); bottom: var(--pad); max-width: 34ch;
     font: 500 clamp(1rem, 1.4vw, 1.2rem)/1.4 var(--jost);
   }
-  .cue { position: absolute; z-index: 5; right: var(--pad); bottom: var(--pad); font: 500 0.95rem/1.4 var(--jost); }
+  .cue { position: absolute; z-index: 5; right: var(--pad); bottom: var(--pad); display: flex; align-items: center; gap: 1rem; font: 500 0.95rem/1.4 var(--jost); }
 
   .intro { display: grid; gap: 1.4rem; max-width: 46rem; padding: clamp(3rem, 8vh, 6rem) var(--pad); }
   .seq { font: 700 1rem/1.2 var(--jost); }
@@ -152,8 +154,10 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
     .stage { --sh: 2.8rem; --a-y: 76%; --a-r: -18deg; --b-y: 70%; --b-r: 6deg; }
     .name { top: 40%; transform: none; font-size: 19.5vw; }
     .lens { width: 64vw; right: -10vw; top: 13vh; }
-    .credit { max-width: 26ch; font-size: 0.95rem; }
-    .cue { display: none; }
+    .credit { max-width: 26ch; font-size: 0.95rem; bottom: calc(var(--pad) + 1.8rem); }
+    /* téléphone : la version courte reste visible, sous « Un film de » */
+    .cue { right: auto; bottom: auto; left: var(--pad); top: calc(var(--pad) + 2.4rem); }
+    .cue span { display: none; }
     .more { font-size: 0.95rem; line-height: 1.55; }
     :global(html.motion) .intro { width: 100%; height: auto; top: auto; bottom: 0; padding-bottom: 12vh; gap: 1rem; }
     .cam { width: 100%; height: 50%; top: auto; bottom: auto; gap: 0.6rem; }

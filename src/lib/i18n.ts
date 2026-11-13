@@ -8,7 +8,8 @@ export const dicts: Record<Lang, Dict> = { fr, en };
 export const other = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
 
 export const root = (lang: Lang) => (lang === 'fr' ? '/' : '/en/');
-export const projectPath = (lang: Lang, slug: string) =>
+export const shortPath = (lang: Lang) => (lang === 'fr' ? '/version-courte/' : '/en/short/');
+export const projectPath =(lang: Lang, slug: string) =>
   lang === 'fr' ? `/projets/${slug}/` : `/en/projects/${slug}/`;
 
 const parse = (d: string) => {
