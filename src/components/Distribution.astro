@@ -1,0 +1,48 @@
+---
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['distribution'];
+  /** lien vers la page détaillée d'une expérience (null tant qu'elle n'existe pas) */
+  href?: (slug: string) => string | null;
+}
+const { t, href = () => null } = Astro.props;
+---
+<section class="ds" id="distribution" aria-labelledby="ds-title" data-chapter={t.chapter}>
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="ds-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+  <!-- un bloc de crédits d'affiche : le rôle en grand, la preuve dessous -->
+  <ol class="roles" role="list">
+    {t.roles.map((r) => {
+      const link = href(r.slug);
+      const Tag = link ? 'a' : 'div';
+      return (
+        <li>
+          <Tag class="role" href={link ?? undefined} data-magnetic={link ? '' : undefined}>
+            <span class="as">{t.as}</span>
+            <span class="name">{r.role}</span>
+            <span class="fact">{r.fact}</span>
+            <span class="org">{r.org}</span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+
+<style>
+  .ds { background: var(--rouge); color: var(--blanc); padding: clamp(5rem, 12vh, 8rem) var(--pad); }
+  .lede { margin-top: 1.2rem; max-width: 44ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+  .roles { list-style: none; padding: 0; margin-top: clamp(2.5rem, 6vh, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .role { display: grid; gap: 0.35rem; padding-top: 1rem; border-top: 3px solid var(--blanc); color: inherit; text-decoration: none; }
+  .as { font: italic 400 1rem var(--besley); opacity: 0.85; }
+  .name { font: 800 clamp(1.6rem, 2.6vw, 2.3rem)/0.95 var(--jost); text-transform: uppercase; letter-spacing: -0.02em; }
+  .fact { margin-top: 0.4rem; font-size: 1.05rem; line-height: 1.45; }
+  .org { font: 700 0.9rem var(--jost); color: var(--jaune); }
+  a.role .name { background: linear-gradient(var(--jaune), var(--jaune)) 0 100% / 0 0.12em no-repeat; transition: background-size 0.35s; }
+  a.role:hover .name, a.role:focus-visible .name { background-size: 100% 0.12em; }
+  a.role:focus-visible { outline: 3px solid var(--jaune); outline-offset: 6px; box-shadow: none; }
+</style>

@@ -1,0 +1,73 @@
+---
+import profile from '../data/profile.json';
+import { cutCircle } from '../lib/paper';
+import type { Lang, Dict } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  t: Dict['toolbox'];
+}
+const { lang, t } = Astro.props;
+const groups = [
+  { role: t.groups.ai, names: profile.skills.ai },
+  { role: t.groups.business, names: profile.skills.business[lang] },
+  { role: t.groups.methods, names: profile.skills.methods[lang] },
+];
+---
+<section class="tb" id="boite-a-outils" aria-labelledby="tb-title" data-chapter={t.chapter}>
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="tb-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+  <div class="cases">
+    {groups.map((g) => (
+      <div class="case">
+        <h3 class="label">{g.role}</h3>
+        <ul class="names" role="list">{g.names.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    ))}
+    <!-- les langues, en pistes audio de DVD -->
+    <div class="case vo">
+      <h3 class="label">{t.vo.title}</h3>
+      <p class="vo-lede">{t.vo.lede}</p>
+      <ul class="tracks" role="list">
+        {t.vo.tracks.map((l, i) => (
+          <li>
+            <i class:list={['dot', { on: i === 0 }]} style={`clip-path:${cutCircle(70 + i)}`} aria-hidden="true"></i>
+            <span class="code" aria-hidden="true">{l.code}</span>
+            <span class="name">{l.name}</span>
+            <span class="lvl">{l.level}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tb { background: var(--blanc); color: var(--noir); padding: clamp(5rem, 12vh, 8rem) var(--pad); }
+  .lede { margin-top: 1.2rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+  .tb .h-sec { font-size: clamp(2.6rem, 6.5vw, 6.5rem); }
+  /* des caisses de matériel : chaque groupe dans sa boîte */
+  .cases { margin-top: clamp(2.5rem, 6vh, 4rem); display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.25rem, 2.5vw, 2rem); }
+  .case { padding: clamp(1.2rem, 2.5vw, 2rem); background: var(--noir); color: var(--blanc); box-shadow: 0 22px 34px -22px rgb(0 0 0 / 0.6); }
+  .case:first-child { grid-row: span 2; }
+  .label { font: 700 1rem/1.2 var(--jost); color: var(--jaune); padding-bottom: 0.7rem; border-bottom: 2px solid rgb(250 250 245 / 0.3); }
+  .names { list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .names li { padding: 0.35em 0.7em; background: var(--blanc); color: var(--noir); font: 600 clamp(0.95rem, 1.3vw, 1.1rem)/1.2 var(--jost); }
+  .vo { background: var(--jaune); color: var(--noir); }
+  .vo .label { color: var(--noir); border-color: rgb(13 13 13 / 0.3); }
+  .vo-lede { font: italic 500 1.05rem var(--besley); margin-top: 0.8rem; }
+  .tracks { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 0.8rem; }
+  .tracks li { display: grid; grid-template-columns: 1.2rem 2.8rem 1fr; align-items: baseline; column-gap: 0.8rem; }
+  .dot { width: 0.95rem; aspect-ratio: 1; align-self: center; box-shadow: inset 0 0 0 2px var(--noir); }
+  .dot.on { background: var(--noir); }
+  .code { font: 800 1.35rem/1 var(--jost); }
+  .name { font: 700 1.15rem var(--jost); }
+  .lvl { grid-column: 3; font-style: italic; }
+  @media (max-width: 860px) {
+    .cases { grid-template-columns: 1fr; }
+    .case:first-child { grid-row: auto; }
+  }
+</style>

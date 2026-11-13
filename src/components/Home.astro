@@ -2,16 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Opening from './Opening.astro';
 import Reperages from './Reperages.astro';
+import HorsChamp from './HorsChamp.astro';
 import Trailers from './Trailers.astro';
 import Projects from './Projects.astro';
 import Timeline from './Timeline.astro';
-import Betisier from './Betisier.astro';
-import Skills from './Skills.astro';
-import HorsChamp from './HorsChamp.astro';
-import MakingOf from './MakingOf.astro';
+import Toolbox from './Toolbox.astro';
+import Distribution from './Distribution.astro';
 import Credits from './Credits.astro';
-import { dicts, other, root, shortPath, type Lang } from '../lib/i18n';
 import Progress from './Progress.astro';
+import { dicts, other, root, shortPath, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -21,16 +20,14 @@ const t = dicts[lang];
 ---
 <Base lang={lang} title={t.meta.title} description={t.meta.description} alt={root(other(lang))} home>
   <main id="main">
-    <!-- spectaculaire et calme en alternance -->
     <Opening t={t.opening} shortHref={shortPath(lang)} />
     <Reperages t={t.reperages} />
+    <HorsChamp t={t.horsChamp} />
     <Trailers lang={lang} t={t.trailers} wip={t.projects.wip} />
     <Projects lang={lang} t={t.projects} />
     <Timeline lang={lang} t={t.timeline} />
-    <Betisier t={t.betisier} />
-    <Skills lang={lang} t={t.skills} />
-    <HorsChamp t={t.horsChamp} />
-    <MakingOf t={t.makingof} />
+    <Toolbox lang={lang} t={t.toolbox} />
+    <Distribution t={t.distribution} />
     <Credits t={t.credits} contact={t.contact} cv={t.nav.cv} />
     <Progress label={t.short.progress} />
   </main>

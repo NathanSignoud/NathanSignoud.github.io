@@ -19,6 +19,8 @@ for (const [label, viewport] of Object.entries(viewports)) {
   const page = await browser.newPage({ viewport, hasTouch: label === 'mobile', reducedMotion: reduce ? 'reduce' : 'no-preference' });
   page.on('pageerror', (e) => console.log(`[${label}] erreur JS : ${e.message}`));
   await page.goto(url, { waitUntil: 'networkidle' });
+  // le serveur de dev peut ré-optimiser ses dépendances au premier chargement : on recharge une fois
+  await page.reload({ waitUntil: 'networkidle' });
   if (reduce) {
     await page.screenshot({ path: `${prefix}-${label}-reduce.png`, fullPage: true });
     await page.close();

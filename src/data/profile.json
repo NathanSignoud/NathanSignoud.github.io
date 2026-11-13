@@ -4,14 +4,49 @@
   "linkedin": "https://www.linkedin.com/in/nathan-signoud-a114b2251/",
   "github": "https://github.com/NathanSignoud",
   "skills": {
-    "ai": ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "YOLOv8", "Roboflow", "LLaMA 3", "Fine-tuning QLoRA", "Whisper", "Sentence-BERT", "FAISS", "Gradio", "Spark", "Scala", "Java"],
-    "production": {
-      "fr": ["Voyage d'intégration de 450 personnes sur 5 jours", "43 000 € d'événements autofinancés", "Pilotage de l'annotation par des freelances", "Rédaction d'un cahier des charges", "Recrutement d'un freelance", "Gestion de projet", "Méthodes Agile"],
-      "en": ["A 450-person induction trip over 5 days", "€43,000 of self-funded events", "Running annotation work with freelancers", "Writing specifications", "Recruiting a freelancer", "Project management", "Agile methods"]
-    },
+    "ai": [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "Pandas",
+      "YOLOv8",
+      "Roboflow",
+      "LLaMA 3",
+      "Fine-tuning QLoRA",
+      "Whisper",
+      "Sentence-BERT",
+      "FAISS",
+      "Gradio",
+      "Spark",
+      "Scala",
+      "Java"
+    ],
     "business": {
-      "fr": ["Transformation digitale", "Modélisation Excel", "HubSpot", "Prospection B2B"],
-      "en": ["Digital transformation", "Excel modelling", "HubSpot", "B2B prospecting"]
+      "fr": [
+        "HubSpot",
+        "Emelia",
+        "Modélisation Excel",
+        "Prospection B2B"
+      ],
+      "en": [
+        "HubSpot",
+        "Emelia",
+        "Excel modelling",
+        "B2B prospecting"
+      ]
+    },
+    "methods": {
+      "fr": [
+        "Gestion de projet",
+        "Méthodes Agile",
+        "Transformation digitale"
+      ],
+      "en": [
+        "Project management",
+        "Agile methods",
+        "Digital transformation"
+      ]
     }
   }
 }

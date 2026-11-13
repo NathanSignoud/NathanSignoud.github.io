@@ -17,9 +17,9 @@ const experiences = (await getCollection('experiences')).sort((a, b) => monthInd
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const plain = (text: string) => text.replace(/\[(.+?)\]/g, '$1');
 const skills = [
-  [t.skills.groups.ai, profile.skills.ai],
-  [t.skills.groups.production, profile.skills.production[lang]],
-  [t.skills.groups.business, profile.skills.business[lang]],
+  [t.toolbox.groups.ai, profile.skills.ai],
+  [t.toolbox.groups.business, profile.skills.business[lang]],
+  [t.toolbox.groups.methods, profile.skills.methods[lang]],
 ] as const;
 ---
 <Base lang={lang} title={s.title} description={s.description} alt={shortPath(other(lang))}>
@@ -69,7 +69,7 @@ const skills = [
       <h2 id="s-skills">{s.competences}</h2>
       <dl class="skills">
         {skills.map(([role, names]) => <div><dt>{role}</dt><dd>{names.join(', ')}</dd></div>)}
-        <div><dt>{s.langues}</dt><dd>{t.horsChamp.vo.tracks.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
+        <div><dt>{s.langues}</dt><dd>{t.toolbox.vo.tracks.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
       </dl>
     </section>
 

@@ -26,39 +26,34 @@
         "label": "Locations"
       },
       {
-        "id": "bandes-annonces",
+        "id": "hors-champ",
         "n": "3",
+        "label": "Off screen"
+      },
+      {
+        "id": "bandes-annonces",
+        "n": "4",
         "label": "Projects"
       },
       {
         "id": "parcours",
-        "n": "4",
+        "n": "5",
         "label": "Experience"
       },
       {
-        "id": "betisier",
-        "n": "5",
-        "label": "Bloopers"
-      },
-      {
-        "id": "competences",
+        "id": "boite-a-outils",
         "n": "6",
-        "label": "Skills"
+        "label": "Toolbox"
       },
       {
-        "id": "hors-champ",
+        "id": "distribution",
         "n": "7",
-        "label": "Off screen"
-      },
-      {
-        "id": "making-of",
-        "n": "8",
-        "label": "Making-of"
+        "label": "Cast"
       },
       {
         "id": "contact",
-        "n": "End",
-        "label": "Contact"
+        "n": "8",
+        "label": "End credits"
       }
     ]
   },
@@ -100,34 +95,13 @@
       "photo": "Photo to come: hiking",
       "alt": "Nathan hiking"
     },
-    "vo": {
-      "title": "Original version",
-      "lede": "Available audio tracks",
-      "tracks": [
-        {
-          "code": "FR",
-          "name": "French",
-          "level": "Native"
-        },
-        {
-          "code": "EN",
-          "name": "English",
-          "level": "Fluent, TOEFL iBT 90"
-        },
-        {
-          "code": "IT",
-          "name": "Italian",
-          "level": "B1 level"
-        }
-      ]
-    },
     "chapter": "Off screen",
-    "seq": "Sequence 7. Off screen"
+    "seq": "Sequence 3. Off screen"
   },
   "projects": {
-    "seq": "Sequence 3. The posters",
+    "seq": "Sequence 4b. Now showing",
     "title": "Now showing",
-    "lede": "Three projects, three posters. Each one opens its trailer.",
+    "lede": "Each poster opens the project's detailed page.",
     "wip": "Now filming",
     "open": "Trailer",
     "chapter": "Projects"
@@ -144,7 +118,7 @@
     "next": "Next project"
   },
   "timeline": {
-    "seq": "Sequence 4. Experience",
+    "seq": "Sequence 5. Experience",
     "title": "The edit",
     "lede": "Three parallel tracks: school, tech and business. And one last shot, still empty.",
     "tracks": {
@@ -176,17 +150,6 @@
     "now": "now",
     "photoSoon": "Photo to come",
     "chapter": "Experience"
-  },
-  "skills": {
-    "seq": "Sequence 6. Skills",
-    "title": "Cast",
-    "lede": "The full cast, role by role.",
-    "groups": {
-      "ai": "Starring as AI and data",
-      "production": "Starring as production",
-      "business": "Starring as business"
-    },
-    "chapter": "Skills"
   },
   "credits": {
     "title": "End credits",
@@ -265,7 +228,7 @@
   },
   "trailers": {
     "chapter": "Trailers",
-    "seq": "Sequence 3. Trailers",
+    "seq": "Sequence 4a. Trailers",
     "title": "Trailers",
     "lede": "Three projects, three clips. The full film is on each one's poster.",
     "full": "See the full trailer",
@@ -302,58 +265,6 @@
       "note": "Work in progress: a two-stage pipeline with YOLOv8, detect then classify."
     }
   },
-  "betisier": {
-    "chapter": "Bloopers",
-    "seq": "Sequence 5. Bloopers",
-    "title": "Bloopers",
-    "lede": "Velotech.AI, Amsterdam, summer 2024. Not everything works on the first take.",
-    "prod": "Velotech.AI",
-    "scene": "Scene",
-    "takes": [
-      {
-        "clap": "Take 1",
-        "text": "First YOLOv8 results on street lamps: disappointing."
-      },
-      {
-        "clap": "Diagnosis",
-        "text": "Not enough data to learn from."
-      },
-      {
-        "clap": "Take 2",
-        "text": "An annotation guide, freelancers to annotate, quality control on their work."
-      }
-    ]
-  },
-  "makingof": {
-    "chapter": "Making-of",
-    "seq": "Sequence 8. Making-of",
-    "title": "Making-of",
-    "lede": "This site is a project too. Here's its call sheet.",
-    "rows": [
-      [
-        "Astro",
-        "The set: a fast static site, in French and English."
-      ],
-      [
-        "GSAP and ScrollTrigger",
-        "The staging: every sequence is timed to the scroll."
-      ],
-      [
-        "Lenis",
-        "The tracking shot: smooth scrolling with the mouse."
-      ],
-      [
-        "Cut paper",
-        "The sets: irregular shapes generated when the site is built."
-      ],
-      [
-        "GitHub Pages",
-        "The release: every change is published automatically."
-      ]
-    ],
-    "repo": "See the site's code",
-    "newTab": "(opens in a new tab)"
-  },
   "short": {
     "title": "Nathan Signoud, the short version",
     "description": "Nathan Signoud's profile in 30 seconds: experience, projects, skills, contact.",
@@ -368,5 +279,76 @@
     "contact": "Contact",
     "wip": "in progress",
     "progress": "Progress through the film"
+  },
+  "toolbox": {
+    "chapter": "Toolbox",
+    "seq": "Sequence 6. The toolbox",
+    "title": "The filmmaker's toolbox",
+    "lede": "What I know how to use.",
+    "groups": {
+      "ai": "AI and data",
+      "business": "Business",
+      "methods": "Methods"
+    },
+    "vo": {
+      "title": "Original version",
+      "lede": "Available audio tracks",
+      "tracks": [
+        {
+          "code": "FR",
+          "name": "French",
+          "level": "Native"
+        },
+        {
+          "code": "EN",
+          "name": "English",
+          "level": "Fluent, TOEFL iBT 90"
+        },
+        {
+          "code": "IT",
+          "name": "Italian",
+          "level": "B1 level"
+        }
+      ]
+    }
+  },
+  "distribution": {
+    "chapter": "Cast",
+    "seq": "Sequence 7. Cast",
+    "title": "Cast",
+    "lede": "The roles I've already played. Each one with its proof.",
+    "as": "Starring as",
+    "roles": [
+      {
+        "role": "Project lead",
+        "fact": "An induction trip for 450 people over 5 days.",
+        "org": "BDE CY Tech",
+        "slug": "bde"
+      },
+      {
+        "role": "Producer",
+        "fact": "€43,000 of self-funded events.",
+        "org": "BDE CY Tech",
+        "slug": "bde"
+      },
+      {
+        "role": "Head of annotation",
+        "fact": "Running freelancers, with an annotation guide and quality control.",
+        "org": "Velotech.AI",
+        "slug": "velotech"
+      },
+      {
+        "role": "Recruiter",
+        "fact": "Specifications, then recruiting a freelancer.",
+        "org": "Velotech.AI",
+        "slug": "velotech"
+      },
+      {
+        "role": "Sales",
+        "fact": "B2B prospecting and direct conversations with prospects.",
+        "org": "PitStop Event",
+        "slug": "pitstop"
+      }
+    ]
   }
 }

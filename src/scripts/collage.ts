@@ -42,10 +42,6 @@ export function initCollage() {
           scrollTrigger: { trigger: '[data-hike]', start: 'top 75%', end: 'bottom 40%', scrub: 0.6 },
         });
       }
-      // bêtisier : chaque clap claque quand sa prise arrive
-      document.querySelectorAll<HTMLElement>('[data-take]').forEach((take) => {
-        ScrollTrigger.create({ trigger: take, start: 'top 72%', onEnter: () => take.classList.add('shut') });
-      });
 
       if (wide) {
         document.querySelectorAll<HTMLElement>('[data-wall] > li').forEach((li, i) => {
