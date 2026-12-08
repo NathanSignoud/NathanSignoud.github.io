@@ -1,5 +1,5 @@
-order: 3
-status: wip
+order: 4
+status: done
 motif: panneaux
 color: noir
 stack: [YOLOv8]
@@ -13,15 +13,13 @@ video:
 fr:
   title: Détection et classification de panneaux de signalisation
   tagline: Repérer le panneau, puis dire lequel c'est.
-  context: Projet en cours.
+  context:
   points:
     - "Un pipeline en deux étapes avec YOLOv8 : détecter, puis classer."
-    - La suite au prochain épisode.
 
 en:
   title: Traffic sign detection and classification
   tagline: Spot the sign, then say which one it is.
-  context: Work in progress.
+  context:
   points:
     - "A two-stage pipeline with YOLOv8: detect, then classify."
-    - To be continued in the next episode.

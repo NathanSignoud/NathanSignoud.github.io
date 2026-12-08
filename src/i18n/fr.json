@@ -67,7 +67,7 @@
     "cue": "Faites défiler pour lancer le film",
     "seq": "Séquence 1. À propos",
     "say": "J'entraîne des modèles, et j'explique à quoi ils servent.",
-    "more": "Double diplôme : ingénieur en intelligence artificielle à CY Tech, Programme Grande École à GEM. En 2026, échange à la Telfer School of Management, à Ottawa. Je cherche un stage de fin d'études de six mois en IA, en conseil tech ou en transformation digitale, à partir de mai 2027.",
+    "more": "Double diplôme : ingénieur en intelligence artificielle à CY Tech, Programme Grande École à GEM. De janvier à mai 2026, échange à la Telfer School of Management, à Ottawa. Je cherche un stage de fin d'études de six mois en IA, en conseil tech ou en transformation digitale, à partir de mai 2027.",
     "portraitAlt": "Portrait de Nathan Signoud",
     "cam1": "Caméra 1",
     "cam2": "Caméra 2",
@@ -259,7 +259,7 @@
       },
       "ottawa": {
         "name": "Ottawa",
-        "what": "Telfer School of Management, 2026"
+        "what": "Telfer School of Management, de janvier à mai 2026"
       },
       "paris": {
         "name": "Paris",
@@ -303,7 +303,7 @@
     "signs": {
       "title": "Panneaux de signalisation",
       "box": "panneau ?",
-      "note": "Projet en cours : un pipeline en deux étapes avec YOLOv8, détecter puis classer."
+      "note": "Un pipeline en deux étapes avec YOLOv8, détecter puis classer."
     }
   },
   "short": {

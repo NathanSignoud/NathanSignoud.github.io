@@ -40,6 +40,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   .wall li:nth-child(3n + 1) { rotate: -2deg; }
   .wall li:nth-child(3n + 2) { rotate: 1.5deg; margin-top: 5rem; }
   .wall li:nth-child(3n + 3) { rotate: -1deg; margin-top: 2rem; }
+  .wall li:nth-child(3n + 1)::before { left: 72%; }
   .wall li:nth-child(3n + 3)::before { left: 66%; rotate: 5deg; }
 
   /* lien personnalisé (?pour=) : les affiches choisies passent devant, avec une étiquette */

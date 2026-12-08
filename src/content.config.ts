@@ -30,7 +30,7 @@ const projects = defineCollection({
     z.object({
       order: z.number(),
       status: z.enum(['done', 'wip']),
-      motif: z.enum(['suspects', 'voix', 'panneaux']).nullish(),
+      motif: z.enum(['suspects', 'voix', 'panneaux', 'village', 'terrain', 'kanban']).nullish(),
       color: z.enum(['bleu', 'rouge', 'jaune', 'noir', 'blanc']).default('rouge'),
       stack: z.array(z.string()),
       // champs optionnels : vides, l'affiche reste composée en papier découpé

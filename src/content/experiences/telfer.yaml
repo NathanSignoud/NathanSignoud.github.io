@@ -1,6 +1,6 @@
 track: school
-start: 2026
-end: 2026
+start: 2026-01
+end: 2026-05
 org: Telfer School of Management
 place: Ottawa
 # Photos (2 ou 3) : dépose les fichiers dans src/assets/experiences/telfer/

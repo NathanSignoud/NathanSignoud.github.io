@@ -1,27 +1,33 @@
 order: 1
 status: done          # done = terminé, wip = en cours (badge « En tournage »)
-motif: suspects       # dessin de l'affiche : suspects, voix, panneaux, ou vide pour une composition automatique
+motif: suspects       # dessin de l'affiche : suspects, voix, panneaux, village, terrain, kanban, ou vide pour une composition automatique
 color: rouge          # bleu, rouge, jaune, noir ou blanc
-stack: [LLM, QLoRA, Gradio]
+stack: [LLM, Qwen3-4B, QLoRA, Gradio]
 
 # Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
 github:               # ex. https://github.com/NathanSignoud/mon-projet
-demo:                 # ex. https://mon-projet.vercel.app
+demo: https://colab.research.google.com/github/Neptuniste/agent-enqueteur/blob/main/jouer.ipynb
 image:                # ex. ./jeu-enquete.jpg (image posée dans ce dossier)
 video:                # ex. /videos/jeu-enquete.mp4 (vidéo posée dans public/videos/)
 
 fr:
   title: Jeu d'enquête à personnages IA
   tagline: Des suspects qui ne se contredisent pas. Enfin, pas par erreur.
-  context:
+  context: Projet d'équipe de trois, pour le cours de NLP.
   points:
     - Fine-tuning QLoRA d'un LLM pour qu'il incarne des suspects cohérents.
     - Une interface Gradio pour mener l'enquête.
+  results:
+    - "Réponses trop longues : 21 % avant l'entraînement, 1 % après."
+    - "Secrets lâchés trop tôt : 1 % avant, 0 % après."
 
 en:
   title: AI-character detective game
   tagline: Suspects who don't contradict themselves. Not by accident, anyway.
-  context:
+  context: Team project of three, for the NLP course.
   points:
     - QLoRA fine-tuning of an LLM so it plays consistent suspects.
     - A Gradio interface to run the investigation.
+  results:
+    - "Overlong answers: 21% before training, 1% after."
+    - "Secrets given away too early: 1% before, 0% after."

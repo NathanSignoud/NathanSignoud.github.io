@@ -5,7 +5,7 @@ color: jaune
 stack: [Whisper, Vosk, Wav2Vec2, Sentence-BERT, FAISS]
 
 # Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
-github:
+github: https://github.com/NathanSignoud/Audio-retranscition-AI-Benchmark
 demo:
 image:
 video:

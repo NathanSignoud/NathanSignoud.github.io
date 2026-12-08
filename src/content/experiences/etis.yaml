@@ -10,6 +10,7 @@ place: Cergy
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
 stack: [React, Node.js, Express, MongoDB, JWT, LLaMA 3, Flask]
+links: [{ label: GitHub, url: https://github.com/NathanSignoud/consent-portal }]
 
 photos:
   - src: 1.jpg

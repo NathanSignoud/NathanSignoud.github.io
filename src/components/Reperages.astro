@@ -70,13 +70,13 @@ const legs = order.slice(1).map((k, i) => {
   .ottawa .label { top: 10px; }
 
   @media (max-width: 860px) {
-    .stage { grid-template-columns: 1fr; }
+    .stage { grid-template-columns: minmax(0, 1fr); }
     .map { rotate: none; }
     /* téléphone : la carte seule, puis les lieux en liste dessous */
     .places { position: static; display: grid; gap: 0.6rem; margin-top: 1.4rem; counter-reset: p; }
     .place { position: static; display: flex; gap: 0.7rem; align-items: baseline; }
     .pin { position: static; flex: none; width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--noir); }
-    .label, .cergy .label, .paris .label, .ottawa .label { position: static; max-width: none; background: none; color: var(--noir); box-shadow: none; padding: 0; }
+    .label, .cergy .label, .paris .label, .ottawa .label { position: static; width: auto; max-width: none; background: none; color: var(--noir); box-shadow: none; padding: 0; }
     .label strong { display: inline; color: var(--rouge); margin-right: 0.4em; }
   }
 </style>

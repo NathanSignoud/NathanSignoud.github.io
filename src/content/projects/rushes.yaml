@@ -1,0 +1,33 @@
+order: 3
+status: wip
+motif: village
+color: bleu
+stack: [Python, Agents LLM, Gemini, Qwen3-TTS, Godot]
+
+# Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
+github:
+demo:
+image:
+video:
+
+fr:
+  title: Rushes
+  tagline: Un village d'IA vit sa vie. D'autres IA en font une série.
+  context: Projet personnel, inspiré des « Generative Agents » de Stanford (2023).
+  points:
+    - "Cinq habitants joués par un LLM, avec chacun son caractère, ses souvenirs et ses secrets. Personne n'écrit l'histoire à l'avance."
+    - "Une salle d'écriture d'agents en tire des épisodes : scénariste, public test, vérificateur, monteur, metteur en scène."
+    - Aucun framework d'agents. Les voix sont synthétisées et les images tournées en 3D, avec une seule commande.
+  results:
+    - Deux épisodes écrits, doublés et filmés.
+
+en:
+  title: Rushes
+  tagline: A village of AIs goes about its life. Other AIs turn it into a series.
+  context: Personal project, inspired by Stanford's “Generative Agents” (2023).
+  points:
+    - "Five villagers played by an LLM, each with a temper, memories and secrets. Nobody writes the story in advance."
+    - "A writers' room of agents turns it into episodes: screenwriter, test audience, fact-checker, editor, director."
+    - No agent framework. Voices are synthesised and scenes are shot in 3D, with a single command.
+  results:
+    - Two episodes written, voiced and filmed.

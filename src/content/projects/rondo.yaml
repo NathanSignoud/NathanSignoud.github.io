@@ -1,0 +1,35 @@
+order: 5
+status: wip
+motif: terrain
+color: blanc
+stack: [Python, NumPy, PPO, PettingZoo, Pygame]
+
+# Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
+github:
+demo:
+image:
+video:
+
+fr:
+  title: Rondo RL
+  tagline: Des IA apprennent à faire tourner le ballon. Sans entraîneur.
+  context: Projet personnel d'apprentissage par renforcement, sur le jeu du taureau.
+  points:
+    - "Un simulateur de football en 2D, écrit en NumPy : quatre attaquants gardent le ballon, deux défenseurs le chassent."
+    - Les attaquants apprennent seuls, par essais et erreurs, avec l'algorithme PPO.
+    - "En cours : attaquants et défenseurs progressent l'un contre l'autre, avec un classement Elo."
+  results:
+    - "À quatre contre deux : 20 secondes de possession, contre 3,8 pour une attaque programmée à la main."
+    - "Leur astuce : camper dans les coins. Efficace, mais pas très beau à voir. C'est le prochain chantier."
+
+en:
+  title: Rondo RL
+  tagline: AIs learn to keep the ball moving. No coach involved.
+  context: Personal reinforcement learning project, based on the rondo drill.
+  points:
+    - "A 2D football simulator written in NumPy: four attackers keep the ball, two defenders hunt it down."
+    - The attackers learn on their own, by trial and error, with the PPO algorithm.
+    - "In progress: attackers and defenders improve against each other, with an Elo ranking."
+  results:
+    - "Four against two: 20 seconds of possession, versus 3.8 for a hand-coded attack."
+    - "Their trick: camping in the corners. Effective, but not pretty. That's the next thing to fix."

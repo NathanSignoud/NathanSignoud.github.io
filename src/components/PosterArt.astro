@@ -2,7 +2,7 @@
 import { cutCircleAt, cutPath } from '../lib/paper';
 
 interface Props {
-  motif?: 'suspects' | 'voix' | 'panneaux' | null;
+  motif?: 'suspects' | 'voix' | 'panneaux' | 'village' | 'terrain' | 'kanban' | null;
   color: string;
   /** graine de la composition automatique (projets sans motif) */
   seed: number;
@@ -16,6 +16,21 @@ const r = (n: number) => ((Math.sin(seed * 97 + n * 13) + 1) / 2);
 
 // une silhouette de suspect : tête + épaules
 const body = (cx: number) => `M${cx - 32} 180L${cx - 29} 126Q${cx} 102 ${cx + 29} 126L${cx + 32} 180Z`;
+// une maison du village : façade, toit, fenêtre éclairée (ou non)
+const houses = [
+  { x: 8, w: 46, h: 44, wall: '#fafaf5', roof: '#dc2227', lit: true },
+  { x: 60, w: 36, h: 64, wall: '#ffd21f', roof: '#0d0d0d', lit: false },
+  { x: 102, w: 44, h: 38, wall: '#fafaf5', roof: '#0d0d0d', lit: true },
+  { x: 152, w: 40, h: 52, wall: '#dc2227', roof: '#ffd21f', lit: true },
+];
+// le taureau : quatre attaquants en carré, deux défenseurs au milieu
+const passers: [number, number][] = [[46, 44], [156, 50], [150, 142], [42, 136]];
+// le tableau de suivi : trois colonnes de fiches
+const columns = [
+  { x: 18, head: '#0d0d0d', cards: ['#fafaf5', '#fafaf5', '#fafaf5'] },
+  { x: 76, head: '#1b3fcf', cards: ['#fafaf5', '#fafaf5'] },
+  { x: 134, head: '#ffd21f', cards: ['#fafaf5'] },
+];
 const wave = [10, 22, 38, 30, 54, 70, 46, 82, 52, 66, 40, 28, 44, 20, 12];
 ---
 {/* trois couches à des profondeurs différentes : elles se décollent quand l'affiche s'incline */}
@@ -69,6 +84,87 @@ const wave = [10, 22, 38, 30, 54, 70, 46, 82, 52, 66, 40, 28, 44, 20, 12];
       </g>
       <rect x="28" y="4" width="50" height="11" fill="#ffd21f" />
       <text x="32" y="12.5" font-family="Jost Variable, sans-serif" font-size="8" font-weight="700" fill="#0d0d0d">panneau ?</text>
+    </svg>
+  </>
+)}
+
+{motif === 'village' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutCircleAt(seed + 1, 130, 88, 26)} fill="#ffd21f" />
+      <path d={cutPath(seed + 2, [[0, 138], [70, 112], [130, 128], [200, 108], [200, 180], [0, 180]], 5, 1)} fill="#0d0d0d" opacity="0.35" />
+    </svg>
+    <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {houses.map((h, i) => (
+        <>
+          <path d={cutPath(seed + 10 + i, [[h.x, 160 - h.h], [h.x + h.w, 160 - h.h], [h.x + h.w, 162], [h.x, 162]], 3, 0.6)} fill={h.wall} />
+          <path d={cutPath(seed + 20 + i, [[h.x - 5, 161 - h.h], [h.x + h.w / 2, 138 - h.h], [h.x + h.w + 5, 161 - h.h]], 4, 0.7)} fill={h.roof} />
+          <rect x={h.x + h.w / 2 - 6} y={172 - h.h} width="12" height="12" fill={h.lit ? '#1b3fcf' : '#0d0d0d'} />
+        </>
+      ))}
+      <path d={cutPath(seed + 30, [[0, 159], [200, 157], [200, 180], [0, 180]], 6, 1)} fill="#0d0d0d" />
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {/* le viseur de la caméra : le village est filmé */}
+      <g fill="none" stroke="#fafaf5" stroke-width="3">
+        <path d="M18 42V24h18M164 24h18v18M182 150v18h-18M36 168H18v-18" />
+      </g>
+      <circle cx="31" cy="38" r="5" fill="#dc2227" />
+      <text x="40" y="42" font-family="Jost Variable, sans-serif" font-size="11" font-weight="700" fill="#fafaf5">REC</text>
+    </svg>
+  </>
+)}
+
+{motif === 'terrain' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <path d={cutPath(seed, [[-4, -4], [204, -4], [204, 168], [-4, 170]], 5, 0.9)} fill="#1b3fcf" />
+      <g fill="none" stroke="#fafaf5" stroke-width="2" opacity="0.55">
+        <path d="M0 93H200" /><circle cx="100" cy="93" r="30" />
+      </g>
+    </svg>
+    <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#fafaf5" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round">
+        <path d="M62 46L138 49" /><path d="M155 68L151 122" /><path d="M132 141L62 137" />
+      </g>
+      {passers.map(([x, y], i) => <path d={cutCircleAt(seed + i, x, y, 14)} fill="#ffd21f" />)}
+      <path d={cutCircleAt(seed + 11, 86, 80, 13)} fill="#dc2227" />
+      <path d={cutCircleAt(seed + 12, 112, 108, 13)} fill="#dc2227" />
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      <circle cx="64" cy="126" r="8" fill="#fafaf5" /><circle cx="64" cy="126" r="8" fill="none" stroke="#0d0d0d" stroke-width="2.5" />
+      <circle cx="64" cy="126" r="2.6" fill="#0d0d0d" />
+    </svg>
+  </>
+)}
+
+{motif === 'kanban' && (
+  <>
+    <svg class="lay" style="--z:0.2" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {columns.map((c, i) => (
+        <>
+          <path d={cutPath(seed + i, [[c.x, 26], [c.x + 48, 25], [c.x + 48, 168], [c.x, 169]], 5, 0.6)} fill="#0d0d0d" opacity="0.28" />
+          <path d={cutPath(seed + 5 + i, [[c.x, 25], [c.x + 48, 24], [c.x + 48, 35], [c.x, 36]], 3, 0.5)} fill={c.head} />
+        </>
+      ))}
+    </svg>
+    <svg class="lay" style="--z:0.55" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {columns.flatMap((c, i) => c.cards.map((fill, j) => {
+        const y = 44 + j * 40;
+        return (
+          <>
+            <path d={cutPath(seed + i * 10 + j, [[c.x + 5, y], [c.x + 43, y], [c.x + 43, y + 32], [c.x + 5, y + 32]], 3, 0.5)} fill={fill} />
+            <rect x={c.x + 10} y={y + 8} width="24" height="4" fill="#0d0d0d" /><rect x={c.x + 10} y={y + 17} width="16" height="3" fill="#0d0d0d" opacity="0.4" />
+          </>
+        );
+      }))}
+    </svg>
+    <svg class="lay" style="--z:1" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice">
+      {/* la fiche qu'on glisse vers la dernière colonne */}
+      <g transform="rotate(8 150 112)">
+        <path d={cutPath(seed + 40, [[128, 92], [176, 92], [176, 132], [128, 132]], 4, 0.6)} fill="#ffd21f" />
+        <path d="M140 112l8 9 16-19" fill="none" stroke="#0d0d0d" stroke-width="6" />
+      </g>
     </svg>
   </>
 )}

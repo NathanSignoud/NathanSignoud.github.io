@@ -1,0 +1,29 @@
+order: 6
+status: done
+motif: kanban
+color: rouge
+stack: [React, TypeScript, Supabase, Cloudflare Workers]
+
+# Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
+github: https://github.com/NathanSignoud/stage-tracker-web
+demo:
+image:
+video:
+
+fr:
+  title: Stage Tracker
+  tagline: Chercher un stage est un métier. Autant avoir l'outil.
+  context: Projet personnel, en ligne sur invitation.
+  points:
+    - "Un site pour suivre ses candidatures : tableau Kanban, relances automatiques, agenda, préparation d'entretien."
+    - Un bouton dans le navigateur pré-remplit la candidature à partir de l'offre.
+    - Chaque compte ne voit que ses propres données. C'est la base qui l'impose, et des tests le vérifient.
+
+en:
+  title: Stage Tracker
+  tagline: Finding an internship is a job. Might as well have the right tool.
+  context: Personal project, online by invitation. “Stage” is French for internship.
+  points:
+    - "A site to track applications: Kanban board, automatic follow-ups, calendar, interview prep."
+    - A browser button pre-fills an application straight from the job offer.
+    - Each account only sees its own data. The database enforces it, and tests check it.

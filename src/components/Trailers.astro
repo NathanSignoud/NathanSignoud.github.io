@@ -5,9 +5,8 @@ import { projectPath, type Lang, type Dict } from '../lib/i18n';
 interface Props {
   lang: Lang;
   t: Dict['trailers'];
-  wip: string;
 }
-const { lang, t, wip } = Astro.props;
+const { lang, t } = Astro.props;
 const bars = Array.from({ length: 28 }, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 1.7) * 62 + Math.sin(i * 0.6) * 20)));
 ---
 <section class="tr" id="bandes-annonces" aria-labelledby="tr-title" data-trailers data-chapter={t.chapter}>
@@ -53,7 +52,6 @@ const bars = Array.from({ length: 28 }, (_, i) => 18 + Math.round(Math.abs(Math.
 
       <!-- 3. les boîtes de détection se dessinent -->
       <article class="panel signs" data-panel aria-labelledby="tr-3">
-        <span class="tape">{wip}</span>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 400 260">
             <path d={cutPath(321, [[0, 200], [400, 180], [400, 260], [0, 260]], 6, 3)} fill="#2a2622" />
@@ -133,10 +131,6 @@ const bars = Array.from({ length: 28 }, (_, i) => 18 + Math.round(Math.abs(Math.
   /* panneaux */
   .signs { background: var(--bleu); }
   .signs .art { display: grid; align-items: end; }
-  .tape {
-    position: absolute; z-index: 2; top: 1.9rem; right: -2.6rem; width: 12rem; rotate: 35deg; padding: 0.4em 0; text-align: center;
-    background: var(--jaune); color: var(--noir); font: 700 0.9rem var(--jost); box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
-  }
 
   /* la séquence se joue quand le panneau arrive à l'écran (classe .play posée par le script) */
   :global(html.motion) .wave i { scale: 1 0.12; }

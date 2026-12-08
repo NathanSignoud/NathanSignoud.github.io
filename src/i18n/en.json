@@ -67,7 +67,7 @@
     "cue": "Scroll to roll the film",
     "seq": "Sequence 1. About",
     "say": "I train models, and I explain what they're for.",
-    "more": "Double degree: artificial intelligence engineering at CY Tech, Grande École Programme at GEM. Academic exchange at the Telfer School of Management, Ottawa, in 2026. I'm looking for a six-month end-of-studies internship in AI, tech consulting or digital transformation, starting May 2027.",
+    "more": "Double degree: artificial intelligence engineering at CY Tech, Grande École Programme at GEM. Academic exchange at the Telfer School of Management, Ottawa, from January to May 2026. I'm looking for a six-month end-of-studies internship in AI, tech consulting or digital transformation, starting May 2027.",
     "portraitAlt": "Portrait of Nathan Signoud",
     "cam1": "Camera 1",
     "cam2": "Camera 2",
@@ -259,7 +259,7 @@
       },
       "ottawa": {
         "name": "Ottawa",
-        "what": "Telfer School of Management, 2026"
+        "what": "Telfer School of Management, January to May 2026"
       },
       "paris": {
         "name": "Paris",
@@ -303,7 +303,7 @@
     "signs": {
       "title": "Traffic signs",
       "box": "sign?",
-      "note": "Work in progress: a two-stage pipeline with YOLOv8, detect then classify."
+      "note": "A two-stage pipeline with YOLOv8, detect then classify."
     }
   },
   "short": {
