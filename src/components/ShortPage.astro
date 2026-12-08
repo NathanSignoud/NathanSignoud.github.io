@@ -28,6 +28,7 @@ const skills = [
       <p class="seq">{s.kicker}</p>
       <h1>Nathan Signoud</h1>
       <p class="lede">{t.opening.credit}</p>
+      <p class="hire">{t.opening.hire}</p>
       <p class="actions">
         {hasCv && <a class="chip" href="/cv.pdf" download>{t.nav.cv}</a>}
         <a class="chip" href={root(lang)}>{s.full}</a>
@@ -69,7 +70,7 @@ const skills = [
       <h2 id="s-skills">{s.competences}</h2>
       <dl class="skills">
         {skills.map(([role, names]) => <div><dt>{role}</dt><dd>{names.join(', ')}</dd></div>)}
-        <div><dt>{s.langues}</dt><dd>{t.toolbox.vo.tracks.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
+        <div><dt>{s.langues}</dt><dd>{t.toolbox.vo.tracks.map((l) => `${l.name} (${l.level.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase())})`).join(', ')}</dd></div>
       </dl>
     </section>
 
@@ -85,6 +86,7 @@ const skills = [
   .short { max-width: 52rem; margin: 0 auto; padding: clamp(6rem, 14vh, 8rem) var(--pad) 4rem; display: grid; gap: clamp(2.5rem, 6vh, 3.5rem); }
   h1 { margin-top: 0.4rem; font: 800 clamp(2.6rem, 7vw, 5rem)/0.9 var(--jost); text-transform: uppercase; letter-spacing: -0.03em; }
   .lede { margin-top: 1rem; font-size: 1.2rem; }
+  .hire { width: fit-content; margin-top: 0.9rem; padding: 0.35em 0.7em; background: var(--noir); color: var(--blanc); font: 700 1.05rem/1.3 var(--jost); }
   .actions { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
   .actions .chip { background: var(--jaune); }
   h2 { font: 800 1.1rem/1 var(--jost); text-transform: uppercase; padding-bottom: 0.6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--noir); }

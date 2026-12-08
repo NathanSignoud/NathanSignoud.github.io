@@ -5,6 +5,7 @@ import Reperages from './Reperages.astro';
 import HorsChamp from './HorsChamp.astro';
 import Trailers from './Trailers.astro';
 import Projects from './Projects.astro';
+import MiTemps from './MiTemps.astro';
 import Timeline from './Timeline.astro';
 import Toolbox from './Toolbox.astro';
 import Distribution from './Distribution.astro';
@@ -21,16 +22,17 @@ const t = dicts[lang];
 ---
 <Base lang={lang} title={t.meta.title} description={t.meta.description} alt={root(other(lang))} home>
   <main id="main">
-    <Opening t={t.opening} shortHref={shortPath(lang)} />
+    <Opening t={t.opening} shortHref={shortPath(lang)} cv={t.nav.cvShort} />
     <Reperages t={t.reperages} />
     <HorsChamp t={t.horsChamp} />
     <Trailers lang={lang} t={t.trailers} wip={t.projects.wip} />
     <Projects lang={lang} t={t.projects} />
+    <MiTemps t={t.miTemps} />
     <Timeline lang={lang} t={t.timeline} />
     <Toolbox lang={lang} t={t.toolbox} />
     <Distribution t={t.distribution} href={(slug) => experiencePath(lang, slug)} />
     <Press lang={lang} t={t.press} />
-    <Credits t={t.credits} contact={t.contact} form={t.form} cv={t.nav.cv} />
+    <Credits t={t.credits} contact={t.contact} form={t.form} cv={t.nav.cv} short={{ href: shortPath(lang), label: t.opening.short }} />
     <Progress label={t.short.progress} />
   </main>
 </Base>

@@ -22,7 +22,7 @@ const show = Boolean(key) || import.meta.env.DEV;
       <label class="field"><span>{t.email}</span><input name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="err-email" /><em id="err-email" class="err"></em></label>
     </div>
     <label class="field"><span>{t.company}</span><input name="company" autocomplete="organization" maxlength="160" /></label>
-    <label class="field"><span>{t.message}</span><textarea name="message" rows="5" required maxlength="5000" aria-describedby="err-message"></textarea><em id="err-message" class="err"></em></label>
+    <label class="field"><span>{t.message}</span><textarea data-lenis-prevent name="message" rows="5" required maxlength="5000" aria-describedby="err-message"></textarea><em id="err-message" class="err"></em></label>
     <!-- piège à robots : invisible pour les humains, rempli par les robots -->
     <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="send" type="submit" data-magnetic>{t.send}</button>

@@ -1,14 +1,16 @@
 ---
 import { cutCircle, cutStrip } from '../lib/paper';
 import Lens from './Lens.astro';
+import { hasCv } from '../lib/cv';
 import type fr from '../i18n/fr.json';
 
 interface Props {
   t: typeof fr.opening;
   /** lien vers la version courte */
   shortHref: string;
+  cv: string;
 }
-const { t, shortHref } = Astro.props;
+const { t, shortHref, cv } = Astro.props;
 
 const words = ['Nathan', 'Signoud'];
 // rang de chaque lettre dans l'ordre alphabétique : c'est son ordre d'apparition
@@ -25,7 +27,7 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
 ---
 <section class="opening" data-opening data-chapter={t.chapter} aria-labelledby="opening-title">
   <div class="stage" data-stage>
-    <p class="kicker" data-fade><span class="hello" data-hello={t.hello} hidden></span>{t.kicker}</p>
+    <p class="kicker" data-fade><span class="hello" data-hello={t.hello} hidden></span><span class="by">{t.kicker}</span></p>
 
     <div class="layer" data-depth="0.2" aria-hidden="true">
       <div class="strip a" data-strip>
@@ -66,8 +68,21 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
       <div class="cam cam-b"><p class="cam-n">{t.cam2}</p><p class="cam-role">{t.stripB}</p><p class="cam-say">{t.sayB}</p></div>
     </div>
 
-    <p class="credit" data-fade>{t.credit}</p>
-    <div class="cue" data-fade><span aria-hidden="true">{t.cue}</span><a class="chip" href={shortHref}>{t.short}</a></div>
+    <div class="base">
+      <div class="credit" data-fade>
+        <p>{t.credit}</p>
+        <p class="hire">{t.hire}</p>
+      </div>
+      <div class="cue" data-fade>
+        <span class="cue-text" aria-hidden="true">{t.cue}</span>
+        <p class="acts">
+          <a class="chip main" href={shortHref}>{t.short}</a>
+          {hasCv && <a class="chip" href="/cv.pdf" download>{cv}</a>}
+          <a class="chip" href="#me-contacter">{t.contact}</a>
+          <a class="chip" href="#a-propos">{t.skip}</a>
+        </p>
+      </div>
+    </div>
   </div>
 
   <div class="intro" id="a-propos" data-intro>
@@ -90,10 +105,11 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
   /* lien personnalisé (?pour=) : une étiquette « Bonjour <Entreprise> » au-dessus du générique */
   .hello { display: block; width: fit-content; margin-bottom: 0.6rem; padding: 0.35em 0.7em; rotate: -1.5deg; background: var(--jaune); color: var(--noir); font: 700 1.05rem/1.15 var(--jost); }
   .hello[hidden] { display: none; }
+  .by { display: inline-block; }
 
   .name {
     position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
-    font: 800 clamp(3.3rem, 15.5vw, 16.5rem)/0.8 var(--jost);
+    font: 800 clamp(3.3rem, min(15.5vw, 26.5vh), 16.5rem)/0.8 var(--jost); /* borné aussi en hauteur : le bas de l'écran reste libre */
     text-transform: uppercase; letter-spacing: -0.035em;
     /* ombre du texte plutôt qu'un filtre : les lettres bougent, un filtre serait recalculé à chaque image */
     text-shadow: 0 1px 0 rgb(0 0 0 / 0.14), 0 10px 14px rgb(0 0 0 / 0.28);
@@ -118,11 +134,14 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
   .lens::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; background: rgb(0 0 0 / 0.36); filter: blur(9px); translate: 0 10px; opacity: var(--sh-on); }
   .lens .paper { position: relative; width: 100%; height: 100%; background: var(--jaune); }
 
-  .credit {
-    position: absolute; z-index: 5; left: var(--pad); bottom: var(--pad); max-width: 34ch;
-    font: 500 clamp(1rem, 1.4vw, 1.2rem)/1.4 var(--jost);
-  }
-  .cue { position: absolute; z-index: 5; right: var(--pad); bottom: var(--pad); display: flex; align-items: center; gap: 1rem; font: 500 0.95rem/1.4 var(--jost); }
+  .base { position: absolute; z-index: 5; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; }
+  .credit { max-width: 36ch; font: 500 clamp(1rem, 1.4vw, 1.2rem)/1.4 var(--jost); }
+  /* ce que je cherche : lisible sans faire défiler */
+  .hire { width: fit-content; margin-top: 0.7rem; padding: 0.4em 0.7em; rotate: -1deg; background: var(--jaune); color: var(--noir); font: 700 clamp(1rem, 1.35vw, 1.15rem)/1.2 var(--jost); box-shadow: 0 6px 12px rgb(0 0 0 / 0.25); }
+  .cue { display: grid; justify-items: end; gap: 0.7rem; font: 500 0.95rem/1.4 var(--jost); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.5rem; }
+  .acts .main { background: var(--noir); color: var(--blanc); }
+  .acts .main:hover, .acts .main:focus-visible { background: var(--jaune); color: var(--noir); }
 
   .intro { display: grid; gap: 1.4rem; max-width: 46rem; padding: clamp(3rem, 8vh, 6rem) var(--pad); }
   .seq { font: 700 1rem/1.2 var(--jost); }
@@ -160,19 +179,36 @@ const ticker = (s: string) => Array.from({ length: 12 }, () => s);
   }
 
   @media (max-width: 767px) {
-    .stage { --sh: 2.8rem; --a-y: 76%; --a-r: -18deg; --b-y: 70%; --b-r: 6deg; }
-    .name { top: 40%; transform: none; font-size: 19.5vw; }
-    .lens { width: 64vw; right: -10vw; top: 13vh; }
-    .credit { max-width: 26ch; font-size: 0.95rem; bottom: calc(var(--pad) + 1.8rem); }
-    /* téléphone : la version courte reste visible, sous « Un film de » */
-    .cue { right: auto; bottom: auto; left: var(--pad); top: calc(var(--pad) + 2.4rem); }
-    .cue span { display: none; }
+    .stage { --sh: 2.6rem; --a-y: 60%; --a-r: -16deg; --b-y: 56%; --b-r: 6deg; }
+    .name { top: 33%; transform: none; font-size: 19.5vw; }
+    .lens { width: 64vw; right: -10vw; top: 9vh; }
+    /* téléphone : tout est au pouce, en bas */
+    .base { flex-direction: column; align-items: start; gap: 1rem; bottom: calc(var(--pad) + 1.6rem); }
+    .credit { max-width: none; font-size: 0.95rem; }
+    .credit p:first-child { max-width: 30ch; }
+    .hire { font-size: clamp(0.8rem, 3.7vw, 1rem); padding: 0.45em 0.6em; white-space: nowrap; }
+    .acts .chip { padding: 0.72rem 0.8rem; font-size: 0.88rem; }
+    .cue { justify-items: start; }
+    .cue-text { display: none; }
+    .acts { justify-content: start; }
     .kicker { max-width: 46vw; }
-    .greeted .cue { top: calc(var(--pad) + 5rem); }
     .more { font-size: 0.95rem; line-height: 1.55; }
     :global(html.motion) .intro { width: 100%; height: auto; top: auto; bottom: 0; padding-bottom: 12vh; gap: 1rem; }
     .cam { width: 100%; height: 50%; top: auto; bottom: auto; gap: 0.6rem; }
     .cam-a { top: 0; }
     .cam-b { bottom: 0; }
+  }
+  /* petits téléphones : on remonte tout, le bas est pris par les boutons */
+  @media (max-width: 767px) and (max-height: 720px) {
+    .stage { --a-y: 49%; --b-y: 46%; }
+    .name { top: 24%; }
+    .lens { top: 4vh; }
+  }
+  @media (max-width: 767px) and (max-height: 620px) {
+    .credit p:first-child { display: none; } /* les deux bandes le disent déjà */
+  }
+  /* ordinateurs portables : le nom remonte un peu pour laisser la place au bas de l'écran */
+  @media (min-width: 768px) and (max-height: 760px) {
+    .name { top: 44%; }
   }
 </style>

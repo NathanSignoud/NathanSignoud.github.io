@@ -56,7 +56,8 @@
         "label": "Générique de fin"
       }
     ],
-    "pause": "Entracte…"
+    "pause": "Entracte…",
+    "cvShort": "CV (PDF)"
   },
   "opening": {
     "kicker": "Un film de",
@@ -74,7 +75,10 @@
     "sayB": "et j'explique à quoi ils servent.",
     "chapter": "À propos",
     "short": "Version courte",
-    "hello": "Bonjour {nom}"
+    "hello": "Bonjour {nom}",
+    "hire": "Stage de fin d'études : 6 mois, dès mai 2027",
+    "contact": "Me contacter",
+    "skip": "Passer l'intro"
   },
   "horsChamp": {
     "title": "Hors champ",
@@ -99,6 +103,22 @@
     },
     "chapter": "Hors champ",
     "seq": "Séquence 3. Hors champ"
+  },
+  "miTemps": {
+    "chapter": "La mi-temps",
+    "seq": "Entracte",
+    "title": "La mi-temps",
+    "lede": "Une pause entre les projets et le parcours. Popcorn non fourni.",
+    "foot": {
+      "title": "Football",
+      "text": "Un sport d'équipe où tout le monde a un avis. Bon entraînement pour les réunions.",
+      "alt": "Nathan au football"
+    },
+    "ski": {
+      "title": "Ski",
+      "text": "La randonnée, mais avec de l'élan.",
+      "alt": "Nathan au ski"
+    }
   },
   "projects": {
     "seq": "Séquence 4b. À l'affiche",
@@ -152,8 +172,9 @@
       "déc."
     ],
     "now": "aujourd'hui",
-    "photoSoon": "Photo à venir",
-    "chapter": "Parcours"
+    "chapter": "Parcours",
+    "prev": "Expérience précédente",
+    "nextStop": "Expérience suivante"
   },
   "credits": {
     "title": "Générique de fin",
@@ -185,7 +206,10 @@
     "hint": "Il reste une scène cachée. Les joueurs de la première heure connaissent le code.",
     "chapter": "Générique de fin",
     "codeLabel": "Haut, haut, bas, bas, gauche, droite, gauche, droite, B, A",
-    "touchHint": "Sur téléphone : glissez dans ces directions, puis touchez deux fois."
+    "touchHint": "Sur téléphone : glissez dans ces directions, puis touchez deux fois.",
+    "after": "Coupez ! On en parle ?",
+    "hire": "Stage de fin d'études : 6 mois, dès mai 2027",
+    "replay": "Revoir le film"
   },
   "contact": {
     "dock": "Me contacter",

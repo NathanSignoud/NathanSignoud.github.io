@@ -1,11 +1,14 @@
 import { ScrollTrigger, getLenis } from './motion';
 
-/** Va à une ancre. Une scène épinglée qui porte le même id que l'ancre se rejoint à sa fin. */
+/**
+ * Va à une ancre. Une scène épinglée qui porte le même id que l'ancre se rejoint à sa fin ; les autres
+ * se rejoignent à leur début (celui de leur pin-spacer : l'élément épinglé, lui, se déplace).
+ */
 function goTo(id: string, smooth: boolean) {
   const el = document.getElementById(id);
   if (!el) return;
   const st = ScrollTrigger.getById(id);
-  const target = st ? st.end : el;
+  const target = st ? st.end : el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
   const lenis = getLenis();
   if (lenis) lenis.scrollTo(target, smooth ? { duration: 1.4 } : { immediate: true });
   else if (typeof target === 'number') scrollTo({ top: target });

@@ -1,0 +1,121 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { cutCircleAt, cutPath } from '../lib/paper';
+import { photo } from '../lib/photos';
+import type { Dict } from '../lib/i18n';
+
+interface Props {
+  t: Dict['miTemps'];
+}
+const { t } = Astro.props;
+
+// football : un tableau tactique. Les nôtres sont des disques noirs, les autres des croix blanches.
+const ours = [[104, 306], [246, 104], [424, 312]];
+const theirs = [[214, 238], [398, 172], [486, 222], [574, 176]];
+const pass = 'M104 306Q150 180 246 104Q350 190 424 312Q540 340 604 238';
+
+// ski : une piste et ses portes, le skieur tourne autour
+const run = 'M132 108C230 108 250 152 196 186S176 254 300 246S430 270 384 312S400 372 560 366';
+const gates: [number, number, string][] = [[238, 138, '#dc2227'], [160, 214, '#1b3fcf'], [392, 246, '#dc2227'], [352, 336, '#1b3fcf']];
+const pines = [[40, 398, 1.15], [84, 410, 0.8], [584, 264, 0.6], [616, 276, 0.75]];
+---
+<section class="mt" id="mi-temps" aria-labelledby="mt-title" data-chapter={t.chapter}>
+  <header class="head">
+    <p class="seq">{t.seq}</p>
+    <h2 id="mt-title" class="h-sec">{t.title}</h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+
+  <figure class="panel foot">
+    <div class="art">
+      <svg viewBox="0 0 640 420" aria-hidden="true" data-run data-spin="720">
+        <g fill="none" stroke="#fafaf5" stroke-width="5" stroke-linejoin="round">
+          <path d={cutPath(401, [[28, 28], [612, 28], [612, 392], [28, 392]], 9, 1.6)} />
+          <path d={cutPath(402, [[28, 112], [124, 112], [124, 308], [28, 308]], 5, 1.4)} />
+          <path d={cutPath(403, [[612, 112], [516, 112], [516, 308], [612, 308]], 5, 1.4)} />
+          <path d={cutCircleAt(404, 320, 210, 64, 60, 1.6)} />
+          <path d="M320 28L321 150L319 270L320 392" />
+        </g>
+        <path d={cutPath(405, [[612, 152], [634, 152], [634, 268], [612, 268]], 4, 1)} fill="#ffd21f" />
+        <g stroke="#fafaf5" stroke-width="9" stroke-linecap="round">
+          {theirs.map(([x, y]) => <path d={`M${x - 12} ${y - 12}L${x + 12} ${y + 12}M${x + 12} ${y - 12}L${x - 12} ${y + 12}`} />)}
+        </g>
+        <!-- la passe : le tracé du masque découvre les pointillés au fil du scroll -->
+        <mask id="mt-pass" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="420">
+          <path data-run-path d={pass} pathLength="1" fill="none" stroke="#fff" stroke-width="20" />
+        </mask>
+        <path d={pass} fill="none" stroke="#ffd21f" stroke-width="6" stroke-dasharray="16 12" mask="url(#mt-pass)" />
+        {ours.map(([x, y], i) => <path d={cutCircleAt(410 + i, x, y, 21, 40, 1.2)} fill="#0d0d0d" />)}
+        <g data-run-dot transform="translate(604 238)">
+          <path d={cutCircleAt(420, 0, 0, 19, 40, 0.6)} fill="#fafaf5" stroke="#0d0d0d" stroke-width="3" />
+          <path d="M0 -8L7.6 -2.5L4.7 6.5L-4.7 6.5L-7.6 -2.5Z" fill="#0d0d0d" />
+          <path d="M0 -8V-17M7.6 -2.5L16 -5.5M4.7 6.5L10 14M-4.7 6.5L-10 14M-7.6 -2.5L-16 -5.5" stroke="#0d0d0d" stroke-width="3" />
+        </g>
+      </svg>
+    </div>
+    <figcaption><h3>{t.foot.title}</h3><p>{t.foot.text}</p></figcaption>
+    {photo('football') && <PhotoSlot name="football" alt={t.foot.alt} label="" class="snap" style="--tone:var(--jaune)" />}
+  </figure>
+
+  <figure class="panel ski">
+    <div class="art">
+      <svg viewBox="0 0 640 420" aria-hidden="true" data-run data-spin="0">
+        <path d={cutCircleAt(430, 520, 92, 52, 70, 1.4)} fill="#dc2227" />
+        <path d={cutPath(431, [[250, 250], [420, 60], [640, 300], [640, 420], [250, 420]], 7, 3)} fill="#0d0d0d" />
+        <path d={cutPath(432, [[420, 60], [474, 119], [446, 112], [424, 138], [400, 116], [372, 114]], 3, 1.5)} fill="#fafaf5" />
+        <path d={cutPath(433, [[-10, 150], [132, 84], [250, 122], [430, 214], [650, 296], [650, 430], [-10, 430]], 8, 3)} fill="#fafaf5" />
+        {pines.map(([x, y, s]) => (
+          <g transform={`translate(${x} ${y}) scale(${s})`} fill="#0d0d0d"><path d="M0 -70L20 -36H11L26 -8H-26L-11 -36H-20Z" /><path d="M-4 -8H4V4H-4Z" /></g>
+        ))}
+        <!-- la trace derrière le skieur : deux skis, deux lignes -->
+        <path data-run-path d={run} pathLength="1" fill="none" stroke="#1b3fcf" stroke-width="10" stroke-linecap="round" />
+        <path d={run} fill="none" stroke="#fafaf5" stroke-width="5" />
+        {gates.map(([x, y, c]) => <g><path d={`M${x} ${y}V${y - 38}`} stroke="#0d0d0d" stroke-width="4" /><path d={`M${x} ${y - 38}L${x + 26} ${y - 30}L${x} ${y - 20}Z`} fill={c} /></g>)}
+        <g data-run-dot transform="translate(560 366)">
+          <path d="M-20 4L22 10" stroke="#0d0d0d" stroke-width="5" stroke-linecap="round" />
+          <path d="M-9 4L-6 -20L10 -22L9 6Z" fill="#dc2227" />
+          <path d="M6 -14L20 -6L16 8" fill="none" stroke="#0d0d0d" stroke-width="3.5" />
+          <circle cx="4" cy="-29" r="8" fill="#0d0d0d" />
+        </g>
+      </svg>
+    </div>
+    <figcaption><h3>{t.ski.title}</h3><p>{t.ski.text}</p></figcaption>
+    {photo('ski') && <PhotoSlot name="ski" alt={t.ski.alt} label="" class="snap" />}
+  </figure>
+</section>
+
+<style>
+  .mt {
+    background: var(--bleu); color: var(--blanc);
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: clamp(2rem, 5vh, 3.5rem);
+    padding: clamp(4.5rem, 10vh, 7rem) var(--pad) clamp(4.5rem, 11vh, 8rem);
+  }
+  /* le titre à gauche, la phrase en face : la pause tient sur un écran */
+  .head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .seq { grid-column: 1 / -1; }
+  .mt .h-sec { font-size: clamp(2.8rem, 6.5vw, 6.5rem); }
+  .lede { max-width: 34ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; }
+
+  .panel { margin: 0; }
+  .foot { rotate: -1.2deg; }
+  .ski { rotate: 1deg; margin-top: clamp(0rem, 3vh, 2.5rem); }
+  .art { position: relative; aspect-ratio: 640 / 420; overflow: hidden; box-shadow: 0 1px 0 rgb(0 0 0 / 0.12), 0 26px 40px -22px rgb(0 0 0 / 0.6); }
+  .art svg { position: relative; width: 100%; height: 100%; }
+  .foot .art { background: var(--rouge); }
+  .ski .art { background: var(--jaune); }
+  /* les photos (football.jpg, ski.jpg), quand elles existent : un tirage posé à cheval sur le bas du dessin */
+  .panel:has(:global(.snap)) { display: grid; grid-template-columns: 1fr 40%; column-gap: 1.5rem; align-items: start; }
+  .panel:has(:global(.snap)) .art { grid-column: 1 / -1; }
+  .panel :global(.snap) { position: relative; z-index: 1; margin: -32% 6% 0 0; aspect-ratio: 4 / 3; border: 0.5rem solid var(--blanc); rotate: 3deg; box-shadow: 0 14px 24px -12px rgb(0 0 0 / 0.7); }
+  .ski:has(:global(.snap)) { grid-template-columns: 40% 1fr; }
+  .ski :global(.snap) { grid-column: 1; grid-row: 2; margin: -32% 0 0 6%; rotate: -3deg; }
+  figcaption { margin-top: 1.2rem; max-width: 42ch; }
+  figcaption h3 { font: 700 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--jost); }
+  figcaption p { margin-top: 0.4rem; }
+
+  @media (max-width: 860px) {
+    .mt { grid-template-columns: 1fr; row-gap: 3rem; }
+    .lede { margin-top: 1rem; }
+    .ski { margin-top: 0; }
+  }
+</style>

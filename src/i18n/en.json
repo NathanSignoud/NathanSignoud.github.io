@@ -56,7 +56,8 @@
         "label": "End credits"
       }
     ],
-    "pause": "Intermission…"
+    "pause": "Intermission…",
+    "cvShort": "CV (PDF)"
   },
   "opening": {
     "kicker": "A film by",
@@ -74,7 +75,10 @@
     "sayB": "and I explain what they're for.",
     "chapter": "About",
     "short": "Short version",
-    "hello": "Hello {nom}"
+    "hello": "Hello {nom}",
+    "hire": "Looking for a 6-month internship from May 2027",
+    "contact": "Contact me",
+    "skip": "Skip intro"
   },
   "horsChamp": {
     "title": "Off screen",
@@ -99,6 +103,22 @@
     },
     "chapter": "Off screen",
     "seq": "Sequence 3. Off screen"
+  },
+  "miTemps": {
+    "chapter": "Half-time",
+    "seq": "Intermission",
+    "title": "Half-time",
+    "lede": "A break between the projects and the experience. Popcorn not included.",
+    "foot": {
+      "title": "Football",
+      "text": "A team sport where everyone has an opinion. Good training for meetings.",
+      "alt": "Nathan playing football"
+    },
+    "ski": {
+      "title": "Skiing",
+      "text": "Like hiking, but with momentum.",
+      "alt": "Nathan skiing"
+    }
   },
   "projects": {
     "seq": "Sequence 4b. Now showing",
@@ -152,8 +172,9 @@
       "Dec"
     ],
     "now": "now",
-    "photoSoon": "Photo to come",
-    "chapter": "Experience"
+    "chapter": "Experience",
+    "prev": "Previous experience",
+    "nextStop": "Next experience"
   },
   "credits": {
     "title": "End credits",
@@ -185,7 +206,10 @@
     "hint": "There's one hidden scene left. Old-school gamers know the code.",
     "chapter": "End credits",
     "codeLabel": "Up, up, down, down, left, right, left, right, B, A",
-    "touchHint": "On a phone: swipe in these directions, then tap twice."
+    "touchHint": "On a phone: swipe in these directions, then tap twice.",
+    "after": "Cut! Shall we talk?",
+    "hire": "Looking for a 6-month internship from May 2027",
+    "replay": "Watch again"
   },
   "contact": {
     "dock": "Contact me",

@@ -43,6 +43,22 @@ export function initCollage() {
         });
       }
 
+      // mi-temps : le ballon suit la passe, le skieur descend la piste (sans animation : déjà arrivés)
+      document.querySelectorAll<SVGSVGElement>('[data-run]').forEach((svg) => {
+        const path = svg.querySelector<SVGPathElement>('[data-run-path]')!;
+        const dot = svg.querySelector<SVGGElement>('[data-run-dot]')!;
+        const len = path.getTotalLength(), spin = Number(svg.dataset.spin);
+        const run = { p: 0 };
+        const place = () => {
+          const { x, y } = path.getPointAtLength(len * run.p);
+          dot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(spin * run.p).toFixed(1)})`);
+          path.style.strokeDashoffset = String(1 - run.p);
+        };
+        path.style.strokeDasharray = '1';
+        place();
+        gsap.to(run, { p: 1, ease: 'none', onUpdate: place, scrollTrigger: { trigger: svg, start: 'top 75%', end: 'bottom 55%', scrub: 0.4 } });
+      });
+
       if (wide) {
         document.querySelectorAll<HTMLElement>('[data-wall] > li').forEach((li, i) => {
           gsap.from(li, {

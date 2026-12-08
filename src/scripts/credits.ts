@@ -9,7 +9,7 @@ export function initCredits() {
     gsap.fromTo(disc, { '--r': '75%' }, {
       '--r': '0%',
       ease: 'power1.in',
-      scrollTrigger: { trigger: iris, start: 'top top', end: '+=100%', pin: true, scrub: 0.6 },
+      scrollTrigger: { trigger: iris, start: 'top top', end: '+=50%', pin: true, scrub: 0.4 },
     });
   });
 }

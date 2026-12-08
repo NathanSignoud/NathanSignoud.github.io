@@ -53,7 +53,8 @@ export function initOpening() {
           stagger: 0.075,
         }, 0.4)
         .from([stripA, stripB, lens], { '--sh-on': 0, duration: 0.5 }, 1.1) // les ombres se posent une fois les papiers en place
-        .from(q('[data-fade]'), { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.12 }, '-=0.25');
+        // comme pour les lettres : l'entrée anime le contenu de [data-fade], la sortie au scroll son parent
+        .from(q('[data-fade] > *'), { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 }, '-=0.25');
 
       // 2. Au scroll : le nom s'envole comme du papier soufflé, l'objectif s'avance,
       //    les bandes encadrent la présentation.
@@ -71,13 +72,13 @@ export function initOpening() {
           id: 'a-propos', // le menu « À propos » rejoint la fin de cette scène
           trigger: root,
           start: 'top top',
-          end: () => '+=' + h * 2.6,
+          end: () => '+=' + h * 1.6,
           pin: true,
-          scrub: 0.8,
+          scrub: 0.4,
           invalidateOnRefresh: true,
         },
       })
-        .to(q('[data-fade]'), { autoAlpha: 0, duration: 0.1 }, 0)
+        .fromTo(q('[data-fade]'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.1, immediateRender: false }, 0)
         .to(q('.l'), {
           x: () => rand(-0.6, 0.6) * w,
           y: () => -rand(0.75, 1.2) * h,

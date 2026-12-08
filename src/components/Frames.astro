@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Lang } from '../lib/i18n';
+import { experiencePhotos } from '../lib/photos';
 
 interface Photo {
   src: string;
@@ -13,26 +14,23 @@ interface Props {
   lang: Lang;
   /** légende par défaut : le lieu */
   fallback: string;
-  soon: string;
   /** timecode de base, ex. 2024:06 */
   tc: string;
 }
-const { slug, photos, lang, fallback, soon, tc } = Astro.props;
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/experiences/*/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const { slug, photos, lang, fallback, tc } = Astro.props;
+// une photo annoncée dans le YAML mais pas encore déposée n'est pas affichée
+const shown = experiencePhotos(slug, photos);
 ---
-{photos.length > 0 && (
+{shown.length > 0 && (
   <div class="frames">
-    {photos.map((p, i) => {
-      const img = files[`../assets/experiences/${slug}/${p.src}`]?.default;
+    {shown.map((p, i) => {
       const cap = p.caption?.[lang] ?? fallback;
       return (
         <figure class="frame" style={`--i:${i}`}>
-          <div class:list={['pic', { soon: !img }]}>
-            {img
-              ? <Image src={img} alt={p.alt?.[lang] ?? cap} widths={[320, 640, 960]} sizes="(min-width: 900px) 20vw, 45vw" loading="lazy" />
-              : <p>{soon} — {cap}</p>}
+          <div class="pic">
+            <Image src={p.img} alt={p.alt?.[lang] ?? cap} widths={[320, 640, 960]} sizes="(min-width: 900px) 20vw, 45vw" loading="lazy" />
           </div>
-          <figcaption><span class="tc">{tc} / {String(i + 1).padStart(2, '0')}</span>{img && <span> {cap}</span>}</figcaption>
+          <figcaption><span class="tc">{tc} / {String(i + 1).padStart(2, '0')}</span> <span>{cap}</span></figcaption>
         </figure>
       );
     })}
@@ -53,12 +51,6 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/experience
   .frame:nth-child(2) { margin-top: 1.6rem; }
   .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #2a2622; }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  /* sans photo : grain et trame, et ce qu'on attend */
-  .soon {
-    display: grid; place-items: center; padding: 0.8rem; text-align: center;
-    background: radial-gradient(circle, rgb(250 250 245 / 0.13) 1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(160deg, #35302b, #221e1b);
-    font: italic 400 clamp(0.8rem, 1vw, 0.95rem)/1.3 var(--besley); color: rgb(250 250 245 / 0.75);
-  }
   /* téléphone : un carrousel qu'on fait glisser au pouce */
   @media (max-width: 899px) {
     .frames, .frames:has(.frame:nth-child(3)) {

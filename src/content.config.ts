@@ -59,7 +59,7 @@ const experiences = defineCollection({
     stack: z.array(z.string()).default([]),
     video: z.string().nullish(), // ex. /videos/velotech.mp4 (fichier dans public/videos/)
     links,
-    // fichiers dans src/assets/experiences/<nom du fichier YAML>/ ; absents = « Photo à venir »
+    // fichiers dans src/assets/experiences/<nom du fichier YAML>/ ; absents = rien ne s'affiche
     photos: z
       .array(z.object({ src: z.string(), caption: localized.nullish(), alt: localized.nullish() }))
       .max(3)

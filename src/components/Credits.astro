@@ -9,8 +9,9 @@ interface Props {
   contact: Dict['contact'];
   form: Dict['form'];
   cv: string;
+  short: { href: string; label: string };
 }
-const { t, contact, form, cv } = Astro.props;
+const { t, contact, form, cv, short } = Astro.props;
 ---
 <section class="fin" id="contact" aria-labelledby="fin-title" data-chapter={t.chapter}>
   <h2 id="fin-title" class="title">{t.title}</h2>
@@ -20,7 +21,7 @@ const { t, contact, form, cv } = Astro.props;
     ))}
   </dl>
 
-  <div class="pitch">
+  <div class="pitch" id="me-contacter">
     <p class="big">{t.pitch}</p>
     <p class="more">{t.pitchMore}</p>
     <Social t={contact} variant="credits" />
@@ -31,6 +32,16 @@ const { t, contact, form, cv } = Astro.props;
 
 <div class="iris" data-iris>
   <div class="iris-disc"><p class="end">{t.end}</p></div>
+  <div class="after">
+    <p class="after-title">{t.after}</p>
+    <p class="after-hire">{t.hire}</p>
+    <Social t={contact} variant="credits" />
+    <p class="after-acts">
+      {hasCv && <a class="chip" href="/cv.pdf" download>{cv}</a>}
+      <a class="chip" href={short.href}>{short.label}</a>
+      <a class="chip" href="#main">{t.replay}</a>
+    </p>
+  </div>
 </div>
 
 <footer class="foot">
@@ -60,8 +71,17 @@ const { t, contact, form, cv } = Astro.props;
   .cv:hover, .cv:focus-visible { background-size: 100% 100%; color: var(--blanc); }
 
   /* fermeture à l'iris : le disque jaune se referme sur « Fin » */
-  .iris { height: 100svh; background: var(--noir); display: grid; place-items: center; }
-  .iris-disc { width: 100%; height: 100%; display: grid; place-items: center; background: var(--jaune); color: var(--noir); clip-path: circle(var(--r, 34%) at 50% 50%); }
+  .iris { position: relative; background: var(--noir); color: var(--blanc); }
+  .iris-disc { width: 100%; height: 100svh; display: grid; place-items: center; background: var(--jaune); color: var(--noir); clip-path: circle(var(--r, 34%) at 50% 50%); }
+  /* sous l'iris : de quoi me joindre (à la suite du disque quand les animations sont réduites) */
+  .after { display: grid; align-content: center; justify-items: center; padding: 3rem var(--pad); text-align: center; }
+  :global(html.motion) .after { position: absolute; inset: 0; }
+  :global(html.motion) .iris-disc { position: relative; z-index: 1; }
+  .after-title, .after-hire { text-wrap: balance; }
+  .after-title { font: italic 600 clamp(2.4rem, 6vw, 5rem)/1 var(--besley); color: var(--jaune); }
+  .after-hire { margin-top: 1rem; font: 600 clamp(1.05rem, 1.6vw, 1.35rem)/1.4 var(--jost); }
+  .after-acts { margin-top: 2.4rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .pitch { scroll-margin-top: 4rem; }
   .end { font: italic 800 clamp(4rem, 16vw, 13rem)/1 var(--besley); }
 
   .foot { background: var(--noir); color: rgb(250 250 245 / 0.75); text-align: center; padding: 0.4rem var(--pad) 3rem; font: italic 400 1rem var(--besley); }

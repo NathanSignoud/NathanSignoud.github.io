@@ -28,7 +28,7 @@ const base = home ? '' : root(lang);
 
 <dialog id="chapters" class="menu" aria-labelledby="chapters-title">
   <i class="menu-disc" style={`clip-path:${cutCircle(77)}`} aria-hidden="true"></i>
-  <div class="menu-in">
+  <div class="menu-in" data-lenis-prevent>
     <div class="menu-top">
       <p id="chapters-title" class="menu-title">{t.label}</p>
       <form method="dialog"><button class="chip">{t.close}</button></form>

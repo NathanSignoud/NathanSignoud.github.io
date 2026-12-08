@@ -1,8 +1,10 @@
 import { gsap, ScrollTrigger, getLenis } from './motion';
 
 /**
- * Sur ordinateur, la timeline s'épingle : chaque cran de scroll amène la tête de lecture
- * sur l'expérience suivante, dont la fiche apparaît. Ailleurs : une simple liste.
+ * Sur ordinateur, la timeline s'épingle : le scroll déplace la tête de lecture d'une expérience
+ * à l'autre, dont la fiche apparaît. Un clic sur un clip ou sur les flèches y mène directement.
+ * Ailleurs : une simple liste.
+ * Pas d'aimantation (snap) : elle entre en conflit avec le défilement doux et fait reculer la page.
  */
 export function initTimeline() {
   const root = document.querySelector<HTMLElement>('[data-timeline]');
@@ -15,6 +17,8 @@ export function initTimeline() {
   const span = Number(tracks.dataset.span);
   const months = cards.map((c) => Number(c.dataset.m));
   const n = cards.length;
+  const count = root.querySelector<HTMLElement>('[data-tl-count]')!;
+  const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-tl-go]')];
 
   // compteurs ([450] dans le YAML) : de zéro jusqu'au chiffre réel, une fois par fiche
   const fmt = new Intl.NumberFormat(document.documentElement.lang);
@@ -42,10 +46,12 @@ export function initTimeline() {
 
     const render = (p: number) => {
       const f = p * (n - 1), i = Math.floor(f), k = Math.min(i + 1, n - 1);
-      const m = months[i] + (months[k] - months[i]) * (f - i);
+      // la tête de lecture ralentit sur chaque fiche et file entre deux : on s'y pose sans aimantation
+      const d = f - i, eased = d < 0.5 ? 4 * d ** 3 : 1 - (2 - 2 * d) ** 3 / 2;
+      const m = months[i] + (months[k] - months[i]) * eased;
       // la tête de lecture est au centre ; le clip actif s'y cale par son début
       setX(win.clientWidth / 2 - (m / span) * tracks.offsetWidth - 10);
-      tc.textContent = `${2021 + Math.floor(m / 12)}:${String(Math.floor(m % 12) + 1).padStart(2, '0')}`;
+      tc.textContent = `${2021 + Math.floor((m + 0.05) / 12)}:${String(Math.floor((m + 0.05) % 12) + 1).padStart(2, '0')}`;
       const a = Math.round(f);
       root.style.setProperty('--drift', (f - a).toFixed(3)); // parallaxe des photogrammes
       if (a === active) return;
@@ -53,30 +59,44 @@ export function initTimeline() {
       cards.forEach((c, j) => c.classList.toggle('on', j === a));
       countUp(cards[a]);
       clips.forEach((c) => c.classList.toggle('on', Number(c.dataset.clip) === a));
+      count.textContent = `${a + 1} / ${n}`;
+      arrows.forEach((b) => b.toggleAttribute('disabled', a + Number(b.dataset.tlGo) < 0 || a + Number(b.dataset.tlGo) >= n));
     };
 
     const st = ScrollTrigger.create({
       trigger: root,
       start: 'top top',
-      end: () => '+=' + innerHeight * 0.5 * n,
+      end: () => '+=' + innerHeight * 0.3 * n,
       pin: true,
-      snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: 'power1.inOut' },
       onUpdate: (s) => render(s.progress),
       onRefresh: (s) => render(s.progress),
     });
 
+    const goTo = (j: number, immediate: boolean) => {
+      const y = st.start + ((st.end - st.start) * j) / (n - 1);
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(y, immediate ? { immediate: true } : { duration: 0.8 });
+      else scrollTo({ top: y });
+    };
     // au clavier, une fiche qui reçoit le focus est amenée sous la tête de lecture
     const onFocus = (e: FocusEvent) => {
       const j = cards.findIndex((c) => c.contains(e.target as Node));
-      if (j < 0) return;
-      const y = st.start + ((st.end - st.start) * j) / (n - 1);
-      getLenis()?.scrollTo(y, { immediate: true }) ?? scrollTo({ top: y });
+      if (j >= 0 && j !== active) goTo(j, true);
+    };
+    const onClick = (e: MouseEvent) => {
+      const el = e.target as Element;
+      const clip = el.closest<HTMLElement>('[data-clip]');
+      const arrow = el.closest<HTMLElement>('[data-tl-go]');
+      if (clip) goTo(Number(clip.dataset.clip), false);
+      else if (arrow) goTo(gsap.utils.clamp(0, n - 1, active + Number(arrow.dataset.tlGo)), false);
     };
     root.addEventListener('focusin', onFocus);
+    root.addEventListener('click', onClick);
 
     return () => {
       root.classList.remove('is-scrub');
       root.removeEventListener('focusin', onFocus);
+      root.removeEventListener('click', onClick);
       gsap.set(tracks, { clearProps: 'x' });
       cards.forEach((c) => c.classList.remove('on'));
       clips.forEach((c) => c.classList.remove('on'));

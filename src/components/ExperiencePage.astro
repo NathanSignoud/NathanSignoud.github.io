@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import DetailBody from './DetailBody.astro';
 import DetailNav from './DetailNav.astro';
 import Frames from './Frames.astro';
+import { experiencePhotos } from '../lib/photos';
 import { dicts, experiencePath, formatRange, ogKey, other, root, type Lang } from '../lib/i18n';
 
 type Exp = CollectionEntry<'experiences'>;
@@ -32,11 +33,11 @@ const link = (e: Exp | null) => (e ? { href: experiencePath(lang, e.id), title: 
       <DetailBody t={t.detail} context={txt.context} mission={txt.mission} did={txt.did ?? txt.points}
         results={txt.results} learned={txt.learned} stack={d.stack} links={d.links} />
 
-      {(d.photos.length > 0 || d.video) && (
+      {(experiencePhotos(exp.id, d.photos).length > 0 || d.video) && (
         <section class="media-block">
           <h2>{t.detail.media}</h2>
           {d.video && <video class="media" src={d.video} controls preload="metadata" playsinline></video>}
-          <Frames slug={exp.id} photos={d.photos} lang={lang} soon={t.timeline.photoSoon} fallback={place} tc={d.start.replace('-', ':')} />
+          <Frames slug={exp.id} photos={d.photos} lang={lang} fallback={place} tc={d.start.replace('-', ':')} />
         </section>
       )}
 

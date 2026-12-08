@@ -12,7 +12,7 @@
 
 Le site s'inspire des génériques de films des années 60, façon Saul Bass, en papier découpé : bords irréguliers, ombres portées, grain d'impression, couches qui bougent avec la souris et le scroll.
 
-Le fil rouge, ce sont deux bandes de papier : une blanche pour l'ingénieur IA (CY Tech), une rouge pour le manager (GEM). Elles se croisent dans le générique d'ouverture et deviennent les deux pistes de la timeline du parcours.
+Le fil rouge, ce sont deux bandes de papier : une blanche pour l'ingénieur IA (CY Tech), une rouge pour le manager (GEM). Elles se croisent dans le générique d'ouverture, puis encadrent la présentation.
 
 Le site se déroule en séquences :
 
@@ -22,6 +22,7 @@ Le site se déroule en séquences :
 | Repérages | Les villes où j'ai étudié et travaillé |
 | Hors champ | Ce que je fais en dehors des cours |
 | Bandes-annonces, puis À l'affiche | Mes projets, avec un extrait animé pour chacun |
+| La mi-temps | Une pause : le football et le ski |
 | Le montage | Mon parcours sous forme de timeline de montage |
 | La boîte à outils du cinéaste | Mes compétences et mes langues |
 | Distribution | Les rôles que j'ai tenus, avec leur preuve |
@@ -43,7 +44,7 @@ La page 404 s'appelle « Scène coupée au montage ». Et il reste une scène ca
 | | |
 |---|---|
 | Framework | [Astro](https://astro.build) 7, TypeScript |
-| Animation | GSAP, Lenis (scroll fluide), OGL (WebGL) |
+| Animation | GSAP, Lenis (scroll fluide) |
 | Images | Satori + Sharp (images de partage), Fontsource (Jost, Besley) |
 | Outils | Playwright (captures et mesures de performance) |
 | Hébergement | GitHub Pages, déployé par GitHub Actions à chaque push sur `main` |
@@ -66,6 +67,9 @@ Tout le contenu est séparé du code :
 |---|---|
 | `src/content/experiences/*.yaml` | Une expérience par fichier (école, stage, association…) |
 | `src/content/projects/*.yaml` | Un projet par fichier |
+| `src/assets/photos/` | Photos : `portrait`, `cinema`, `escalade`, `randonnee`, `football`, `ski` (.jpg) |
+| `src/assets/experiences/<nom>/` | Photos d'une expérience, nommées comme dans son fichier YAML |
+| `public/cv.pdf` | Le CV à télécharger (sans ce fichier, les boutons sont masqués) |
 | `src/content/entreprises.yaml` | Les liens personnalisés `?pour=` |
 | `src/i18n/fr.json`, `en.json` | Tous les textes de l'interface |
 | `src/data/profile.json` | Contacts et outils |

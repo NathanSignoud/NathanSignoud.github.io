@@ -41,7 +41,7 @@ export function initTrailers() {
     const slide = gsap.to(track, {
       x: () => -distance(),
       ease: 'none',
-      scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 0.8, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + distance() * 0.6, pin: true, scrub: 0.4, invalidateOnRefresh: true },
     });
     panels.forEach((p) => {
       gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 60%', onEnter: () => p.classList.add('play') } });

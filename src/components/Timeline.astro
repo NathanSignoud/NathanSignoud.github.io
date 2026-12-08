@@ -40,6 +40,11 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
       <p class="seq">{t.seq}</p>
       <h2 id="tl-title" class="h-sec">{t.title}</h2>
       <p class="lede">{t.lede}</p>
+      <div class="nav" role="group" aria-label={t.chapter}>
+        <button type="button" class="chip" data-tl-go="-1"><span aria-hidden="true">←</span><span class="sr-only">{t.prev}</span></button>
+        <span data-tl-count></span>
+        <button type="button" class="chip" data-tl-go="1"><span aria-hidden="true">→</span><span class="sr-only">{t.nextStop}</span></button>
+      </div>
     </header>
 
     <div class="window" data-window aria-hidden="true">
@@ -78,11 +83,11 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
             <a class="open" href={experiencePath(lang, s.id)}>{open}</a>
             {s.data[lang].points.length > 0 && (
               <ul>{s.data[lang].points.map((pt) => (
-                <li>{pt.split(/\[(.+?)\]/).map((part, k) => (k % 2 ? <span class="count" data-count={part.replace(/\D/g, '')}>{part}</span> : part))}</li>
+                <li><span class="pt">{pt.split(/\[(.+?)\]/).map((part, k) => (k % 2 ? <span class="count" data-count={part.replace(/\D/g, '')}>{part}</span> : part))}</span></li>
               ))}</ul>
             )}
           </div>
-          <Frames slug={s.id} photos={s.data.photos} lang={lang} soon={t.photoSoon}
+          <Frames slug={s.id} photos={s.data.photos} lang={lang}
             fallback={s.data.place ? `${s.data.org}, ${s.data.place}` : s.data.org}
             tc={s.data.start.replace('-', ':')} />
         </li>
@@ -169,17 +174,22 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   }
   .cta:hover { background: var(--blanc); }
 
+  .nav { display: none; }
+
   /* version animée (ordinateur) : la scène s'épingle, les pistes défilent sous la tête de lecture */
   :global(.is-scrub) .stage {
     height: 100svh; box-sizing: border-box; display: grid; grid-template-rows: auto max-content 1fr; padding-block: clamp(4.5rem, 10vh, 6rem) calc(3vh + 2rem); /* la barre de pellicule occupe le bas */
   }
   :global(.is-scrub) .lede { display: none; }
   :global(.is-scrub) .h-sec { font-size: clamp(2.6rem, 6vw, 5.5rem); }
-  :global(.is-scrub) .window { margin-inline: calc(var(--pad) * -1); }
-  :global(.is-scrub) .tracks { --row: 2.3rem; width: calc(84 * 46px); will-change: transform; }
+  :global(.is-scrub) .head { position: relative; }
+  :global(.is-scrub) .nav { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.9rem; font: 700 1rem/1 var(--jost); font-variant-numeric: tabular-nums; }
+  .nav .chip[disabled] { opacity: 0.35; cursor: default; background: var(--blanc); }
+  :global(.is-scrub) .window { margin: clamp(0.8rem, 3vh, 2.6rem) calc(var(--pad) * -1); }
+  :global(.is-scrub) .tracks { --row: clamp(1.5rem, 4.1vh, 2.3rem); width: calc(84 * 46px); will-change: transform; }
   :global(.is-scrub) .track { margin-top: 0.5rem; }
   :global(.is-scrub) .track-name { display: none; }
-  :global(.is-scrub) .clip { transition: translate 0.35s, filter 0.35s; filter: drop-shadow(0 0 0 transparent); }
+  :global(.is-scrub) .clip { cursor: pointer; transition: translate 0.35s, filter 0.35s; filter: drop-shadow(0 0 0 transparent); }
   :global(.is-scrub) .clip.on { translate: 0 -5px; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.6)); }
   :global(.is-scrub) .clip-name { display: block; padding: 0 0.6rem; font: 700 0.85rem/calc(var(--row) - 3px) var(--jost); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   :global(.is-scrub) .playhead { display: block; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--rouge); }
@@ -202,13 +212,20 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   /* la fiche doit tenir dans l'écran : sur les écrans moyens, deux points au plus (le reste est sur la page détaillée) */
   @media (max-height: 1000px) {
     :global(.is-scrub) .card ul li:nth-child(n + 3) { display: none; }
-    :global(.is-scrub) .card ul li { max-height: calc(2 * 1.65em); overflow: hidden; } /* deux lignes au plus, puces conservées */
+    :global(.is-scrub) .pt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   }
   @media (max-height: 860px) {
     :global(.is-scrub) .h-sec { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
     :global(.is-scrub) .track { margin-top: 0.35rem; }
   }
+  @media (max-height: 800px) {
+    :global(.is-scrub) .seq { display: none; }
+    :global(.is-scrub) .cards { padding-top: 0; }
+  }
   @media (max-height: 760px) {
+    :global(.is-scrub) .card ul li:nth-child(n + 2) { display: none; }
+  }
+  @media (max-height: 640px) {
     :global(.is-scrub) .card ul { display: none; }
   }
 </style>

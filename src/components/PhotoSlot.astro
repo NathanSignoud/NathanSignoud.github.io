@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
 
 interface Props {
   /** nom du fichier attendu dans src/assets/photos/, sans extension */
@@ -13,9 +14,7 @@ interface Props {
 }
 const { name, alt, label, class: cls, style, sizes = '(min-width: 768px) 40vw, 90vw' } = Astro.props;
 
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
-const found = Object.entries(photos).find(([path]) => path.split('/').pop()!.replace(/\.\w+$/, '') === name);
-const img = found?.[1].default;
+const img = photo(name);
 ---
 <div class:list={['slot', cls, { empty: !img }]} style={style}>
   {img ? (

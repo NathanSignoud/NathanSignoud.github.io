@@ -14,7 +14,7 @@ export function initReperages() {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: wide
-        ? { trigger: root, start: 'top top', end: '+=120%', pin: true, scrub: 0.6 }
+        ? { trigger: root, start: 'top top', end: '+=70%', pin: true, scrub: 0.4 }
         : { trigger: root.querySelector('.map'), start: 'top 75%', end: 'bottom 40%', scrub: 0.6 },
     });
     tl.from(places[0], { autoAlpha: 0, scale: 0.6, duration: 0.3 });

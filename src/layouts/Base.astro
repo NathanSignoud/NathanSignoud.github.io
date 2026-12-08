@@ -106,7 +106,7 @@ const ld = {
     <slot />
 
     <!-- scène cachée : le mini-jeu « Détecte les lampadaires » -->
-    <dialog id="egg" class="egg" aria-labelledby="egg-title"
+    <dialog id="egg" class="egg" data-lenis-prevent aria-labelledby="egg-title"
       data-lamp={t.egg.lamp} data-tag={t.egg.tag} data-final={t.egg.final} data-win={t.egg.win} data-lose={t.egg.lose} data-draw={t.egg.draw}>
       <div class="g-top">
         <p id="egg-title" class="egg-title">{t.egg.title}</p>
