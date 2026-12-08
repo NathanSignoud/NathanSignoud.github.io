@@ -75,12 +75,12 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
             <p class="when"><span class="tag">{t.tracks[s.data.track]}</span>{formatRange(lang, s.data.start, s.data.end)}</p>
             <h3>{s.data.org}{s.data.place && <span class="place">, {s.data.place}</span>}</h3>
             <p class="role">{s.data[lang].role}</p>
+            <a class="open" href={experiencePath(lang, s.id)}>{open}</a>
             {s.data[lang].points.length > 0 && (
               <ul>{s.data[lang].points.map((pt) => (
                 <li>{pt.split(/\[(.+?)\]/).map((part, k) => (k % 2 ? <span class="count" data-count={part.replace(/\D/g, '')}>{part}</span> : part))}</li>
               ))}</ul>
             )}
-            <a class="open" href={experiencePath(lang, s.id)}>{open}</a>
           </div>
           <Frames slug={s.id} photos={s.data.photos} lang={lang} soon={t.photoSoon}
             fallback={s.data.place ? `${s.data.org}, ${s.data.place}` : s.data.org}
@@ -160,7 +160,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   .card h3 { margin-top: 0.6rem; font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.1 var(--jost); }
   .place { font-weight: 400; }
   .role { margin-top: 0.4rem; font-style: italic; }
-  .open { display: inline-block; margin-top: 1rem; font: 700 0.95rem var(--jost); color: var(--c); text-underline-offset: 0.25em; }
+  .open { display: inline-block; margin-top: 0.5rem; font: 700 0.95rem var(--jost); color: var(--c); text-underline-offset: 0.25em; }
   .business .open { color: var(--blanc); }
   .card ul { margin-top: 0.8rem; padding-left: 1.1em; display: grid; gap: 0.4rem; }
   .cta {
@@ -171,7 +171,7 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
 
   /* version animée (ordinateur) : la scène s'épingle, les pistes défilent sous la tête de lecture */
   :global(.is-scrub) .stage {
-    height: 100svh; box-sizing: border-box; display: grid; grid-template-rows: auto max-content 1fr; padding-block: clamp(4.5rem, 10vh, 6rem) 3vh;
+    height: 100svh; box-sizing: border-box; display: grid; grid-template-rows: auto max-content 1fr; padding-block: clamp(4.5rem, 10vh, 6rem) calc(3vh + 2rem); /* la barre de pellicule occupe le bas */
   }
   :global(.is-scrub) .lede { display: none; }
   :global(.is-scrub) .h-sec { font-size: clamp(2.6rem, 6vw, 5.5rem); }
@@ -190,6 +190,8 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
   :global(.is-scrub) .cards { display: grid; align-items: start; padding-top: 1rem; }
   :global(.is-scrub) .card { grid-area: 1 / 1; opacity: 0; translate: 0 1.2rem; transition: opacity 0.45s, translate 0.45s; }
   :global(.is-scrub) .card.on { opacity: 1; translate: 0 0; }
+  /* les fiches cachées restent empilées par-dessus : elles ne doivent pas intercepter les clics */
+  :global(.is-scrub) .card:not(.on) { pointer-events: none; }
   /* les photogrammes se dévoilent l'un après l'autre et dérivent un peu entre deux crans */
   :global(.is-scrub) .card :global(.frame) {
     clip-path: inset(0 0 100% 0);
@@ -197,6 +199,15 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
     transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1) calc(0.15s + var(--i) * 0.14s);
   }
   :global(.is-scrub) .card.on :global(.frame) { clip-path: inset(0 -20px); }
+  /* la fiche doit tenir dans l'écran : sur les écrans moyens, deux points au plus (le reste est sur la page détaillée) */
+  @media (max-height: 1000px) {
+    :global(.is-scrub) .card ul li:nth-child(n + 3) { display: none; }
+    :global(.is-scrub) .card ul li { max-height: calc(2 * 1.65em); overflow: hidden; } /* deux lignes au plus, puces conservées */
+  }
+  @media (max-height: 860px) {
+    :global(.is-scrub) .h-sec { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+    :global(.is-scrub) .track { margin-top: 0.35rem; }
+  }
   @media (max-height: 760px) {
     :global(.is-scrub) .card ul { display: none; }
   }
