@@ -7,24 +7,29 @@ place: Paris
 # Tant qu'un fichier manque, rien ne s'affiche à sa place.
 # Page détaillée (/parcours/<nom du fichier>/) : rubriques toutes optionnelles, une rubrique vide n'est pas affichée.
 #   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
+#                    videos: [{ youtube: <11 caractères>, poster: photo.jpg, start: 0, end: 30, title: { fr: ..., en: ... } }]
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
-stack: [Emelia, HubSpot]
+stack: [HubSpot, Emelia, LinkedIn]
 
 photos:
-  - src: 1.jpg
-  - src: 2.jpg
+  - src: campagne.jpg
+    caption: { fr: Une campagne dans Emelia, en: A campaign in Emelia }
 
 fr:
   role: Développement commercial
   points:
-    - Prospection B2B et échanges directs avec les prospects.
+    - Prospection B2B de nouveaux marchés et échanges directs avec les prospects.
     - Campagnes e-mail et LinkedIn avec Emelia.
     - Suivi dans le CRM HubSpot.
+  learned:
+    - Comprendre ce qu'attend un client avant de parler technique.
 
 en:
   role: Business development
   points:
-    - B2B prospecting and direct conversations with prospects.
+    - B2B prospecting in new markets and direct conversations with prospects.
     - Email and LinkedIn campaigns with Emelia.
     - Pipeline tracking in the HubSpot CRM.
+  learned:
+    - Understanding what a client expects before talking tech.

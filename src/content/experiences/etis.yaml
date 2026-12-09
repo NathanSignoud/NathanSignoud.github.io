@@ -9,23 +9,29 @@ place: Cergy
 #   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
-stack: [React, Node.js, Express, MongoDB, JWT, LLaMA 3, Flask]
+stack: [React, Node.js, Express, MongoDB, JWT, LLaMA 3, Flask, RGPD (GDPR), ICNP]
 links: [{ label: GitHub, url: https://github.com/NathanSignoud/consent-portal }]
 
 photos:
-  - src: 1.jpg
-  - src: 2.jpg
+  - src: portail.jpg
+    caption: { fr: "Le portail, côté soignant", en: "The portal, caregiver side" }
 
 fr:
   role: Stagiaire ingénieur IA & full-stack
+  context: "Un portail de consentement médical conçu de bout en bout, pour la Fondation Léonie Chaptal."
   points:
     - "Un portail de consentement médical : React, Node.js/Express, MongoDB, JWT."
-    - LLaMA 3, branché via une API Flask, pour résumer et traduire les documents médicaux selon le profil du patient.
+    - LLaMA 3, branché via une API Flask que j'ai développée, pour résumer et traduire les documents médicaux selon le profil du patient.
     - Anonymisation des données conforme au RGPD et normalisation des soins selon l'ICNP.
+  learned:
+    - "L'IA générative au service d'un vrai besoin métier. En santé, la conformité des données compte autant que le modèle."
 
 en:
   role: AI & full-stack engineering intern
+  context: "A medical consent portal built end to end, for the Fondation Léonie Chaptal."
   points:
     - "A medical consent portal: React, Node.js/Express, MongoDB, JWT."
-    - LLaMA 3, served through a Flask API, to summarise and translate medical documents for each patient's profile.
+    - LLaMA 3, served through a Flask API I built, to summarise and translate medical documents for each patient's profile.
     - GDPR-compliant data anonymisation and care normalisation following the ICNP.
+  learned:
+    - "Generative AI serving a real business need. In healthcare, data compliance matters as much as the model."

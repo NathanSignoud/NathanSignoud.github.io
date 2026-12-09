@@ -58,6 +58,10 @@ const experiences = defineCollection({
     place: z.string().nullish(),
     stack: z.array(z.string()).default([]),
     video: z.string().nullish(), // ex. /videos/velotech.mp4 (fichier dans public/videos/)
+    // extraits YouTube ; poster = une photo du dossier de l'expérience
+    videos: z
+      .array(z.object({ youtube: z.string().regex(/^[\w-]{11}$/), poster: z.string(), start: z.number().default(0), end: z.number().nullish(), title: localized }))
+      .default([]),
     links,
     // fichiers dans src/assets/experiences/<nom du fichier YAML>/ ; absents = rien ne s'affiche
     photos: z

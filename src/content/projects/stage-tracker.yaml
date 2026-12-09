@@ -13,7 +13,7 @@ video:
 fr:
   title: Stage Tracker
   tagline: Chercher un stage est un métier. Autant avoir l'outil.
-  context: Projet personnel, en ligne sur invitation.
+  context: Projet personnel, en ligne sur invitation. Pensé pour que mes amis s'en servent aussi, chacun de son côté.
   points:
     - "Un site pour suivre ses candidatures : tableau Kanban, relances automatiques, agenda, préparation d'entretien."
     - Un bouton dans le navigateur pré-remplit la candidature à partir de l'offre.
@@ -22,7 +22,7 @@ fr:
 en:
   title: Stage Tracker
   tagline: Finding an internship is a job. Might as well have the right tool.
-  context: Personal project, online by invitation. “Stage” is French for internship.
+  context: Personal project, online by invitation, built so my friends can use it too. “Stage” is French for internship.
   points:
     - "A site to track applications: Kanban board, automatic follow-ups, calendar, interview prep."
     - A browser button pre-fills an application straight from the job offer.

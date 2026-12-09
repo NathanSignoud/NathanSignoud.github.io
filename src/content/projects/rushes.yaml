@@ -13,7 +13,7 @@ video:
 fr:
   title: Rushes
   tagline: Un village d'IA vit sa vie. D'autres IA en font une série.
-  context: Projet personnel, inspiré des « Generative Agents » de Stanford (2023).
+  context: Projet personnel pour apprendre l'IA agentique, inspiré des « Generative Agents » de Stanford (2023).
   points:
     - "Cinq habitants joués par un LLM, avec chacun son caractère, ses souvenirs et ses secrets. Personne n'écrit l'histoire à l'avance."
     - "Une salle d'écriture d'agents en tire des épisodes : scénariste, public test, vérificateur, monteur, metteur en scène."
@@ -24,7 +24,7 @@ fr:
 en:
   title: Rushes
   tagline: A village of AIs goes about its life. Other AIs turn it into a series.
-  context: Personal project, inspired by Stanford's “Generative Agents” (2023).
+  context: Personal project to learn agentic AI, inspired by Stanford's “Generative Agents” (2023).
   points:
     - "Five villagers played by an LLM, each with a temper, memories and secrets. Nobody writes the story in advance."
     - "A writers' room of agents turns it into episodes: screenwriter, test audience, fact-checker, editor, director."

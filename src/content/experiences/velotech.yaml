@@ -9,11 +9,25 @@ place: Amsterdam
 #   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
-stack: [YOLOv8, Roboflow, PyTorch]
+stack: [Python, YOLOv8, Roboflow, PyTorch]
+# extraits YouTube : start et end en secondes ; rien n'est chargé chez YouTube avant le clic
+videos:
+  - youtube: 0m6homDt6Sc
+    poster: lampadaires.jpg
+    start: 0
+    end: 24
+    title: { fr: La détection des lampadaires, en: Street lamp detection }
+  - youtube: n7ktMb31UgE
+    poster: marquages.jpg
+    start: 7
+    end: 18
+    title: { fr: La détection des marquages au sol, en: Road marking detection }
 
 photos:
-  - src: 1.jpg
-  - src: 2.jpg
+  - src: lampadaires.jpg
+    caption: { fr: Détection des lampadaires, en: Street lamp detection }
+  - src: marquages.jpg
+    caption: { fr: Détection des marquages au sol, en: Road marking detection }
 
 fr:
   role: Stagiaire Data & Computer Vision, dans une start-up de 7 personnes, en anglais
@@ -29,6 +43,9 @@ fr:
     - "Prise 2 : un guide d'annotation, des freelances pour annoter, un contrôle qualité sur leur travail."
     - Un algorithme qui choisit la meilleure image grâce à la profondeur d'une caméra stéréo.
     - Rédaction du cahier des charges et recrutement d'un freelance.
+  learned:
+    - Un modèle vaut ce que valent ses données.
+    - L'autonomie en start-up, et en anglais.
 
 en:
   role: Data & Computer Vision intern in a 7-person start-up, working in English
@@ -44,3 +61,6 @@ en:
     - "Take 2: an annotation guide, freelancers to annotate, quality control on their work."
     - An algorithm that picks the best image using depth from a stereo camera.
     - Wrote the specifications and recruited a freelancer.
+  learned:
+    - A model is only as good as its data.
+    - Working on my own in a start-up, and in English.

@@ -16,8 +16,10 @@ interface Props {
   fallback: string;
   /** timecode de base, ex. 2024:06 */
   tc: string;
+  /** sans photo : une amorce de pellicule à la place */
+  leader?: boolean;
 }
-const { slug, photos, lang, fallback, tc } = Astro.props;
+const { slug, photos, lang, fallback, tc, leader = false } = Astro.props;
 // une photo annoncée dans le YAML mais pas encore déposée n'est pas affichée
 const shown = experiencePhotos(slug, photos);
 ---
@@ -36,6 +38,22 @@ const shown = experiencePhotos(slug, photos);
     })}
   </div>
 )}
+{shown.length === 0 && leader && (
+  <div class="frames" aria-hidden="true">
+    <figure class="frame" style="--i:0">
+      <div class="pic">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="200" fill="var(--c, #ffd21f)" />
+          <path d="M150 100V-100A200 200 0 0 1 350 100Z" fill="#0d0d0d" opacity="0.16" />
+          <path d="M0 100H300M150 0V200" stroke="#0d0d0d" stroke-width="2" opacity="0.6" />
+          <g fill="none" stroke="#0d0d0d" stroke-width="5"><circle cx="150" cy="100" r="86" /><circle cx="150" cy="100" r="72" /></g>
+          <text x="150" y="119" text-anchor="middle" font-family="Jost Variable, sans-serif" font-size="52" font-weight="800" fill="#0d0d0d">{tc.slice(0, 4)}</text>
+        </svg>
+      </div>
+      <figcaption><span class="tc">{tc} / 01</span> <span>{fallback}</span></figcaption>
+    </figure>
+  </div>
+)}
 
 <style>
   .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
@@ -50,6 +68,8 @@ const shown = experiencePhotos(slug, photos);
   }
   .frame:nth-child(2) { margin-top: 1.6rem; }
   .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #2a2622; }
+  .pic svg { display: block; width: 100%; height: 100%; }
+  .frames:has(.frame:only-child) { grid-template-columns: minmax(0, 24rem); }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
   /* téléphone : un carrousel qu'on fait glisser au pouce */
   @media (max-width: 899px) {

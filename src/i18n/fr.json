@@ -85,21 +85,20 @@
     "lede": "Ce qui se passe quand la caméra ne tourne pas. Du cinéma, donc assis. Puis de l'escalade et de la randonnée, pour compenser.",
     "cinema": {
       "title": "Cinéma et audiovisuel",
-      "text": "D'où ce site en forme de film. Au cas où ce n'était pas clair.",
-      "photo": "Photo à venir : cinéma",
-      "alt": "Nathan sur un tournage"
+      "text": "D'où ce site en forme de film. Sur la pellicule : Shining, La vie est belle, Mulholland Drive et Arco.",
+      "alt": "Une pellicule de quatre films en papier découpé : Shining, La vie est belle, Mulholland Drive et Arco"
     },
     "climb": {
       "title": "Escalade, en bloc",
       "text": "Un problème, plusieurs essais, et ça finit par passer. Un peu comme l'entraînement d'un modèle.",
       "photo": "Photo à venir : escalade",
-      "alt": "Nathan en escalade"
+      "alt": "Nathan au pied d'une falaise"
     },
     "hike": {
       "title": "Randonnée",
       "text": "Pour couper le Wi-Fi de plein gré.",
       "photo": "Photo à venir : randonnée",
-      "alt": "Nathan en randonnée"
+      "alt": "Nathan sur une crête, face à la montagne"
     },
     "chapter": "Hors champ",
     "seq": "Séquence 3. Hors champ"
@@ -111,26 +110,25 @@
     "lede": "Une pause entre les projets et le parcours. Popcorn non fourni.",
     "foot": {
       "title": "Football",
-      "text": "Un sport d'équipe où tout le monde a un avis. Bon entraînement pour les réunions.",
-      "alt": "Nathan au football"
+      "text": "Grand fan, côté Paris Saint-Germain et FC Annecy. Un sport d'équipe où tout le monde a un avis : bon entraînement pour les réunions."
     },
     "ski": {
       "title": "Ski",
       "text": "La randonnée, mais avec de l'élan.",
-      "alt": "Nathan au ski"
+      "alt": "Nathan à skis, face aux montagnes"
     }
   },
   "projects": {
     "seq": "Séquence 4b. À l'affiche",
     "title": "À l'affiche",
-    "lede": "Chaque affiche ouvre la page détaillée du projet.",
+    "lede": "Les projets en version longue. Chaque affiche ouvre sa fiche complète.",
     "wip": "En tournage",
-    "open": "Bande-annonce",
+    "open": "Voir la fiche",
     "chapter": "Projets",
     "pick": "Sélection pour {nom}"
   },
   "project": {
-    "label": "Bande-annonce",
+    "label": "À l'affiche",
     "synopsis": "Synopsis",
     "credits": "Au générique",
     "status": "En tournage : ce projet est en cours.",
@@ -138,7 +136,8 @@
     "demo": "Voir la démo",
     "media": "Images du tournage",
     "all": "Toutes les affiches",
-    "next": "Projet suivant"
+    "next": "Projet suivant",
+    "statusDone": "Au cinéma : ce projet est terminé."
   },
   "timeline": {
     "seq": "Séquence 5. Parcours",
@@ -153,7 +152,7 @@
       "when": "Mai 2027",
       "title": "Plan suivant",
       "role": "Stage de fin d'études, six mois",
-      "text": "En IA, en conseil tech ou en transformation digitale. En Île-de-France, en Haute-Savoie ou à Genève.",
+      "text": "En IA (LLM, IA générative, NLP, computer vision, évaluation de modèles), ou en conseil tech avec un vrai contenu IA. En Île-de-France, en Haute-Savoie ou à Genève.",
       "cta": "Proposer le tournage",
       "shoot": "À tourner"
     },
@@ -271,8 +270,8 @@
     "chapter": "Bandes-annonces",
     "seq": "Séquence 4a. Bandes-annonces",
     "title": "Bandes-annonces",
-    "lede": "Trois projets, trois extraits. Le film complet est sur l'affiche de chacun.",
-    "full": "Voir la bande-annonce complète",
+    "lede": "Trois extraits à jouer tout de suite. Les fiches complètes sont à l'affiche, juste après.",
+    "full": "Voir la fiche complète",
     "suspect": {
       "title": "Jeu d'enquête à personnages IA",
       "room": "Salle d'interrogatoire",
@@ -291,19 +290,19 @@
           "Le café. Trois tasses. C'est tout ce que j'avoue."
         ]
       ],
-      "note": "Interrogatoire écrit pour cette bande-annonce. Dans le jeu, c'est un LLM fine-tuné avec QLoRA qui répond, sans sortir de son personnage."
+      "note": "Extrait écrit pour la bande-annonce. Dans le jeu, c'est un LLM qui répond."
     },
     "voice": {
       "title": "Assistant vocal hors ligne",
       "listen": "Écoute…",
       "heard": "« Comment protéger mes cultures pendant la saison sèche ? »",
       "found": "Vidéo la plus proche trouvée, parmi plus de 350.",
-      "note": "Exemple illustratif. Whisper transcrit la question, Sentence-BERT et FAISS cherchent la bonne vidéo. Sans réseau."
+      "note": "Extrait illustratif. Le vrai assistant marche sans réseau."
     },
     "signs": {
       "title": "Panneaux de signalisation",
-      "box": "panneau ?",
-      "note": "Un pipeline en deux étapes avec YOLOv8, détecter puis classer."
+      "box": "panneau",
+      "note": "Repérer le panneau, puis dire lequel c'est."
     }
   },
   "short": {
@@ -328,6 +327,7 @@
     "lede": "Ce que je sais utiliser.",
     "groups": {
       "ai": "IA et data",
+      "web": "Web, API et conformité",
       "business": "Business",
       "methods": "Méthodes"
     },
@@ -406,7 +406,8 @@
     "back": "Retour à la frise",
     "open": "Voir la page détaillée",
     "navLabel": "Pages voisines",
-    "newTab": "(s'ouvre dans un nouvel onglet)"
+    "newTab": "(s'ouvre dans un nouvel onglet)",
+    "play": "Lire la vidéo (YouTube)"
   },
   "form": {
     "title": "Écrire un message",

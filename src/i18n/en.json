@@ -85,21 +85,20 @@
     "lede": "What happens when the camera isn't rolling. Cinema, so sitting down. Then bouldering and hiking, to make up for it.",
     "cinema": {
       "title": "Film and video",
-      "text": "Hence a website shaped like a film. In case that wasn't clear.",
-      "photo": "Photo to come: cinema",
-      "alt": "Nathan on a film shoot"
+      "text": "Hence a website shaped like a film. On the reel: The Shining, Life Is Beautiful, Mulholland Drive and Arco.",
+      "alt": "A film strip of four paper-cut films: The Shining, Life Is Beautiful, Mulholland Drive and Arco"
     },
     "climb": {
       "title": "Bouldering",
       "text": "One problem, several attempts, and eventually it goes. A bit like training a model.",
       "photo": "Photo to come: climbing",
-      "alt": "Nathan bouldering"
+      "alt": "Nathan at the foot of a cliff"
     },
     "hike": {
       "title": "Hiking",
       "text": "To switch off the Wi-Fi, willingly.",
       "photo": "Photo to come: hiking",
-      "alt": "Nathan hiking"
+      "alt": "Nathan on a ridge, facing the mountain"
     },
     "chapter": "Off screen",
     "seq": "Sequence 3. Off screen"
@@ -111,26 +110,25 @@
     "lede": "A break between the projects and the experience. Popcorn not included.",
     "foot": {
       "title": "Football",
-      "text": "A team sport where everyone has an opinion. Good training for meetings.",
-      "alt": "Nathan playing football"
+      "text": "A big fan, of Paris Saint-Germain and FC Annecy. A team sport where everyone has an opinion: good training for meetings."
     },
     "ski": {
       "title": "Skiing",
       "text": "Like hiking, but with momentum.",
-      "alt": "Nathan skiing"
+      "alt": "Nathan on skis, facing the mountains"
     }
   },
   "projects": {
     "seq": "Sequence 4b. Now showing",
     "title": "Now showing",
-    "lede": "Each poster opens the project's detailed page.",
+    "lede": "The projects, in the long cut. Each poster opens its full page.",
     "wip": "Now filming",
-    "open": "Trailer",
+    "open": "Open",
     "chapter": "Projects",
     "pick": "Picked for {nom}"
   },
   "project": {
-    "label": "Trailer",
+    "label": "Now showing",
     "synopsis": "Synopsis",
     "credits": "Credits",
     "status": "Now filming: this project is in progress.",
@@ -138,7 +136,8 @@
     "demo": "See the demo",
     "media": "Behind the scenes",
     "all": "All posters",
-    "next": "Next project"
+    "next": "Next project",
+    "statusDone": "In theatres: this project is finished."
   },
   "timeline": {
     "seq": "Sequence 5. Experience",
@@ -153,7 +152,7 @@
       "when": "May 2027",
       "title": "Next shot",
       "role": "Six-month end-of-studies internship",
-      "text": "In AI, tech consulting or digital transformation. In the Paris region, Haute-Savoie or Geneva.",
+      "text": "In AI (LLMs, generative AI, NLP, computer vision, model evaluation), or in tech consulting with real AI work. In the Paris region, Haute-Savoie or Geneva.",
       "cta": "Pitch the shoot",
       "shoot": "To be shot"
     },
@@ -271,8 +270,8 @@
     "chapter": "Trailers",
     "seq": "Sequence 4a. Trailers",
     "title": "Trailers",
-    "lede": "Three projects, three clips. The full film is on each one's poster.",
-    "full": "See the full trailer",
+    "lede": "Three clips to play right now. The full pages are on the posters, right after.",
+    "full": "See the full page",
     "suspect": {
       "title": "AI-character detective game",
       "room": "Interrogation room",
@@ -291,19 +290,19 @@
           "Coffee. Three cups. That's all I'm admitting to."
         ]
       ],
-      "note": "Interrogation written for this trailer. In the game, an LLM fine-tuned with QLoRA answers, without breaking character."
+      "note": "Clip written for the trailer. In the game, an LLM answers."
     },
     "voice": {
       "title": "Offline voice assistant",
       "listen": "Listening…",
       "heard": "“How do I protect my crops during the dry season?”",
       "found": "Closest video found, out of more than 350.",
-      "note": "Illustrative example. Whisper transcribes the question, Sentence-BERT and FAISS find the right video. No network needed."
+      "note": "Illustrative clip. The real assistant works offline."
     },
     "signs": {
       "title": "Traffic signs",
-      "box": "sign?",
-      "note": "A two-stage pipeline with YOLOv8, detect then classify."
+      "box": "sign",
+      "note": "Spot the sign, then say which one it is."
     }
   },
   "short": {
@@ -328,6 +327,7 @@
     "lede": "What I know how to use.",
     "groups": {
       "ai": "AI and data",
+      "web": "Web, APIs and compliance",
       "business": "Business",
       "methods": "Methods"
     },
@@ -406,7 +406,8 @@
     "back": "Back to the timeline",
     "open": "See the detailed page",
     "navLabel": "Neighbouring pages",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "play": "Play the video (YouTube)"
   },
   "form": {
     "title": "Send a message",

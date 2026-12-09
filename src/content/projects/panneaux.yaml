@@ -2,7 +2,7 @@ order: 4
 status: done
 motif: panneaux
 color: noir
-stack: [YOLOv8]
+stack: [Python, PyTorch, YOLOv8]
 
 # Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
 github:

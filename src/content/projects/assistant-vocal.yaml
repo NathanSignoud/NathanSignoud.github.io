@@ -2,7 +2,7 @@ order: 2
 status: done
 motif: voix
 color: jaune
-stack: [Whisper, Vosk, Wav2Vec2, Sentence-BERT, FAISS]
+stack: [Python, Whisper, Vosk, Wav2Vec2, Sentence-BERT, FAISS]
 
 # Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
 github: https://github.com/NathanSignoud/Audio-retranscition-AI-Benchmark

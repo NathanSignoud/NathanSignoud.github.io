@@ -15,6 +15,8 @@
       "LLaMA 3",
       "Fine-tuning QLoRA",
       "Whisper",
+      "Vosk",
+      "Wav2Vec2",
       "Sentence-BERT",
       "FAISS",
       "Gradio",
@@ -22,18 +24,54 @@
       "Scala",
       "Java"
     ],
+    "web": {
+      "fr": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT",
+        "Flask",
+        "API REST",
+        "Git",
+        "GitHub",
+        "RGPD",
+        "ICNP"
+      ],
+      "en": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT",
+        "Flask",
+        "REST APIs",
+        "Git",
+        "GitHub",
+        "GDPR",
+        "ICNP"
+      ]
+    },
     "business": {
       "fr": [
         "HubSpot",
         "Emelia",
         "Modélisation Excel",
-        "Prospection B2B"
+        "Prospection B2B",
+        "Canva",
+        "Gantt",
+        "Trello",
+        "Normes RSE"
       ],
       "en": [
         "HubSpot",
         "Emelia",
         "Excel modelling",
-        "B2B prospecting"
+        "B2B prospecting",
+        "Canva",
+        "Gantt",
+        "Trello",
+        "CSR standards"
       ]
     },
     "methods": {

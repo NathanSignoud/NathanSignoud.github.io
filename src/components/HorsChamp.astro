@@ -1,6 +1,6 @@
 ---
 import PhotoSlot from './PhotoSlot.astro';
-import { cutCircle, cutPolygon, cutRect, cutStrip } from '../lib/paper';
+import { cutCircle, cutCircleAt, cutPath, cutPolygon, cutRect, cutStrip } from '../lib/paper';
 import type { Dict } from '../lib/i18n';
 
 interface Props {
@@ -37,10 +37,38 @@ const holds = [
       <i class="cut reel small" data-piece style={`clip-path:${cutCircle(32)}`} aria-hidden="true">
         {holes.map((h) => <i class="hole" style={`left:${h.x}%;top:${h.y}%`}></i>)}
       </i>
-      <div class="film" data-piece style={`clip-path:${cutStrip(33, 40, 2)}`}>
-        <i class="frame" aria-hidden="true"></i>
-        <PhotoSlot name="cinema" alt={t.cinema.alt} label={t.cinema.photo} class="frame photo" />
-        <i class="frame" aria-hidden="true"></i>
+      <div class="film" data-piece role="img" aria-label={t.cinema.alt} style={`clip-path:${cutStrip(33, 40, 2)}`}>
+        {/* Shining : la porte défoncée */}
+        <svg class="frame" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="90" fill="#dc2227" />
+          <path d={cutPath(71, [[18, 4], [102, 4], [102, 94], [18, 94]], 4, 0.8)} fill="#fafaf5" />
+          <path d="M39 4V90M60 4V90M81 4V90" stroke="#0d0d0d" stroke-width="1.5" opacity="0.35" />
+          <path d="M36 34L52 22L58 30L72 18L86 38L78 48L84 62L64 58L54 68L48 56L34 52L42 44Z" fill="#0d0d0d" />
+          <circle cx="54" cy="43" r="5.5" fill="#fafaf5" /><circle cx="70" cy="42" r="5.5" fill="#fafaf5" />
+          <circle cx="55.5" cy="44" r="2.2" fill="#0d0d0d" /><circle cx="68.5" cy="43" r="2.2" fill="#0d0d0d" />
+        </svg>
+        {/* La vie est belle : le vélo */}
+        <svg class="frame" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="90" fill="#ffd21f" />
+          <path d={cutCircleAt(72, 92, 22, 12)} fill="#dc2227" />
+          <g fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="36" cy="62" r="17" /><circle cx="84" cy="62" r="17" />
+            <path d="M36 62L50 38H76L60 62ZM50 38L60 62M84 62L74 30H82M44 34H55" />
+          </g>
+        </svg>
+        {/* Mulholland Drive : la route, la nuit */}
+        <svg class="frame" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="90" fill="#1b3fcf" />
+          <path d={cutCircleAt(74, 94, 16, 8)} fill="#fafaf5" />
+          <path d={cutPath(73, [[-4, 52], [34, 30], [70, 44], [124, 28], [124, 94], [-4, 94]], 6, 1)} fill="#0d0d0d" />
+          <path d="M30 92C44 78 84 80 74 66S42 62 54 52S70 48 72 44" fill="none" stroke="#fafaf5" stroke-width="5" />
+          <circle cx="50" cy="77" r="3" fill="#ffd21f" /><circle cx="58" cy="77" r="3" fill="#ffd21f" />
+        </svg>
+        {/* Arco : l'arc-en-ciel */}
+        <svg class="frame" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="120" height="90" fill="#fafaf5" />
+          {['#dc2227', '#ffd21f', '#1b3fcf', '#fafaf5'].map((c, i) => <path d={cutCircleAt(75 + i, 60, 92, 68 - i * 15)} fill={c} />)}
+        </svg>
       </div>
     </div>
     <figcaption><h3>{t.cinema.title}</h3><p>{t.cinema.text}</p></figcaption>
@@ -89,7 +117,7 @@ const holds = [
   figcaption h3 { font: 700 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--jost); }
   figcaption p { margin-top: 0.4rem; }
 
-  /* cinéma : deux bobines et une pellicule dont une image attend une photo */
+  /* cinéma : deux bobines et une pellicule de quatre films */
   .cinema { grid-column: 7 / 13; grid-row: 1; align-self: end; rotate: -1.2deg; }
   .cinema .art { aspect-ratio: 16 / 9; background: var(--noir); }
   .reel { left: 6%; top: 7%; width: 27%; aspect-ratio: 1; background: var(--jaune); }
@@ -98,14 +126,13 @@ const holds = [
   .hole.hub { left: 50%; top: 50%; width: 11%; }
   .film {
     left: -2%; right: -2%; top: 53%; height: 40%;
-    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 3%; padding: 3.2% 3%;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4%; padding: 3.2% 3%;
     background:
       repeating-linear-gradient(90deg, var(--noir) 0 2.2%, transparent 2.2% 4.4%) 0 0.9% / 100% 9% no-repeat,
       repeating-linear-gradient(90deg, var(--noir) 0 2.2%, transparent 2.2% 4.4%) 0 99% / 100% 9% no-repeat,
       var(--blanc);
   }
-  .frame { position: relative; display: block; background: #26221f; margin-block: 4%; }
-  .film :global(.photo) { position: relative; }
+  .frame { display: block; width: 100%; height: 100%; min-height: 0; }
 
   /* escalade : le panneau est le mur, la photo un volume */
   .climb { grid-column: 1 / 6; grid-row: 2; rotate: 1.4deg; align-self: start; }

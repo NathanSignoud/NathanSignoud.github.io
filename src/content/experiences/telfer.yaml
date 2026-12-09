@@ -7,17 +7,27 @@ place: Ottawa
 # Tant qu'un fichier manque, rien ne s'affiche à sa place.
 # Page détaillée (/parcours/<nom du fichier>/) : rubriques toutes optionnelles, une rubrique vide n'est pas affichée.
 #   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
+#                    videos: [{ youtube: <11 caractères>, poster: photo.jpg, start: 0, end: 30, title: { fr: ..., en: ... } }]
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
+video: /videos/ottawa.mp4
 
 photos:
-  - src: 1.jpg
-  - src: 2.jpg
+  - src: ottawa.jpg
+    caption: { fr: Ottawa, en: Ottawa }
+  - src: quebec.jpg
+    caption: { fr: "Québec, mars 2026", en: "Quebec City, March 2026" }
 
 fr:
-  role: Échange académique
-  points: []
+  role: Échange académique, entre finance et code
+  points:
+    - Un semestre en anglais, à l'Université d'Ottawa.
+    - "Au programme : financial modeling, intrapreneurship, consumer behaviour, hands-on coding for business et system analysis."
+    - Et la découverte de la culture nord-américaine.
 
 en:
-  role: Academic exchange
-  points: []
+  role: Academic exchange, between finance and code
+  points:
+    - A semester in English at the University of Ottawa.
+    - "On the programme: financial modeling, intrapreneurship, consumer behaviour, hands-on coding for business and system analysis."
+    - And a first taste of North American culture.

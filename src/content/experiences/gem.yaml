@@ -7,17 +7,23 @@ place:
 # Tant qu'un fichier manque, rien ne s'affiche à sa place.
 # Page détaillée (/parcours/<nom du fichier>/) : rubriques toutes optionnelles, une rubrique vide n'est pas affichée.
 #   ici            : stack: [...], video: /videos/x.mp4, links: [{ label: ..., url: https://... }]
+#                    videos: [{ youtube: <11 caractères>, poster: photo.jpg, start: 0, end: 30, title: { fr: ..., en: ... } }]
 #   dans fr: / en: : context: ..., mission: ..., did: [...], results: [...], learned: [...]
 #   (sans did, la page reprend les points)
 
 photos:
-  - src: 1.jpg
-  - src: 2.jpg
+  - src: promo.jpg
+    caption: { fr: La promo, en: The class }
+  - src: groupe.jpg
 
 fr:
   role: Programme Grande École, English Track
-  points: []
+  points:
+    - Management, gestion de projet, stratégie, finance et droit.
+    - Transformation digitale et sustainability.
 
 en:
   role: Grande École Programme, English Track
-  points: []
+  points:
+    - Management, project management, strategy, finance and law.
+    - Digital transformation and sustainability.

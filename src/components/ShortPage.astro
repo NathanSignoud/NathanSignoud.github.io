@@ -18,6 +18,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const plain = (text: string) => text.replace(/\[(.+?)\]/g, '$1');
 const skills = [
   [t.toolbox.groups.ai, profile.skills.ai],
+  [t.toolbox.groups.web, profile.skills.web[lang]],
   [t.toolbox.groups.business, profile.skills.business[lang]],
   [t.toolbox.groups.methods, profile.skills.methods[lang]],
 ] as const;

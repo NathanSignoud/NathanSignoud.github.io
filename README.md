@@ -67,7 +67,7 @@ Tout le contenu est séparé du code :
 |---|---|
 | `src/content/experiences/*.yaml` | Une expérience par fichier (école, stage, association…) |
 | `src/content/projects/*.yaml` | Un projet par fichier |
-| `src/assets/photos/` | Photos : `portrait`, `cinema`, `escalade`, `randonnee`, `football`, `ski` (.jpg) |
+| `src/assets/photos/` | Photos : `portrait`, `escalade`, `randonnee`, `ski` (.jpg) |
 | `src/assets/experiences/<nom>/` | Photos d'une expérience, nommées comme dans son fichier YAML |
 | `public/cv.pdf` | Le CV à télécharger (sans ce fichier, les boutons sont masqués) |
 | `src/content/entreprises.yaml` | Les liens personnalisés `?pour=` |

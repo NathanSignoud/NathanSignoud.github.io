@@ -89,14 +89,14 @@ const tracks = (['school', 'tech', 'business'] as const).map((k) => {
           </div>
           <Frames slug={s.id} photos={s.data.photos} lang={lang}
             fallback={s.data.place ? `${s.data.org}, ${s.data.place}` : s.data.org}
-            tc={s.data.start.replace('-', ':')} />
+            tc={s.data.start.replace('-', ':')} leader />
         </li>
       ))}
       <li class="card next" data-stop={stops.length} data-m={NEXT.start}>
         <p class="when"><span class="tag">{t.next.title}</span>{t.next.when}</p>
         <h3>{t.next.role}</h3>
         <p class="role">{t.next.text}</p>
-        <a class="cta" href="#contact" data-magnetic>{t.next.cta}</a>
+        <a class="cta" href="#me-contacter" data-magnetic>{t.next.cta}</a>
         <figure class="todo-frame" aria-hidden="true"><div class="pic"><p>{t.next.shoot}</p></div></figure>
       </li>
     </ol>

@@ -31,7 +31,7 @@ const links = [
       <p class="seq">{t.project.label}</p>
       <h1 class="title">{txt.title}</h1>
       <p class="tag">{txt.tagline}</p>
-      {d.status === 'wip' && <p class="status">{t.project.status}</p>}
+      <p class="status">{d.status === 'wip' ? t.project.status : t.project.statusDone}</p>
 
       <DetailBody t={t.detail} context={txt.context} mission={txt.mission} did={txt.did ?? txt.points}
         results={txt.results} learned={txt.learned} stack={d.stack} links={links} />

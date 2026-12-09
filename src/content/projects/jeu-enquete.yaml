@@ -2,7 +2,7 @@ order: 1
 status: done          # done = terminé, wip = en cours (badge « En tournage »)
 motif: suspects       # dessin de l'affiche : suspects, voix, panneaux, village, terrain, kanban, ou vide pour une composition automatique
 color: rouge          # bleu, rouge, jaune, noir ou blanc
-stack: [LLM, Qwen3-4B, QLoRA, Gradio]
+stack: [Python, Qwen3-4B, QLoRA, Gradio]
 
 # Champs optionnels : laisse vide si tu n'as rien, l'affiche reste belle.
 github:               # ex. https://github.com/NathanSignoud/mon-projet
@@ -16,7 +16,7 @@ fr:
   context: Projet d'équipe de trois, pour le cours de NLP.
   points:
     - Fine-tuning QLoRA d'un LLM pour qu'il incarne des suspects cohérents.
-    - Une interface Gradio pour mener l'enquête.
+    - "Une interface Gradio pour mener l'enquête : le joueur interroge les personnages et cherche le coupable."
   results:
     - "Réponses trop longues : 21 % avant l'entraînement, 1 % après."
     - "Secrets lâchés trop tôt : 1 % avant, 0 % après."
@@ -27,7 +27,7 @@ en:
   context: Team project of three, for the NLP course.
   points:
     - QLoRA fine-tuning of an LLM so it plays consistent suspects.
-    - A Gradio interface to run the investigation.
+    - "A Gradio interface to run the investigation: the player questions the characters and looks for the culprit."
   results:
     - "Overlong answers: 21% before training, 1% after."
     - "Secrets given away too early: 1% before, 0% after."
