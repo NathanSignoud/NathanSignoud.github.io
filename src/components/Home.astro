@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Opening from './Opening.astro';
 import Reperages from './Reperages.astro';
 import HorsChamp from './HorsChamp.astro';
-import Trailers from './Trailers.astro';
 import Projects from './Projects.astro';
 import MiTemps from './MiTemps.astro';
 import Timeline from './Timeline.astro';
@@ -25,7 +24,6 @@ const t = dicts[lang];
     <Opening t={t.opening} shortHref={shortPath(lang)} cv={t.nav.cvShort} />
     <Reperages t={t.reperages} />
     <HorsChamp t={t.horsChamp} />
-    <Trailers lang={lang} t={t.trailers} />
     <Projects lang={lang} t={t.projects} />
     <MiTemps t={t.miTemps} />
     <Timeline lang={lang} t={t.timeline} />

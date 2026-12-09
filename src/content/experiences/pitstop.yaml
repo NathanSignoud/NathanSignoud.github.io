@@ -13,6 +13,8 @@ place: Paris
 stack: [HubSpot, Emelia, LinkedIn]
 
 photos:
+  - src: email.jpg
+    caption: { fr: Un e-mail de prospection, en: A prospecting email }
   - src: campagne.jpg
     caption: { fr: Une campagne dans Emelia, en: A campaign in Emelia }
 

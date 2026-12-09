@@ -139,7 +139,6 @@ const ld = {
       import { initEgg } from '../scripts/egg';
       import { initContact } from '../scripts/contact';
       import { initReperages } from '../scripts/reperages';
-      import { initTrailers } from '../scripts/trailers';
       import { initProgress } from '../scripts/progress';
       import { initForm } from '../scripts/form';
       import { initPour } from '../scripts/pour';
@@ -154,7 +153,7 @@ const ld = {
 
       // Le reste, une étape par tâche : le navigateur reste réactif entre deux.
       // Les scènes sont dans l'ordre de la page : chaque épinglage décale celles qui suivent.
-      const steps = [initReperages, initCollage, initTrailers, initTimeline, initCredits, initProgress, initContact, initCursor, initEgg, initForm, initPour];
+      const steps = [initReperages, initCollage, initTimeline, initCredits, initProgress, initContact, initCursor, initEgg, initForm, initPour];
       const pause = () => new Promise((r) => setTimeout(r));
       const loaded = new Promise((r) => (document.readyState === 'complete' ? r(null) : addEventListener('load', r, { once: true })));
       (async () => {

@@ -103,7 +103,7 @@ a { color: inherit; }
 .g-end { display: grid; gap: 0.8rem; justify-items: start; }
 .g-end[hidden], .g-intro[hidden], [data-start][hidden], [data-replay][hidden] { display: none; }
 .g-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-/* transitions entre pages : l'affiche devient la bande-annonce (navigateurs compatibles) */
+/* transitions entre pages : l'affiche suit vers la fiche du projet (navigateurs compatibles) */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

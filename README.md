@@ -21,7 +21,7 @@ Le site se déroule en séquences :
 | Ouverture | Le nom qui s'assemble au scroll |
 | Repérages | Les villes où j'ai étudié et travaillé |
 | Hors champ | Ce que je fais en dehors des cours |
-| Bandes-annonces, puis À l'affiche | Mes projets, avec un extrait animé pour chacun |
+| À l'affiche | Mes projets, une affiche chacun |
 | La mi-temps | Une pause : le football et le ski |
 | Le montage | Mon parcours sous forme de timeline de montage |
 | La boîte à outils du cinéaste | Mes compétences et mes langues |

@@ -26,7 +26,7 @@ const { t, contact, form, cv, short } = Astro.props;
     <p class="more">{t.pitchMore}</p>
     <Social t={contact} variant="credits" />
     <ContactForm t={form} />
-    {hasCv && <a class="cv" href="/cv.pdf" download data-magnetic>{cv}</a>}
+    {hasCv && <a class="cv" href="/cv.pdf" download="CV_Nathan_Signoud.pdf" data-magnetic>{cv}</a>}
   </div>
 </section>
 
@@ -37,7 +37,7 @@ const { t, contact, form, cv, short } = Astro.props;
     <p class="after-hire">{t.hire}</p>
     <Social t={contact} variant="credits" />
     <p class="after-acts">
-      {hasCv && <a class="chip" href="/cv.pdf" download>{cv}</a>}
+      {hasCv && <a class="chip" href="/cv.pdf" download="CV_Nathan_Signoud.pdf">{cv}</a>}
       <a class="chip" href={short.href}>{short.label}</a>
       <a class="chip" href="#main">{t.replay}</a>
     </p>

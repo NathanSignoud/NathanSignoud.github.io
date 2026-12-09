@@ -31,7 +31,7 @@
         "label": "Hors champ"
       },
       {
-        "id": "bandes-annonces",
+        "id": "projets",
         "n": "4",
         "label": "Projets"
       },
@@ -119,7 +119,7 @@
     }
   },
   "projects": {
-    "seq": "Séquence 4b. À l'affiche",
+    "seq": "Séquence 4. À l'affiche",
     "title": "À l'affiche",
     "lede": "Les projets en version longue. Chaque affiche ouvre sa fiche complète.",
     "wip": "En tournage",
@@ -264,45 +264,6 @@
         "name": "Paris",
         "what": "PitStop Event, 2026"
       }
-    }
-  },
-  "trailers": {
-    "chapter": "Bandes-annonces",
-    "seq": "Séquence 4a. Bandes-annonces",
-    "title": "Bandes-annonces",
-    "lede": "Trois extraits à jouer tout de suite. Les fiches complètes sont à l'affiche, juste après.",
-    "full": "Voir la fiche complète",
-    "suspect": {
-      "title": "Jeu d'enquête à personnages IA",
-      "room": "Salle d'interrogatoire",
-      "prompt": "Posez une question au suspect :",
-      "qa": [
-        [
-          "Où étiez-vous mardi soir ?",
-          "À la bibliothèque. Le bibliothécaire peut confirmer : il ne m'a pas quitté des yeux."
-        ],
-        [
-          "Vous connaissiez la victime ?",
-          "De vue. Comme tout le monde ici. Ça ne fait pas de moi un coupable."
-        ],
-        [
-          "Pourquoi vos mains tremblent ?",
-          "Le café. Trois tasses. C'est tout ce que j'avoue."
-        ]
-      ],
-      "note": "Extrait écrit pour la bande-annonce. Dans le jeu, c'est un LLM qui répond."
-    },
-    "voice": {
-      "title": "Assistant vocal hors ligne",
-      "listen": "Écoute…",
-      "heard": "« Comment protéger mes cultures pendant la saison sèche ? »",
-      "found": "Vidéo la plus proche trouvée, parmi plus de 350.",
-      "note": "Extrait illustratif. Le vrai assistant marche sans réseau."
-    },
-    "signs": {
-      "title": "Panneaux de signalisation",
-      "box": "panneau",
-      "note": "Repérer le panneau, puis dire lequel c'est."
     }
   },
   "short": {

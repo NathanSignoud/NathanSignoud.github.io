@@ -29,7 +29,7 @@ export function initContact() {
   const opening = document.querySelector<HTMLElement>('[data-opening]');
   if (!dock || !opening) return;
   // scènes qui défilent sur toute la largeur : les icônes recouvriraient leur contenu
-  const wide = document.querySelectorAll('[data-trailers], [data-timeline], [data-wall]');
+  const wide = document.querySelectorAll('[data-timeline], [data-wall]');
   const covered = () => [...wide].some((el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.65 && r.bottom > innerHeight * 0.35; });
   const limit = () => ScrollTrigger.getById('a-propos')?.end ?? opening.offsetHeight * 0.6;
   const update = () => dock.classList.toggle('is-hidden', scrollY < limit() - innerHeight * 0.3 || covered());

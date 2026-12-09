@@ -31,7 +31,7 @@
         "label": "Off screen"
       },
       {
-        "id": "bandes-annonces",
+        "id": "projets",
         "n": "4",
         "label": "Projects"
       },
@@ -119,7 +119,7 @@
     }
   },
   "projects": {
-    "seq": "Sequence 4b. Now showing",
+    "seq": "Sequence 4. Now showing",
     "title": "Now showing",
     "lede": "The projects, in the long cut. Each poster opens its full page.",
     "wip": "Now filming",
@@ -264,45 +264,6 @@
         "name": "Paris",
         "what": "PitStop Event, 2026"
       }
-    }
-  },
-  "trailers": {
-    "chapter": "Trailers",
-    "seq": "Sequence 4a. Trailers",
-    "title": "Trailers",
-    "lede": "Three clips to play right now. The full pages are on the posters, right after.",
-    "full": "See the full page",
-    "suspect": {
-      "title": "AI-character detective game",
-      "room": "Interrogation room",
-      "prompt": "Ask the suspect a question:",
-      "qa": [
-        [
-          "Where were you on Tuesday night?",
-          "At the library. The librarian can confirm: he didn't take his eyes off me."
-        ],
-        [
-          "Did you know the victim?",
-          "By sight. Like everyone here. That doesn't make me guilty."
-        ],
-        [
-          "Why are your hands shaking?",
-          "Coffee. Three cups. That's all I'm admitting to."
-        ]
-      ],
-      "note": "Clip written for the trailer. In the game, an LLM answers."
-    },
-    "voice": {
-      "title": "Offline voice assistant",
-      "listen": "Listening…",
-      "heard": "“How do I protect my crops during the dry season?”",
-      "found": "Closest video found, out of more than 350.",
-      "note": "Illustrative clip. The real assistant works offline."
-    },
-    "signs": {
-      "title": "Traffic signs",
-      "box": "sign",
-      "note": "Spot the sign, then say which one it is."
     }
   },
   "short": {

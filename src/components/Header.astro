@@ -45,7 +45,7 @@ const base = home ? '' : root(lang);
     <div class="aside">
       <a href={alt} hreflang={t.switchLang} lang={t.switchLang}>{t.switch}</a>
       <a href={shortPath(lang)}>{dicts[lang].opening.short}</a>
-      {hasCv && <a href="/cv.pdf" download>{t.cv}</a>}
+      {hasCv && <a href="/cv.pdf" download="CV_Nathan_Signoud.pdf">{t.cv}</a>}
       <a href={`mailto:${profile.email}`}>{profile.email}</a>
     </div>
   </div>
